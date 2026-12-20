@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Background (GitHub Light/Dark Mode Safe) -->
+  <rect x="2" y="2" width="976" height="556" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="16" width="940" height="58" rx="10" fill="#1E3A8A"/>
+  <text x="490" y="41" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">从 FM 隐向量解耦泛化到 DeepFM 端到端低高阶统一架构</text>
+  <text x="490" y="62" text-anchor="middle" fill="#BFDBFE" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">打破稀疏数据零共现死结（计算复杂度 O(kn²) → O(kn)） · 全局共享底层 Embedding 免除手工交叉特征工程</text>
+
+  <!-- ==================== LEFT PANEL: SPARSE W_IJ VS FM LATENT INNER PRODUCT ==================== -->
+  <rect x="20" y="88" width="454" height="454" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="20" y="88" width="454" height="34" rx="10" fill="#0F766E"/>
+  <text x="247" y="110" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">一、二阶交叉破局：独立权重 w_ij vs 隐向量内积 ⟨v_i, v_j⟩</text>
+
+  <!-- Left Top Sub-box: Traditional Polynomial Deadlock -->
+  <rect x="34" y="132" width="426" height="178" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4"/>
+  <text x="48" y="153" fill="#BE123C" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">痛点：普通二阶多项式 ∑∑ w_ij x_i x_j 的零共现盲区 (O(n²) 参数)</text>
+
+  <!-- Mini Co-occurrence Matrix -->
+  <rect x="46" y="164" width="194" height="134" rx="8" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.2"/>
+  <text x="143" y="181" text-anchor="middle" fill="#475569" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">训练集特征共现与学出的权重</text>
+
+  <rect x="54" y="190" width="178" height="30" rx="5" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="143" y="209" text-anchor="middle" fill="#065F46" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(程序员, 深夜) 共现850次 → w₁₂=0.62</text>
+
+  <rect x="54" y="226" width="178" height="30" rx="5" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="143" y="245" text-anchor="middle" fill="#065F46" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(深夜, 机械键盘) 共现420次 → w₂₃=0.48</text>
+
+  <rect x="54" y="262" width="178" height="30" rx="5" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="143" y="281" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(程序员, 键盘) 共现 0 次 → w₁₃ = 0 !</text>
+
+  <!-- Explanation Box on Right of Matrix -->
+  <rect x="248" y="164" width="200" height="134" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="258" y="185" fill="#BE123C" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">为什么 w₁₃ 永远学不出来？</text>
+  <text x="258" y="206" fill="#334155" font-size="10.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 梯度更新项：∂L/∂w₁₃ ∝ x₁ · x₃</text>
+  <text x="258" y="226" fill="#334155" font-size="10.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 只要历史样本中 x₁ 与 x₃ 未同时</text>
+  <text x="258" y="244" fill="#334155" font-size="10.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  非零，乘积 x₁·x₃ 恒等于 0</text>
+  <text x="258" y="264" fill="#334155" font-size="10.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 权重 w₁₃ 锁死为 0，线上遇到</text>
+  <text x="258" y="282" fill="#BE123C" font-size="10.6" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  该新组合时交叉增益完全丢失！</text>
+
+  <!-- Left Bottom Sub-box: FM Solution -->
+  <rect x="34" y="320" width="426" height="210" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="48" y="341" fill="#0F766E" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">破局：FM 低维隐向量解耦 w_ij = ⟨v_i, v_j⟩ (仅 O(kn) 参数)</text>
+
+  <!-- Three Latent Vector Rows -->
+  <rect x="46" y="352" width="402" height="32" rx="6" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.1"/>
+  <text x="56" y="372" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">特征 1 (程序员)</text>
+  <text x="162" y="372" fill="#1E3A8A" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">v₁ = [ 0.8, 0.4, -0.2, 0.5 ]</text>
+  <text x="316" y="372" fill="#64748B" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">← 由(1,2)等样本训出</text>
+
+  <rect x="46" y="390" width="402" height="32" rx="6" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.1"/>
+  <text x="56" y="410" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">特征 2 (深夜)</text>
+  <text x="162" y="410" fill="#1E3A8A" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">v₂ = [ 0.6, 0.5, -0.1, 0.3 ]</text>
+  <text x="316" y="410" fill="#64748B" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">← 语义传递中间桥梁</text>
+
+  <rect x="46" y="428" width="402" height="32" rx="6" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.1"/>
+  <text x="56" y="448" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">特征 3 (键盘)</text>
+  <text x="162" y="448" fill="#1E3A8A" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">v₃ = [ 0.7, 0.5, -0.3, 0.4 ]</text>
+  <text x="316" y="448" fill="#64748B" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">← 由(2,3)等样本训出</text>
+
+  <!-- FM Generalization Result Pill -->
+  <rect x="46" y="468" width="402" height="52" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="247" y="488" text-anchor="middle" fill="#1E3A8A" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">零共现泛化打分：ŵ₁₃ = ⟨v₁, v₃⟩ = 0.56 + 0.20 + 0.06 + 0.20 = 1.02</text>
+  <text x="247" y="508" text-anchor="middle" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">线性化简：0.5 × [ (∑ v_i x_i)² − ∑ (v_i² x_i²) ]  ⇒  时间复杂度 O(kn)</text>
+
+  <!-- ==================== RIGHT PANEL: DEEPFM ARCHITECTURE ==================== -->
+  <rect x="490" y="88" width="470" height="454" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="490" y="88" width="470" height="34" rx="10" fill="#1E3A8A"/>
+  <text x="725" y="110" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">二、DeepFM 架构：共享 Embedding 的低阶与高阶交叉合流</text>
+
+  <!-- Top Output Node -->
+  <rect x="595" y="134" width="260" height="40" rx="20" fill="#1E3A8A"/>
+  <text x="725" y="159" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">预估点击率 ŷ = σ( y_FM + y_Deep )</text>
+
+  <!-- Left Branch: FM Component -->
+  <rect x="506" y="198" width="206" height="176" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="506" y="198" width="206" height="28" rx="8" fill="#0F766E"/>
+  <text x="609" y="217" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">FM 组件 (1阶 + 2阶显式交叉)</text>
+
+  <!-- FM Output Pill -->
+  <rect x="554" y="238" width="110" height="28" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="609" y="256" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">y_FM = y₁ + y₂</text>
+
+  <!-- FM 1st Order & 2nd Order Units -->
+  <rect x="516" y="290" width="86" height="68" rx="6" fill="#FFFFFF" stroke="#2DD4BF" stroke-width="1.2"/>
+  <text x="559" y="312" text-anchor="middle" fill="#115E59" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">一阶线性项</text>
+  <text x="559" y="330" text-anchor="middle" fill="#334155" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">⟨w, x⟩ + w₀</text>
+  <text x="559" y="348" text-anchor="middle" fill="#64748B" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(单特征记忆)</text>
+
+  <rect x="612" y="290" width="90" height="68" rx="6" fill="#FFFFFF" stroke="#2DD4BF" stroke-width="1.2"/>
+  <text x="657" y="312" text-anchor="middle" fill="#115E59" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">二阶内积层</text>
+  <text x="657" y="330" text-anchor="middle" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">∑∑ ⟨e_i, e_j⟩</text>
+  <text x="657" y="348" text-anchor="middle" fill="#0F766E" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(无额外参数)</text>
+
+  <line x1="559" y1="290" x2="590" y2="268" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arrowTeal)"/>
+  <line x1="657" y1="290" x2="628" y2="268" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arrowTeal)"/>
+  <line x1="609" y1="238" x2="675" y2="176" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- Right Branch: Deep Component -->
+  <rect x="728" y="198" width="216" height="176" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="728" y="198" width="216" height="28" rx="8" fill="#2563EB"/>
+  <text x="836" y="217" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Deep 组件 (高阶非线性隐式)</text>
+
+  <!-- Deep Output & MLP Layers -->
+  <rect x="781" y="236" width="110" height="26" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="836" y="253" text-anchor="middle" fill="#1E3A8A" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">y_Deep = W^H a + b</text>
+
+  <rect x="744" y="276" width="184" height="32" rx="6" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="836" y="296" text-anchor="middle" fill="#1E40AF" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">多层全连接 MLP (Dense + ReLU)</text>
+
+  <rect x="744" y="324" width="184" height="34" rx="6" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="836" y="345" text-anchor="middle" fill="#1E3A8A" font-size="10.6" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">拼接层 a⁽⁰⁾ = [e₁ ⊕ e₂ ⊕ … ⊕ e_m]</text>
+
+  <line x1="836" y1="324" x2="836" y2="310" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+  <line x1="836" y1="276" x2="836" y2="264" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+  <line x1="836" y1="236" x2="775" y2="176" stroke="#1E3A8A" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- Shared Embedding Hub -->
+  <rect x="506" y="396" width="438" height="64" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="725" y="415" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全局唯一共享稠密 Embedding 表（FM 隐向量 v_i ≡ DNN 输入嵌入 e_i）</text>
+
+  <rect x="530" y="424" width="112" height="26" rx="5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="586" y="441" text-anchor="middle" fill="#92400E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e₁ = v₁ (k 维)</text>
+
+  <rect x="668" y="424" width="112" height="26" rx="5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="724" y="441" text-anchor="middle" fill="#92400E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e₂ = v₂ (k 维)</text>
+
+  <rect x="806" y="424" width="118" height="26" rx="5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="865" y="441" text-anchor="middle" fill="#92400E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_m = v_m (k 维)</text>
+
+  <!-- Arrows from Shared Embedding to FM 2nd-order and Deep Concat -->
+  <line x1="657" y1="396" x2="657" y2="360" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <line x1="836" y1="396" x2="836" y2="360" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- Bottom Sparse Input Layer -->
+  <rect x="530" y="484" width="112" height="42" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="586" y="502" text-anchor="middle" fill="#334155" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Field 1: 用户域</text>
+  <text x="586" y="518" text-anchor="middle" fill="#64748B" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">[0, 1, 0, …, 0]</text>
+
+  <rect x="668" y="484" width="112" height="42" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="724" y="502" text-anchor="middle" fill="#334155" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Field 2: 物品域</text>
+  <text x="724" y="518" text-anchor="middle" fill="#64748B" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">[0, 0, 1, …, 0]</text>
+
+  <rect x="806" y="484" width="118" height="42" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="865" y="502" text-anchor="middle" fill="#334155" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Field m: 上下文</text>
+  <text x="865" y="518" text-anchor="middle" fill="#64748B" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">[1, 0, 0, …, 0]</text>
+
+  <line x1="586" y1="484" x2="586" y2="462" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowDark)"/>
+  <line x1="724" y1="484" x2="724" y2="462" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowDark)"/>
+  <line x1="865" y1="484" x2="865" y2="462" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowDark)"/>
+
+  <!-- Direct 1st-order bypass path from Sparse Input to FM Linear Unit -->
+  <path d="M 530 505 L 498 505 L 498 324 L 514 324" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrowTeal)"/>
+</svg>

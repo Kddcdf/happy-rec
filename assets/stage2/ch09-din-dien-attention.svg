@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Background (GitHub Dark/Light Mode Safe) -->
+  <rect x="2" y="2" width="956" height="656" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="16" width="920" height="56" rx="10" fill="#1E3A8A"/>
+  <text x="480" y="40" text-anchor="middle" fill="#FFFFFF" font-size="17.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">从固定池化、DIN 局部激活到 DIEN 动态兴趣演化的架构跃迁</text>
+  <text x="480" y="60" text-anchor="middle" fill="#BFDBFE" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心脉络：千物一面的等权池化 → 面向候选的非归一化目标注意力 (DIN) → 下一行为辅助损失 + AUGRU 门控演化 (DIEN)</text>
+
+  <!-- ==================== TOP LEFT: BASE SUM/MEAN POOLING ==================== -->
+  <rect x="20" y="84" width="356" height="244" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.6"/>
+  <rect x="20" y="84" width="356" height="32" rx="10" fill="#BE123C"/>
+  <text x="198" y="105" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">传统 Base 模型：Sum / Mean 等权池化瓶颈</text>
+
+  <!-- Top Fixed Vector Box -->
+  <rect x="38" y="126" width="320" height="48" rx="8" fill="#FFFFFF" stroke="#FB7185" stroke-width="1.5"/>
+  <text x="198" y="146" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">死板的固定用户向量 v_U（千物一面）</text>
+  <text x="198" y="164" text-anchor="middle" fill="#9F1239" font-size="10.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">推「罗技鼠标」时，猫粮与跑鞋占 50% 严重稀释信号！</text>
+
+  <!-- Pooling Operation Box -->
+  <rect x="38" y="198" width="320" height="32" rx="6" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="198" y="218" text-anchor="middle" fill="#881337" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">无差别平均池化 v_U = (e_1 + e_2 + e_3 + e_4) / 4</text>
+  <line x1="198" y1="198" x2="198" y2="176" stroke="#BE123C" stroke-width="1.6" marker-end="url(#arrowRed)"/>
+
+  <!-- 4 History Items in Base -->
+  <rect x="32" y="264" width="76" height="46" rx="6" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="70" y="284" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">机械键盘</text>
+  <text x="70" y="301" text-anchor="middle" fill="#3B82F6" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_1 (数码)</text>
+
+  <rect x="116" y="264" width="76" height="46" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="154" y="284" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">橘猫粮</text>
+  <text x="154" y="301" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_2 (宠物)</text>
+
+  <rect x="200" y="264" width="76" height="46" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="238" y="284" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">减震跑鞋</text>
+  <text x="238" y="301" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_3 (运动)</text>
+
+  <rect x="284" y="264" width="80" height="46" rx="6" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="324" y="284" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">4K 显示器</text>
+  <text x="324" y="301" text-anchor="middle" fill="#3B82F6" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_4 (数码)</text>
+
+  <line x1="70" y1="264" x2="120" y2="232" stroke="#BE123C" stroke-width="1.4" marker-end="url(#arrowRed)"/>
+  <line x1="154" y1="264" x2="172" y2="232" stroke="#BE123C" stroke-width="1.4" marker-end="url(#arrowRed)"/>
+  <line x1="238" y1="264" x2="224" y2="232" stroke="#BE123C" stroke-width="1.4" marker-end="url(#arrowRed)"/>
+  <line x1="324" y1="264" x2="276" y2="232" stroke="#BE123C" stroke-width="1.4" marker-end="url(#arrowRed)"/>
+  <text x="198" y="253" text-anchor="middle" fill="#9F1239" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">等权 0.25 混杂相加（无视当前候选商品）</text>
+
+  <!-- ==================== TOP RIGHT: ALIBABA DIN TARGET ATTENTION ==================== -->
+  <rect x="392" y="84" width="548" height="244" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+  <rect x="392" y="84" width="548" height="32" rx="10" fill="#2563EB"/>
+  <text x="666" y="105" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">阿里妈妈 DIN：局部激活单元与非归一化目标注意力 (Target Attention)</text>
+
+  <!-- Top Dynamic Interest Vector -->
+  <rect x="408" y="124" width="356" height="36" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="586" y="147" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">候选专属动态表征 v_U(A) = Σ w_j · e_j（千物千面）</text>
+
+  <!-- Attention Weight Badges -->
+  <rect x="414" y="170" width="76" height="20" rx="10" fill="#2563EB"/>
+  <text x="452" y="184" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">w_1 = 0.92</text>
+
+  <rect x="504" y="170" width="74" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="541" y="184" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">w_2 = 0.03</text>
+
+  <rect x="592" y="170" width="74" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="629" y="184" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">w_3 = 0.04</text>
+
+  <rect x="680" y="170" width="80" height="20" rx="10" fill="#2563EB"/>
+  <text x="720" y="184" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">w_4 = 0.85</text>
+
+  <line x1="452" y1="170" x2="510" y2="161" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <line x1="541" y1="170" x2="560" y2="161" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrowGray)"/>
+  <line x1="629" y1="170" x2="612" y2="161" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrowGray)"/>
+  <line x1="720" y1="170" x2="662" y2="161" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Local Activation Unit Bar -->
+  <rect x="408" y="200" width="356" height="44" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="586" y="218" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">局部激活单元 a(e_j, v_A)：MLP + Dice 自适应激活</text>
+  <text x="586" y="236" text-anchor="middle" fill="#475569" font-size="10.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">四元组交互: [e_j, v_A, e_j-v_A, e_j⊙v_A] → 标量 w_j</text>
+
+  <!-- 4 History Items in DIN -->
+  <rect x="410" y="264" width="82" height="46" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="451" y="284" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">机械键盘</text>
+  <text x="451" y="301" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_1 (强激活)</text>
+
+  <rect x="502" y="264" width="78" height="46" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="541" y="284" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">橘猫粮</text>
+  <text x="541" y="301" text-anchor="middle" fill="#94A3B8" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_2 (静默)</text>
+
+  <rect x="590" y="264" width="78" height="46" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="629" y="284" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">减震跑鞋</text>
+  <text x="629" y="301" text-anchor="middle" fill="#94A3B8" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_3 (静默)</text>
+
+  <rect x="678" y="264" width="84" height="46" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="720" y="284" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">4K 显示器</text>
+  <text x="720" y="301" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_4 (强激活)</text>
+
+  <line x1="451" y1="264" x2="451" y2="246" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="541" y1="264" x2="541" y2="246" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#arrowGray)"/>
+  <line x1="629" y1="264" x2="629" y2="246" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#arrowGray)"/>
+  <line x1="720" y1="264" x2="720" y2="246" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- Candidate Ad Query Box in DIN -->
+  <rect x="780" y="254" width="146" height="56" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="853" y="276" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">候选广告 A (Query)</text>
+  <text x="853" y="296" text-anchor="middle" fill="#92400E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">罗技无线鼠标 v_A</text>
+  <path d="M 853 254 L 853 222 L 766 222" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrowAmber)"/>
+
+  <!-- No Softmax Highlight Note -->
+  <rect x="780" y="124" width="146" height="90" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="853" y="143" text-anchor="middle" fill="#B45309" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">★ 面试高频细节</text>
+  <text x="853" y="161" text-anchor="middle" fill="#92400E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">不做 Softmax 归一化</text>
+  <text x="853" y="178" text-anchor="middle" fill="#78350F" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Σ w_j = 1.84 ≠ 1</text>
+  <text x="853" y="195" text-anchor="middle" fill="#78350F" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">靠模长保留发烧友与</text>
+  <text x="853" y="209" text-anchor="middle" fill="#78350F" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">路人的绝对兴趣强度</text>
+
+  <!-- ==================== BOTTOM SECTION: ALIBABA DIEN ==================== -->
+  <rect x="20" y="342" width="920" height="302" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+  <rect x="20" y="342" width="920" height="34" rx="10" fill="#0F766E"/>
+  <text x="480" y="364" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">阿里妈妈 DIEN（深度兴趣演化网络）：下一行为二分类辅助损失 (Auxiliary Loss) + AUGRU 目标调制兴趣演化</text>
+
+  <!-- Left Layer Labels -->
+  <rect x="34" y="390" width="134" height="54" rx="8" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.4"/>
+  <text x="101" y="409" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">2. 兴趣演化层</text>
+  <text x="101" y="425" text-anchor="middle" fill="#115E59" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">AUGRU 调制更新门</text>
+  <text x="101" y="439" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">ũ'_t = a_t · u'_t</text>
+
+  <rect x="34" y="502" width="134" height="54" rx="8" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="101" y="521" text-anchor="middle" fill="#0369A1" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">1. 兴趣提取层</text>
+  <text x="101" y="537" text-anchor="middle" fill="#075985" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">基础 GRU 顺序提取</text>
+  <text x="101" y="551" text-anchor="middle" fill="#0369A1" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ 下一行为辅助损失</text>
+
+  <rect x="34" y="582" width="134" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="101" y="602" text-anchor="middle" fill="#334155" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">时序行为流 (t=1→4)</text>
+  <text x="101" y="619" text-anchor="middle" fill="#64748B" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">严格按时间戳排列</text>
+
+  <!-- ===== Bottom Row: Ordered Behaviors (Centers: 240, 388, 536, 684) ===== -->
+  <rect x="184" y="582" width="112" height="46" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="240" y="601" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_1: 婴儿床</text>
+  <text x="240" y="618" text-anchor="middle" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">t=1 (3个月前)</text>
+
+  <rect x="332" y="582" width="112" height="46" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="388" y="601" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_2: 一段奶粉</text>
+  <text x="388" y="618" text-anchor="middle" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">t=2 (1个月前)</text>
+
+  <rect x="480" y="582" width="112" height="46" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="536" y="601" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_3: 搞笑短视频</text>
+  <text x="536" y="618" text-anchor="middle" fill="#9F1239" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">t=3 (昨天·兴趣漂移)</text>
+
+  <rect x="628" y="582" width="112" height="46" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="684" y="601" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_4: 识字早教卡</text>
+  <text x="684" y="618" text-anchor="middle" fill="#2563EB" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">t=4 (今天·早教期)</text>
+
+  <!-- ===== Middle Row: Interest Extractor GRU ===== -->
+  <rect x="190" y="512" width="100" height="36" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="240" y="534" text-anchor="middle" fill="#0369A1" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">GRU → h_1</text>
+
+  <rect x="338" y="512" width="100" height="36" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="388" y="534" text-anchor="middle" fill="#0369A1" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">GRU → h_2</text>
+
+  <rect x="486" y="512" width="100" height="36" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="536" y="534" text-anchor="middle" fill="#0369A1" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">GRU → h_3</text>
+
+  <rect x="634" y="512" width="100" height="36" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="684" y="534" text-anchor="middle" fill="#0369A1" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">GRU → h_4</text>
+
+  <!-- Arrows e_t -> GRU and GRU -> GRU -->
+  <line x1="240" y1="582" x2="240" y2="550" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="388" y1="582" x2="388" y2="550" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="536" y1="582" x2="536" y2="550" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="684" y1="582" x2="684" y2="550" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+  <line x1="290" y1="530" x2="336" y2="530" stroke="#0284C7" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="438" y1="530" x2="484" y2="530" stroke="#0284C7" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="586" y1="530" x2="632" y2="530" stroke="#0284C7" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <!-- ===== Auxiliary Loss Capsules between GRU and AUGRU (y=462..490) ===== -->
+  <rect x="246" y="462" width="136" height="28" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="314" y="480" text-anchor="middle" fill="#B45309" font-size="9.6" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Aux: h_1 预测 e_2 / ê_2</text>
+  <line x1="265" y1="512" x2="296" y2="492" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrowAmber)"/>
+
+  <rect x="394" y="462" width="136" height="28" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="462" y="480" text-anchor="middle" fill="#B45309" font-size="9.6" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Aux: h_2 预测 e_3 / ê_3</text>
+  <line x1="413" y1="512" x2="444" y2="492" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrowAmber)"/>
+
+  <rect x="542" y="462" width="136" height="28" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="610" y="480" text-anchor="middle" fill="#B45309" font-size="9.6" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Aux: h_3 预测 e_4 / ê_4</text>
+  <line x1="561" y1="512" x2="592" y2="492" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrowAmber)"/>
+
+  <!-- ===== Upper Row: Interest Evolving AUGRU (y=390..442) ===== -->
+  <rect x="180" y="390" width="120" height="52" rx="6" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.4"/>
+  <text x="240" y="411" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">AUGRU → h'_1</text>
+  <text x="240" y="430" text-anchor="middle" fill="#475569" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">a_1=0.08 (弱相关)</text>
+
+  <rect x="328" y="390" width="120" height="52" rx="6" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.4"/>
+  <text x="388" y="411" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">AUGRU → h'_2</text>
+  <text x="388" y="430" text-anchor="middle" fill="#475569" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">a_2=0.16 (育儿铺垫)</text>
+
+  <rect x="476" y="390" width="120" height="52" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="536" y="411" text-anchor="middle" fill="#64748B" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">AUGRU → h'_3</text>
+  <text x="536" y="430" text-anchor="middle" fill="#BE123C" font-size="9.4" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">a_3=0.01 (门关防漂移)</text>
+
+  <rect x="624" y="390" width="120" height="52" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/>
+  <text x="684" y="411" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">AUGRU → h'_4</text>
+  <text x="684" y="430" text-anchor="middle" fill="#0F766E" font-size="9.4" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">a_4=0.75 (门开强演化)</text>
+
+  <!-- Vertical Arrows h_t -> AUGRU (along left column center minus offset so zero overlap with Aux capsules) -->
+  <line x1="216" y1="512" x2="216" y2="444" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="364" y1="512" x2="364" y2="444" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="512" y1="512" x2="512" y2="444" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrowGray)"/>
+  <line x1="684" y1="512" x2="684" y2="444" stroke="#0F766E" stroke-width="2" marker-end="url(#arrowTeal)"/>
+
+  <!-- Horizontal Arrows AUGRU -> AUGRU -->
+  <line x1="300" y1="416" x2="326" y2="416" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <line x1="448" y1="416" x2="474" y2="416" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <line x1="596" y1="416" x2="622" y2="416" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- Right Column in DIEN: Final Output, Candidate Ad & Aux Summary -->
+  <rect x="768" y="390" width="158" height="52" rx="8" fill="#1E3A8A"/>
+  <text x="847" y="412" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">最终演化兴趣 h'_4</text>
+  <text x="847" y="431" text-anchor="middle" fill="#BFDBFE" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">滤除漂移 · 锁定早教趋势</text>
+  <line x1="744" y1="416" x2="766" y2="416" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+
+  <rect x="768" y="468" width="158" height="68" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="847" y="489" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">候选广告 A (Query)</text>
+  <text x="847" y="507" text-anchor="middle" fill="#92400E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">儿童点读早教绘本 v_A</text>
+  <text x="847" y="525" text-anchor="middle" fill="#78350F" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">与各步 h_t 算 a_t 缩放更新门</text>
+
+  <rect x="768" y="554" width="158" height="74" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="847" y="574" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">L = L_target + α · L_aux</text>
+  <text x="847" y="593" text-anchor="middle" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 短路梯度防长序列衰减</text>
+  <text x="847" y="611" text-anchor="middle" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 监督 h_t 表征即时兴趣</text>
+</svg>

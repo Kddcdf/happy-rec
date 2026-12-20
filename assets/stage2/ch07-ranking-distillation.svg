@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrowCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Background (Light/Dark Mode Safe) -->
+  <rect x="2" y="2" width="956" height="536" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="16" width="920" height="58" rx="10" fill="#0F766E"/>
+  <text x="480" y="41" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">粗排排序知识蒸馏与全空间样本纠偏闭环：让轻量 Student 学会精排 Teacher 的眼光</text>
+  <text x="480" y="62" text-anchor="middle" fill="#CCFBF1" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">打破「仅用曝光样本 0/1 硬标签训练」的双重陷阱：消除样本选择偏差（SSB）+ 聚焦头部 Top-K 相对序关系对齐</text>
+
+  <!-- ==================== ZONE 1: FULL-SPACE SAMPLE CONSTRUCTION ==================== -->
+  <rect x="20" y="88" width="248" height="392" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="20" y="88" width="248" height="34" rx="10" fill="#334155"/>
+  <text x="144" y="110" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">① 召回全空间采样 (破除 SSB)</text>
+
+  <!-- Retrieval Pool -->
+  <rect x="34" y="134" width="220" height="44" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="144" y="153" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">多路召回合并候选池 (5000 个)</text>
+  <text x="144" y="170" text-anchor="middle" fill="#64748B" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">粗排线上真实面临的全量打分空间</text>
+
+  <line x1="144" y1="178" x2="144" y2="194" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowDark)"/>
+
+  <!-- Exposed Set -->
+  <rect x="34" y="196" width="220" height="62" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="144" y="214" text-anchor="middle" fill="#1E3A8A" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">曝光样本集 D_exp (展示约 30 条)</text>
+  <text x="144" y="232" text-anchor="middle" fill="#334155" font-size="10.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">含真实用户点击硬标签 y ∈ {0, 1}</text>
+  <text x="144" y="249" text-anchor="middle" fill="#BE123C" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">仅占召回池不足 1%，单训易致分布坍塌</text>
+
+  <!-- Unexposed Sampled Set -->
+  <rect x="34" y="268" width="220" height="62" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+  <text x="144" y="286" text-anchor="middle" fill="#0F766E" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">未曝光补充集 D_unexp (随机采样)</text>
+  <text x="144" y="304" text-anchor="middle" fill="#334155" font-size="10.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">覆盖粗排截断边界与腰尾部候选</text>
+  <text x="144" y="321" text-anchor="middle" fill="#0F766E" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">无真实点击，由精排 Teacher 补全软标签</text>
+
+  <line x1="144" y1="330" x2="144" y2="348" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowDark)"/>
+
+  <!-- Merged Candidate List -->
+  <rect x="34" y="350" width="220" height="58" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="144" y="371" text-anchor="middle" fill="#92400E" font-size="11.3" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">同请求训练列表 L_u = {d_1 ... d_K}</text>
+  <text x="144" y="391" text-anchor="middle" fill="#78350F" font-size="10.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">同步送入精排 Teacher 与粗排 Student</text>
+
+  <!-- SSB Benefit Note -->
+  <rect x="34" y="420" width="220" height="48" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="144" y="439" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">训练空间 = 线上推理空间</text>
+  <text x="144" y="457" text-anchor="middle" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">杜绝未见过的尾部候选在线上虚高冒头</text>
+
+  <!-- Routing Arrows from Zone 1 to Teacher & Student -->
+  <path d="M 254 379 L 274 379 L 274 162 L 290 162" fill="none" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="254" y1="379" x2="290" y2="379" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- ==================== ZONE 2: TEACHER & STUDENT ==================== -->
+  <!-- Teacher Card (Top) -->
+  <rect x="292" y="88" width="356" height="182" rx="12" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.6"/>
+  <rect x="292" y="88" width="356" height="34" rx="10" fill="#1E3A8A"/>
+  <text x="470" y="110" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">② 精排大模型 (Teacher · 参数冻结 / Stop-Grad)</text>
+
+  <rect x="306" y="132" width="328" height="44" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="470" y="150" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">超长序列注意力 (DIN/SIM) + 高阶交叉 (DCNv2) + 全特征</text>
+  <text x="470" y="167" text-anchor="middle" fill="#64748B" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">仅在离线联训或旁路刷分时推理采样列表，不占线上粗排预算</text>
+
+  <rect x="306" y="186" width="328" height="72" rx="6" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="470" y="204" text-anchor="middle" fill="#1E40AF" font-size="10.4" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">温度软分布 P^T(d_i) = Softmax(z_i^T / τ) [暗知识]</text>
+
+  <!-- 4 Candidate Score Pills inside Teacher -->
+  <rect x="316" y="213" width="74" height="36" rx="5" fill="#1D4ED8"/>
+  <text x="353" y="229" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">d_1: 0.52</text>
+  <text x="353" y="243" text-anchor="middle" fill="#BFDBFE" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">曝光点击 y=1</text>
+
+  <rect x="396" y="213" width="74" height="36" rx="5" fill="#3B82F6"/>
+  <text x="433" y="229" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">d_2: 0.31</text>
+  <text x="433" y="243" text-anchor="middle" fill="#DBEAFE" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">曝光未点 y=0</text>
+
+  <rect x="476" y="213" width="74" height="36" rx="5" fill="#93C5FD"/>
+  <text x="513" y="229" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">d_3: 0.12</text>
+  <text x="513" y="243" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">未曝光腰部</text>
+
+  <rect x="556" y="213" width="68" height="36" rx="5" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1"/>
+  <text x="590" y="229" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">d_4: 0.05</text>
+  <text x="590" y="243" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">未曝光尾部</text>
+
+  <!-- Stop-Gradient Pill Between Teacher and Student -->
+  <rect x="328" y="274" width="284" height="20" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="470" y="288" text-anchor="middle" fill="#BE123C" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">传递细粒度优劣梯度 (d_2 ≫ d_4) · 阻断反向梯度</text>
+
+  <!-- Student Card (Bottom) -->
+  <rect x="292" y="298" width="356" height="182" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="292" y="298" width="356" height="34" rx="10" fill="#B45309"/>
+  <text x="470" y="320" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">③ 轻量粗排模型 (Student · COLD 实时可训练 θ)</text>
+
+  <rect x="306" y="342" width="328" height="44" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="470" y="360" text-anchor="middle" fill="#92400E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">SE 剪枝后核心特征子集 + 轻量全连接网络 (线上 10~15ms)</text>
+  <text x="470" y="377" text-anchor="middle" fill="#78350F" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">模型参数容量有限：必须把表达力集中在头部高潜候选排序上</text>
+
+  <rect x="306" y="396" width="328" height="72" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="470" y="415" text-anchor="middle" fill="#92400E" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">粗排预测 p^S(d_i) 与分布 P^S(d_i) = Softmax(z_i^S / τ)</text>
+  <text x="470" y="435" text-anchor="middle" fill="#78350F" font-size="10.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">双目标协同：既锚定真实点击率，又复刻精排 Teacher 的头部排序</text>
+  <text x="470" y="455" text-anchor="middle" fill="#BE123C" font-size="10.4" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">◀ 接收联合损失梯度 ∂L_total / ∂θ 更新粗排参数</text>
+
+  <!-- Routing Arrows from Teacher & Student to Loss -->
+  <line x1="648" y1="222" x2="670" y2="222" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <path d="M 648 420 L 660 420 L 660 264 L 670 264" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- ==================== ZONE 3: LOSS & ONLINE ALIGNMENT ==================== -->
+  <!-- Loss Card (Top) -->
+  <rect x="672" y="88" width="268" height="222" rx="12" fill="#F0FDFA" stroke="#2DD4BF" stroke-width="1.6"/>
+  <rect x="672" y="88" width="268" height="34" rx="10" fill="#0F766E"/>
+  <text x="806" y="110" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">④ 软硬结合蒸馏损失 L_total</text>
+
+  <rect x="686" y="130" width="240" height="28" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="806" y="148" text-anchor="middle" fill="#0F766E" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">L = (1 - α)·L_hard + α·τ²·L_distill</text>
+
+  <rect x="686" y="166" width="240" height="58" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="696" y="184" fill="#1E293B" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 硬标签 BCE 损失 L_hard (曝光集)</text>
+  <text x="696" y="201" fill="#475569" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">拟合真实 0/1 点击，锚定客观概率均值，</text>
+  <text x="696" y="216" fill="#475569" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">纠偏精排 Teacher 可能存在的预估幻觉</text>
+
+  <rect x="686" y="232" width="240" height="68" rx="6" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1.2"/>
+  <text x="696" y="250" fill="#115E59" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 头部加权 Listwise 蒸馏 L_distill</text>
+  <text x="696" y="267" fill="#134E4A" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">聚焦对齐精排 Top-K 晋级区候选分布，</text>
+  <text x="696" y="282" fill="#134E4A" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">放弃纠结「第 3500 名 vs 第 4800 名」</text>
+  <text x="696" y="296" fill="#134E4A" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">等注定淘汰的尾部噪声顺序</text>
+
+  <line x1="806" y1="310" x2="806" y2="326" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- Online Alignment Card (Bottom) -->
+  <rect x="672" y="328" width="268" height="152" rx="12" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.6"/>
+  <rect x="672" y="328" width="268" height="32" rx="10" fill="#1D4ED8"/>
+  <text x="806" y="349" text-anchor="middle" fill="#FFFFFF" font-size="12.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">⑤ 线上北极星：Top-K 召回对齐率</text>
+
+  <rect x="686" y="368" width="240" height="28" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="806" y="386" text-anchor="middle" fill="#1E3A8A" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">对齐率 = |TopM_粗 ∩ TopN_精| / N</text>
+
+  <text x="692" y="416" fill="#1E293B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 粗排筛出的 Top-300 精准囊括精排 Top-50</text>
+  <text x="692" y="437" fill="#1E293B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 消除上下游评价标准割裂导致的优质候选误杀</text>
+  <text x="692" y="458" fill="#1D4ED8" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 以约 1/20 的精排单次算力复刻 90%+ 筛选精度</text>
+
+  <!-- Footer Banner -->
+  <rect x="20" y="492" width="920" height="32" rx="8" fill="#1E293B"/>
+  <text x="480" y="513" text-anchor="middle" fill="#F8FAFC" font-size="11.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">蒸馏范式对比：Pointwise 蒸馏（逐点拟合 pCTR，保概率校准但序约束弱） → Pairwise 蒸馏（成对逆序惩罚） → Top-K Listwise 蒸馏（容量聚焦头部晋级名单）</text>
+</svg>

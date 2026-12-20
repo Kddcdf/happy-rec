@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Background (GitHub Light/Dark Mode Safe) -->
+  <rect x="2" y="2" width="976" height="556" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="16" width="940" height="58" rx="10" fill="#1E3A8A"/>
+  <text x="490" y="41" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">显式高阶交叉演进：从 DCN v1 的秩-1 方向坍缩到 DCN v2 低秩多专家架构</text>
+  <text x="490" y="62" text-anchor="middle" fill="#BFDBFE" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">剖析 DCN v1 为何沦为初始向量 x₀ 的标量倍缩放 · DCN v2 如何借 U_l · V_lᵀ + MoE 在毫秒预算内解锁满秩交叉</text>
+
+  <!-- ==================== LEFT PANEL: DCN V1 RANK-1 COLLAPSE ==================== -->
+  <rect x="20" y="88" width="368" height="454" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.6"/>
+  <rect x="20" y="88" width="368" height="34" rx="10" fill="#BE123C"/>
+  <text x="204" y="110" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">一、DCN v1 缺陷：秩-1 投影导致方向坍缩</text>
+
+  <!-- Formula Card -->
+  <rect x="34" y="132" width="340" height="38" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="204" y="156" text-anchor="middle" fill="#BE123C" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">x_{l+1} = x₀ ( x_lᵀ w_l ) + b_l + x_l</text>
+
+  <!-- Tensor Collapse Pipeline -->
+  <rect x="34" y="180" width="340" height="162" rx="8" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.2"/>
+  <text x="204" y="200" text-anchor="middle" fill="#881337" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">结合律揭示的张量坍缩过程（设输入维度 d）</text>
+
+  <!-- Step 1 Inputs -->
+  <rect x="46" y="212" width="96" height="32" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.1"/>
+  <text x="94" y="232" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">x_l ∈ ℝ^d</text>
+
+  <rect x="156" y="212" width="96" height="32" rx="6" fill="#FFE4E6" stroke="#FB7185" stroke-width="1.1"/>
+  <text x="204" y="232" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">权重向量 w_l ∈ ℝ^d</text>
+
+  <rect x="266" y="212" width="96" height="32" rx="6" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.1"/>
+  <text x="314" y="232" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">原始 x₀ ∈ ℝ^d</text>
+
+  <!-- Step 2 Scalar Bottleneck -->
+  <rect x="74" y="262" width="150" height="30" rx="15" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.6"/>
+  <text x="149" y="281" text-anchor="middle" fill="#BE123C" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">内积坍缩为标量 α_l ∈ ℝ¹ !</text>
+
+  <line x1="94" y1="244" x2="125" y2="260" stroke="#BE123C" stroke-width="1.4" marker-end="url(#arrowRed)"/>
+  <line x1="204" y1="244" x2="173" y2="260" stroke="#BE123C" stroke-width="1.4" marker-end="url(#arrowRed)"/>
+
+  <!-- Step 3 Uniform Scaling -->
+  <rect x="64" y="306" width="280" height="28" rx="6" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.3"/>
+  <text x="204" y="324" text-anchor="middle" fill="#9F1239" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">交叉项 = α_l · x₀  (所有维度被同一个标量等比缩放)</text>
+
+  <line x1="149" y1="292" x2="175" y2="304" stroke="#BE123C" stroke-width="1.4" marker-end="url(#arrowRed)"/>
+  <line x1="314" y1="244" x2="250" y2="304" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+
+  <!-- Geometric 1D Ray Diagram & Proof Box -->
+  <rect x="34" y="352" width="340" height="178" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="48" y="373" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">几何本质（忽略偏置 b_l 时的严格代数归纳）：</text>
+
+  <!-- Mini 2D Coordinate System on Left -->
+  <line x1="52" y1="490" x2="162" y2="490" stroke="#94A3B8" stroke-width="1.3"/>
+  <line x1="62" y1="500" x2="62" y2="390" stroke="#94A3B8" stroke-width="1.3"/>
+  <!-- 1D Ray along x0 -->
+  <line x1="54" y1="496" x2="156" y2="402" stroke="#FDA4AF" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="62" y1="490" x2="112" y2="443" stroke="#1E3A8A" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+  <text x="116" y="454" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">x₀</text>
+  <line x1="62" y1="490" x2="144" y2="413" stroke="#BE123C" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <text x="118" y="408" fill="#BE123C" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">x_L = c_L·x₀</text>
+
+  <!-- Proof Text on Right -->
+  <text x="172" y="398" fill="#334155" font-size="10.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• l=0: x₁ = (1 + x₀ᵀw₀) · x₀ = c₁ · x₀</text>
+  <text x="172" y="420" fill="#334155" font-size="10.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 任意 L 层: x_L = c_L(x₀) · x₀</text>
+  <text x="172" y="444" fill="#334155" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 等价变换矩阵 M = x₀ w_lᵀ 的秩</text>
+  <text x="172" y="464" fill="#BE123C" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  Rank(M) ≤ 1 !</text>
+  <text x="172" y="486" fill="#475569" font-size="10.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">输出永远被锁死在 x₀ 张成的一维</text>
+  <text x="172" y="504" fill="#475569" font-size="10.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">子空间内，表达自由度严重受限。</text>
+
+  <!-- ==================== RIGHT PANEL: DCN V2 LOW-RANK + MOE ==================== -->
+  <rect x="404" y="88" width="556" height="454" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+  <rect x="404" y="88" width="556" height="34" rx="10" fill="#0F766E"/>
+  <text x="682" y="110" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">二、DCN v2 工业霸主：满秩矩阵升级 + 低秩分解 MoE + 双拓扑</text>
+
+  <!-- Top Sub-panel: Low-Rank MoE Cross Layer Tensor Flow -->
+  <rect x="418" y="132" width="528" height="242" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="682" y="153" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">满秩公式：x_{l+1} = x₀ ⊙ ( W_l x_l + b_l ) + x_l   ⇒   低秩多专家化：W_l ≈ ∑ G_k(x_l) · U_l^(k) V_l^(k)ᵀ</text>
+
+  <!-- Left Input x_l -->
+  <rect x="430" y="218" width="66" height="44" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.3"/>
+  <text x="463" y="237" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">x_l</text>
+  <text x="463" y="253" text-anchor="middle" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(d 维)</text>
+
+  <!-- Expert 1 Box (Detailed Low-Rank Bottleneck) -->
+  <rect x="520" y="166" width="248" height="58" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.3"/>
+  <text x="644" y="182" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">低秩专家 Expert 1 (子空间秩 r ≪ d，如 r = d/32)</text>
+
+  <rect x="528" y="190" width="72" height="26" rx="5" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.1"/>
+  <text x="564" y="207" text-anchor="middle" fill="#1E40AF" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">V₁ᵀx_l (d→r)</text>
+
+  <rect x="612" y="190" width="60" height="26" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.1"/>
+  <text x="642" y="207" text-anchor="middle" fill="#B45309" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">g(·) 激活</text>
+
+  <rect x="684" y="190" width="76" height="26" rx="5" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.1"/>
+  <text x="722" y="207" text-anchor="middle" fill="#1E40AF" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">U₁(·) (r→d)</text>
+
+  <line x1="600" y1="203" x2="610" y2="203" stroke="#1E3A8A" stroke-width="1.2" marker-end="url(#arrowBlue)"/>
+  <line x1="672" y1="203" x2="682" y2="203" stroke="#1E3A8A" stroke-width="1.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Expert K Box -->
+  <rect x="520" y="232" width="248" height="42" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="644" y="251" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">低秩专家 Expert 2 … K ：U_k · g( V_kᵀ x_l )</text>
+  <text x="644" y="266" text-anchor="middle" fill="#64748B" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(K 个不同语义子空间并行交叉投影)</text>
+
+  <!-- Gate Network Box -->
+  <rect x="520" y="282" width="248" height="32" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="644" y="302" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">门控网络 Gate：G_k(x_l) = Softmax( W_g x_l )</text>
+
+  <!-- Arrows from x_l to Experts and Gate -->
+  <line x1="496" y1="228" x2="518" y2="198" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#arrowBlue)"/>
+  <line x1="496" y1="240" x2="518" y2="252" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#arrowBlue)"/>
+  <line x1="496" y1="252" x2="518" y2="296" stroke="#B45309" stroke-width="1.3" marker-end="url(#arrowAmber)"/>
+
+  <!-- MoE Sum + Hadamard Product with x0 -->
+  <rect x="788" y="182" width="66" height="50" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+  <text x="821" y="203" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">∑ G_k·E_k</text>
+  <text x="821" y="220" text-anchor="middle" fill="#065F46" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ b_l</text>
+
+  <line x1="768" y1="195" x2="786" y2="202" stroke="#0F766E" stroke-width="1.3" marker-end="url(#arrowTeal)"/>
+  <line x1="768" y1="252" x2="786" y2="215" stroke="#0F766E" stroke-width="1.3" marker-end="url(#arrowTeal)"/>
+  <line x1="768" y1="298" x2="795" y2="234" stroke="#B45309" stroke-width="1.3" marker-end="url(#arrowAmber)"/>
+
+  <!-- Hadamard Product with x0 & Residual -->
+  <rect x="788" y="254" width="66" height="50" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="821" y="275" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">x₀ ⊙ (·)</text>
+  <text x="821" y="293" text-anchor="middle" fill="#1E40AF" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">逐维独立调制</text>
+
+  <line x1="821" y1="232" x2="821" y2="252" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+
+  <!-- Final Output x_{l+1} -->
+  <rect x="872" y="236" width="64" height="54" rx="8" fill="#0F766E"/>
+  <text x="904" y="259" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">x_{l+1}</text>
+  <text x="904" y="277" text-anchor="middle" fill="#CCFBF1" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(+ x_l 残差)</text>
+
+  <line x1="854" y1="279" x2="870" y2="268" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- Parameter Budget Pill -->
+  <rect x="430" y="324" width="504" height="40" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="682" y="341" text-anchor="middle" fill="#92400E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">工业算力账本（设拼接维度 d = 1024）：满秩矩阵 W_l 需 d² = 1,048,576 参数/层；</text>
+  <text x="682" y="357" text-anchor="middle" fill="#B45309" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">采用 K=4 个秩 r=32 专家仅需 2×K×d×r = 262,144 参数（省 75% 内存与 FLOPs，表达力远超 v1）</text>
+
+  <!-- Bottom Sub-panels: Stacked vs Parallel Architectures -->
+  <!-- Mode A: Stacked -->
+  <rect x="418" y="384" width="256" height="146" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <rect x="418" y="384" width="256" height="28" rx="8" fill="#2563EB"/>
+  <text x="546" y="403" text-anchor="middle" fill="#FFFFFF" font-size="11.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">拓扑 A：Stacked 串联式架构</text>
+
+  <rect x="430" y="426" width="52" height="32" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.1"/>
+  <text x="456" y="446" text-anchor="middle" fill="#334155" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">x₀</text>
+
+  <rect x="496" y="426" width="76" height="32" rx="6" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.2"/>
+  <text x="534" y="446" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">CrossNet v2</text>
+
+  <rect x="586" y="426" width="76" height="32" rx="6" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="624" y="446" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Deep MLP</text>
+
+  <line x1="482" y1="442" x2="494" y2="442" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#arrowBlue)"/>
+  <line x1="572" y1="442" x2="584" y2="442" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#arrowBlue)"/>
+
+  <text x="430" y="482" fill="#334155" font-size="10.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 先完成 L 层显式有界多项式乘性对齐，</text>
+  <text x="430" y="500" fill="#334155" font-size="10.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  再送入 MLP 做深层非线性抽象</text>
+  <text x="430" y="518" fill="#1E3A8A" font-size="10.4" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• Criteo 等强特征交互场景表现极佳</text>
+
+  <!-- Mode B: Parallel -->
+  <rect x="690" y="384" width="256" height="146" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+  <rect x="690" y="384" width="256" height="28" rx="8" fill="#0F766E"/>
+  <text x="818" y="403" text-anchor="middle" fill="#FFFFFF" font-size="11.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">拓扑 B：Parallel 并联式架构</text>
+
+  <rect x="702" y="432" width="46" height="32" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.1"/>
+  <text x="725" y="452" text-anchor="middle" fill="#334155" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">x₀</text>
+
+  <rect x="764" y="418" width="78" height="24" rx="5" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.2"/>
+  <text x="803" y="434" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">CrossNet v2</text>
+
+  <rect x="764" y="452" width="78" height="24" rx="5" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="803" y="468" text-anchor="middle" fill="#1E40AF" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Deep MLP</text>
+
+  <rect x="858" y="432" width="74" height="32" rx="6" fill="#1E3A8A"/>
+  <text x="895" y="452" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Concat→ŷ</text>
+
+  <line x1="748" y1="442" x2="762" y2="432" stroke="#0F766E" stroke-width="1.2" marker-end="url(#arrowTeal)"/>
+  <line x1="748" y1="454" x2="762" y2="464" stroke="#1E3A8A" stroke-width="1.2" marker-end="url(#arrowBlue)"/>
+  <line x1="842" y1="430" x2="856" y2="442" stroke="#0F766E" stroke-width="1.2" marker-end="url(#arrowTeal)"/>
+  <line x1="842" y1="464" x2="856" y2="454" stroke="#1E3A8A" stroke-width="1.2" marker-end="url(#arrowBlue)"/>
+
+  <text x="702" y="498" fill="#334155" font-size="10.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 显式交叉与隐式 MLP 兵分两路并行执行</text>
+  <text x="702" y="518" fill="#0F766E" font-size="10.4" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• GPU 流式多核并行友好，在线延迟更低</text>
+</svg>

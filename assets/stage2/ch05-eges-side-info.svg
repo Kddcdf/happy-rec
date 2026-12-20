@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 550" width="960" height="550">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Background (Light/Dark Mode Safe) -->
+  <rect x="2" y="2" width="956" height="546" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="18" width="912" height="58" rx="10" fill="#0F766E"/>
+  <text x="480" y="43" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">阿里 EGES 增强图嵌入：会话有向图随机游走与边信息指数注意力架构</text>
+  <text x="480" y="64" text-anchor="middle" fill="#CCFBF1" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">KDD 2018 十亿级商品表征底座 · 跨域随机游走突破单用户视野 · 商品专属权重融合属性并破解零点击冷启动</text>
+
+  <!-- Left Half: Session Directed Weighted Graph & Random Walk -->
+  <rect x="24" y="90" width="406" height="442" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="42" y="114" fill="#0F766E" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">① 1 小时会话有向图构建与带权随机游走</text>
+
+  <!-- Step 1: Multi-user Session Logs -->
+  <rect x="40" y="128" width="374" height="84" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="54" y="150" fill="#334155" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户甲会话： 商品 A  →  商品 B  →  商品 C</text>
+  <text x="54" y="173" fill="#334155" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户乙会话： 商品 A  →  商品 B  →  商品 D</text>
+  <text x="54" y="196" fill="#334155" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户丙会话： 商品 B  →  商品 C  →  商品 E</text>
+
+  <rect x="310" y="140" width="94" height="60" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="357" y="164" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">过滤短于1s误触</text>
+  <text x="357" y="184" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">剔除刷单爬虫号</text>
+
+  <line x1="227" y1="213" x2="227" y2="233" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <text x="238" y="227" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">累计跳转频次 M_ij</text>
+
+  <!-- Step 2: Global Directed Weighted Graph -->
+  <rect x="40" y="238" width="374" height="172" rx="8" fill="#F0FDFA" fill-opacity="0.45" stroke="#99F6E4" stroke-width="1.2"/>
+
+  <!-- Graph Edges -->
+  <line x1="103" y1="322" x2="152" y2="322" stroke="#D97706" stroke-width="2.4" marker-end="url(#arrowAmber)"/>
+  <text x="128" y="311" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">权重 2</text>
+
+  <line x1="196" y1="312" x2="253" y2="288" stroke="#D97706" stroke-width="2.4" marker-end="url(#arrowAmber)"/>
+  <text x="216" y="288" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">权重 2 (P=2/3)</text>
+
+  <line x1="196" y1="332" x2="253" y2="356" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <text x="218" y="365" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">权重 1 (P=1/3)</text>
+
+  <line x1="297" y1="278" x2="346" y2="278" stroke="#D97706" stroke-width="2.4" marker-end="url(#arrowAmber)"/>
+  <text x="322" y="267" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">权重 1</text>
+
+  <!-- Graph Nodes -->
+  <circle cx="82" cy="322" r="20" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+  <text x="82" y="327" text-anchor="middle" fill="#B45309" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">A</text>
+
+  <circle cx="177" cy="322" r="20" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+  <text x="177" y="327" text-anchor="middle" fill="#B45309" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">B</text>
+
+  <circle cx="276" cy="278" r="20" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+  <text x="276" y="283" text-anchor="middle" fill="#B45309" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">C</text>
+
+  <circle cx="276" cy="364" r="20" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.6"/>
+  <text x="276" y="369" text-anchor="middle" fill="#1E3A8A" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">D</text>
+
+  <circle cx="371" cy="278" r="20" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+  <text x="371" y="283" text-anchor="middle" fill="#B45309" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">E</text>
+
+  <text x="227" y="400" text-anchor="middle" fill="#0F766E" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">原本无人同时点击 A 与 E，有向图游走打通跨用户高阶协同</text>
+
+  <line x1="227" y1="411" x2="227" y2="431" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- Step 3: Sampled Sequences -->
+  <rect x="40" y="436" width="374" height="80" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="227" y="458" text-anchor="middle" fill="#B45309" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">偏向随机游走产出序列： [A → B → C → E]</text>
+  <text x="227" y="478" text-anchor="middle" fill="#78350F" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">转移概率 P(v_j | v_i) = M_ij / Σ M_ik</text>
+  <text x="227" y="498" text-anchor="middle" fill="#92400E" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">输入右侧架构执行 Skip-Gram 负采样训练</text>
+
+  <!-- Bridge Arrow Left to Right -->
+  <line x1="430" y1="310" x2="452" y2="310" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arrowTeal)"/>
+
+  <!-- Right Half: EGES Side-Info Attention Aggregation (Bottom-Up) -->
+  <rect x="456" y="90" width="480" height="442" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="474" y="114" fill="#1E3A8A" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">② EGES 多源边信息指数注意力融合（自底向上前向流）</text>
+
+  <!-- Layer 4 (Top): Dual Deployment & Cold-Start Fallback -->
+  <rect x="473" y="130" width="214" height="78" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="580" y="152" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">成熟商品常规路径</text>
+  <text x="580" y="172" text-anchor="middle" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">融合 ID 个性与多维属性注意力</text>
+  <text x="580" y="191" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">构建十亿级 I2I 向量近邻索引</text>
+
+  <rect x="703" y="130" width="214" height="78" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="810" y="152" text-anchor="middle" fill="#B45309" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">★ 零点击纯新品冷启动退化</text>
+  <text x="810" y="172" text-anchor="middle" fill="#78350F" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">缺失 W_v⁰ 与 a_v，自动退化为</text>
+  <text x="810" y="191" text-anchor="middle" fill="#B45309" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">边信息均值：H_new = (W¹+W²+W³)/3</text>
+
+  <line x1="580" y1="234" x2="580" y2="212" stroke="#0F766E" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <line x1="810" y1="234" x2="810" y2="212" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+
+  <!-- Layer 3: Aggregated Dense Embedding H_v -->
+  <rect x="495" y="234" width="400" height="54" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="695" y="256" text-anchor="middle" fill="#1E3A8A" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">加权池化输出稠密商品向量 H_v = Σ α_v^s W_v^s</text>
+  <text x="695" y="275" text-anchor="middle" fill="#1E40AF" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">与上下文向量 Z_u 计算内积交叉熵损失，端到端联合训练</text>
+
+  <!-- Arrows from Attention Box Top (y=318) to H_v Bottom (y=288) -->
+  <line x1="524" y1="318" x2="610" y2="291" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="638" y1="318" x2="665" y2="291" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <line x1="752" y1="318" x2="725" y2="291" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <line x1="866" y1="318" x2="780" y2="291" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+
+  <!-- Layer 2: Item-Specific Exponential Attention Container -->
+  <rect x="468" y="318" width="454" height="86" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="695" y="337" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">商品专属指数注意力层：α_v^s = exp(a_v^s) / Σ exp(a_v^j)（严格非负且和为 1）</text>
+
+  <rect x="475" y="347" width="98" height="48" rx="6" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="524" y="368" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">× 权重 α_v⁰</text>
+  <text x="524" y="385" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">∝ exp(a_v⁰)</text>
+
+  <rect x="589" y="347" width="98" height="48" rx="6" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1.4"/>
+  <text x="638" y="368" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">× 权重 α_v¹</text>
+  <text x="638" y="385" text-anchor="middle" fill="#115E59" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">∝ exp(a_v¹)</text>
+
+  <rect x="703" y="347" width="98" height="48" rx="6" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1.4"/>
+  <text x="752" y="368" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">× 权重 α_v²</text>
+  <text x="752" y="385" text-anchor="middle" fill="#115E59" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">∝ exp(a_v²)</text>
+
+  <rect x="817" y="347" width="98" height="48" rx="6" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1.4"/>
+  <text x="866" y="368" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">× 权重 α_v³</text>
+  <text x="866" y="385" text-anchor="middle" fill="#115E59" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">∝ exp(a_v³)</text>
+
+  <!-- Arrows from Layer 1 (y=434) up to Layer 2 (y=406) -->
+  <line x1="524" y1="434" x2="524" y2="407" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="638" y1="434" x2="638" y2="407" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <line x1="752" y1="434" x2="752" y2="407" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <line x1="866" y1="434" x2="866" y2="407" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+
+  <!-- Layer 1 (Bottom): Multi-source Feature Embedding Lookup -->
+  <rect x="473" y="435" width="102" height="68" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="524" y="455" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">商品 ID (s=0)</text>
+  <text x="524" y="473" text-anchor="middle" fill="#1E40AF" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">自身向量 W_v⁰</text>
+  <text x="524" y="491" text-anchor="middle" fill="#BE123C" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(纯新品缺失)</text>
+
+  <rect x="587" y="435" width="102" height="68" rx="8" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.6"/>
+  <text x="638" y="455" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">叶子类目 (s=1)</text>
+  <text x="638" y="473" text-anchor="middle" fill="#0F766E" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">智能手机 W_v¹</text>
+  <text x="638" y="491" text-anchor="middle" fill="#0D9488" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">老品已训熟共享</text>
+
+  <rect x="701" y="435" width="102" height="68" rx="8" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.6"/>
+  <text x="752" y="455" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">品牌属性 (s=2)</text>
+  <text x="752" y="473" text-anchor="middle" fill="#0F766E" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">华为品牌 W_v²</text>
+  <text x="752" y="491" text-anchor="middle" fill="#0D9488" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">老品已训熟共享</text>
+
+  <rect x="815" y="435" width="102" height="68" rx="8" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.6"/>
+  <text x="866" y="455" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">价格分桶 (s=3)</text>
+  <text x="866" y="473" text-anchor="middle" fill="#0F766E" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">旗舰价位 W_v³</text>
+  <text x="866" y="491" text-anchor="middle" fill="#0D9488" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">老品已训熟共享</text>
+
+  <text x="695" y="521" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">所有特征映射至同维空间 d（如 d = 160），不同商品自动习得差异化属性偏重</text>
+</svg>

@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Background (Light/Dark Mode Safe) -->
+  <rect x="2" y="2" width="956" height="556" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Top Header Banner -->
+  <rect x="20" y="16" width="920" height="58" rx="10" fill="#1E3A8A"/>
+  <text x="480" y="40" text-anchor="middle" fill="#FFFFFF" font-size="17.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">行为链路全空间纠偏与多场景动态门控：阿里 ESMM 与快手 PEPNet 核心机制</text>
+  <text x="480" y="62" text-anchor="middle" fill="#BFDBFE" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">左：ESMM 借助 pCTCVR = pCTR × pCVR 攻克样本选择偏差与稀疏性 ｜ 右：PEPNet 借助 2·Sigmoid 先验门控破解场景与任务双重跷跷板</text>
+
+  <!-- ==================== LEFT PANEL: ALIMAMA ESMM ==================== -->
+  <rect x="20" y="88" width="450" height="454" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+  <rect x="20" y="88" width="450" height="36" rx="10" fill="#2563EB"/>
+  <text x="245" y="111" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">阿里妈妈 ESMM：全空间多任务转化率建模</text>
+
+  <!-- Upper Box: Nested Ellipses Sample Space -->
+  <rect x="34" y="134" width="422" height="148" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+  <text x="150" y="152" text-anchor="middle" fill="#1E3A8A" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">嵌套行为样本空间 (X ⊃ S ⊃ Z)</text>
+
+  <!-- Outer Ellipse X: Impression Space -->
+  <ellipse cx="150" cy="218" rx="108" ry="54" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="150" y="180" text-anchor="middle" fill="#1E40AF" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全量曝光空间 X (100% 样本)</text>
+
+  <!-- Middle Ellipse S: Click Subspace -->
+  <ellipse cx="164" cy="228" rx="68" ry="35" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="164" y="211" text-anchor="middle" fill="#92400E" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">点击空间 S (~3%)</text>
+
+  <!-- Inner Core Z: Conversion Core -->
+  <ellipse cx="178" cy="240" rx="34" ry="17" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.5"/>
+  <text x="178" y="244" text-anchor="middle" fill="#BE123C" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">转化 Z (0.15%)</text>
+
+  <!-- Right Side Pain Point Callouts inside Upper Box -->
+  <rect x="268" y="158" width="178" height="52" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="276" y="175" fill="#92400E" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">痛点 1：样本选择偏差 (SSB)</text>
+  <text x="276" y="191" fill="#475569" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">传统 CVR 仅在 S 上训练，线上却</text>
+  <text x="276" y="204" fill="#475569" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">对全空间 X 打分，分布严重失配</text>
+
+  <rect x="268" y="218" width="178" height="52" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="276" y="235" fill="#BE123C" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">痛点 2：数据极度稀疏 (DS)</text>
+  <text x="276" y="251" fill="#475569" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">转化样本 Z 仅占曝光千分之一，</text>
+  <text x="276" y="264" fill="#475569" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">根本喂不饱亿级高维 Embedding</text>
+
+  <!-- Lower Box: ESMM Architecture & Dual Supervision -->
+  <rect x="34" y="292" width="422" height="236" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+
+  <!-- Top Loss Supervision Boxes -->
+  <rect x="50" y="304" width="170" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="135" y="320" text-anchor="middle" fill="#1E3A8A" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全空间监督 Loss_CTR (X)</text>
+  <text x="135" y="334" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">标签 y ∈ {0, 1} (是否点击)</text>
+
+  <rect x="260" y="304" width="182" height="36" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="351" y="320" text-anchor="middle" fill="#166534" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全空间监督 Loss_CTCVR (X)</text>
+  <text x="351" y="334" text-anchor="middle" fill="#15803D" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">标签 y·z ∈ {0, 1} (点击且转化)</text>
+
+  <!-- Multiplication Node pCTCVR = pCTR * pCVR -->
+  <rect x="276" y="356" width="150" height="28" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="351" y="374" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">× 乘法链: pCTR · pCVR</text>
+  <line x1="351" y1="356" x2="351" y2="342" stroke="#16A34A" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- CTR & CVR Towers -->
+  <rect x="64" y="406" width="142" height="44" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+  <text x="135" y="425" text-anchor="middle" fill="#1E3A8A" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">CTR 主塔 → pCTR</text>
+  <text x="135" y="441" text-anchor="middle" fill="#475569" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">预测 P(y=1 | x)</text>
+
+  <rect x="280" y="406" width="142" height="44" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="351" y="425" text-anchor="middle" fill="#B45309" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">CVR 隐式塔 → pCVR</text>
+  <text x="351" y="441" text-anchor="middle" fill="#92400E" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">隐式约束，不单独算有偏 Loss</text>
+
+  <!-- Routing CTR -> Loss_CTR & Multiply; CVR -> Multiply -->
+  <line x1="135" y1="406" x2="135" y2="342" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="175" y1="406" x2="305" y2="383" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+  <line x1="351" y1="406" x2="351" y2="386" stroke="#B45309" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- Shared Embedding Base -->
+  <rect x="64" y="472" width="358" height="42" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="243" y="491" text-anchor="middle" fill="#115E59" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全空间共享 Embedding 表 (破除稀疏 DS 死穴)</text>
+  <text x="243" y="506" text-anchor="middle" fill="#0F766E" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">CVR 塔直接复用 CTR 海量曝光样本喂饱的稠密特征向量</text>
+
+  <line x1="135" y1="472" x2="135" y2="452" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="351" y1="472" x2="351" y2="452" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- ==================== RIGHT PANEL: KUAISHOU PEPNet ==================== -->
+  <rect x="490" y="88" width="450" height="454" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+  <rect x="490" y="88" width="450" height="36" rx="10" fill="#0F766E"/>
+  <text x="715" y="111" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">快手 PEPNet (KDD'23)：嵌入与参数双层个性化门控</text>
+
+  <!-- Formula Highlight Card at Top Right -->
+  <rect x="504" y="134" width="422" height="46" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="715" y="153" text-anchor="middle" fill="#92400E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心门控 Gate NU：δ = 2 · σ(ReLU(x_p W₁ + b₁)W₂ + b₂) ∈ [0, 2]</text>
+  <text x="715" y="171" text-anchor="middle" fill="#78350F" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">以 1.0 为恒等中心：δ &gt; 1 放大敏感特征，δ &lt; 1 抑制无关噪声维度</text>
+
+  <!-- PPNet Region Box (Upper Main Body) -->
+  <rect x="504" y="190" width="422" height="170" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="516" y="209" fill="#0F766E" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第二层调制 PPNet：用户/物品强先验逐层调制多任务塔 (破任务跷跷板)</text>
+
+  <!-- Task Towers inside PPNet -->
+  <rect x="518" y="220" width="112" height="28" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="574" y="238" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">任务 1 输出 pCTR</text>
+
+  <rect x="644" y="220" width="112" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="700" y="238" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">任务 2 输出 pWatch</text>
+
+  <!-- Modulated Hidden Units O_pp = delta_task * H -->
+  <rect x="518" y="264" width="112" height="32" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.3"/>
+  <text x="574" y="284" text-anchor="middle" fill="#1E40AF" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">调制隐层 δ₁ ⊙ H₁</text>
+
+  <rect x="644" y="264" width="112" height="32" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="700" y="284" text-anchor="middle" fill="#B45309" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">调制隐层 δ₂ ⊙ H₂</text>
+
+  <line x1="574" y1="264" x2="574" y2="250" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+  <line x1="700" y1="264" x2="700" y2="250" stroke="#B45309" stroke-width="1.4" marker-end="url(#arrowAmber)"/>
+
+  <!-- Base DNN Layers -->
+  <rect x="518" y="314" width="112" height="30" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="574" y="333" text-anchor="middle" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Task 1 DNN 层</text>
+
+  <rect x="644" y="314" width="112" height="30" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="700" y="333" text-anchor="middle" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Task 2 DNN 层</text>
+
+  <line x1="574" y1="314" x2="574" y2="298" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowDark)"/>
+  <line x1="700" y1="314" x2="700" y2="298" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowDark)"/>
+
+  <!-- PPNet Gate NU Box on Right Side -->
+  <rect x="774" y="254" width="138" height="48" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="843" y="274" text-anchor="middle" fill="#115E59" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">PPNet Gate NU</text>
+  <text x="843" y="291" text-anchor="middle" fill="#0F766E" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">生成 δ_task ∈ [0, 2]</text>
+
+  <!-- Prior Feature Input for PPNet -->
+  <rect x="774" y="316" width="138" height="30" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="843" y="335" text-anchor="middle" fill="#92400E" font-size="9.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">个性先验 (User/Item/作者)</text>
+
+  <line x1="843" y1="316" x2="843" y2="304" stroke="#B45309" stroke-width="1.4" marker-end="url(#arrowAmber)"/>
+  <!-- Gate injection arrows into Task 1 and Task 2 modulated units -->
+  <line x1="774" y1="278" x2="758" y2="278" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <path d="M 774 268 L 764 268 L 764 256 L 638 256 L 638 278 L 632 278" fill="none" stroke="#0F766E" stroke-width="1.3" marker-end="url(#arrowTeal)"/>
+
+  <!-- EPNet Region Box (Lower Main Body) -->
+  <rect x="504" y="370" width="422" height="158" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="516" y="389" fill="#0F766E" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第一层调制 EPNet：场景先验轻量调制共享 Embedding (破场景跷跷板)</text>
+
+  <!-- Modulated Scenario Embedding O_ep -->
+  <rect x="518" y="402" width="238" height="34" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="637" y="418" text-anchor="middle" fill="#115E59" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">⊙ 场景个性化表征 O_ep = δ_domain ⊙ E</text>
+  <text x="637" y="431" text-anchor="middle" fill="#0F766E" font-size="9.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">送入各任务塔 (支路 Stop-Grad 保护底层表征)</text>
+
+  <!-- Connect O_ep up to Task 1 and Task 2 DNNs -->
+  <line x1="574" y1="402" x2="574" y2="346" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="700" y1="402" x2="700" y2="346" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- EPNet Gate NU Box -->
+  <rect x="774" y="402" width="138" height="44" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="843" y="421" text-anchor="middle" fill="#115E59" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">EPNet Gate NU</text>
+  <text x="843" y="437" text-anchor="middle" fill="#0F766E" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">生成 δ_domain ∈ [0, 2]</text>
+  <line x1="774" y1="420" x2="758" y2="420" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- Bottom Raw Shared Embedding & Domain Prior -->
+  <rect x="518" y="472" width="238" height="44" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="637" y="491" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全场景共享底层 Embedding E</text>
+  <text x="637" y="506" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">占全模型 99% 参数，汇集十余场景大盘共性</text>
+
+  <rect x="774" y="472" width="138" height="44" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <text x="843" y="491" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">场景强先验特征 F_d</text>
+  <text x="843" y="506" text-anchor="middle" fill="#B45309" font-size="9.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(首页/猜你喜欢/详情页)</text>
+
+  <line x1="637" y1="472" x2="637" y2="438" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowDark)"/>
+  <line x1="843" y1="472" x2="843" y2="448" stroke="#B45309" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+  <!-- Stop-Gradient dashed branch from E to EPNet Gate NU -->
+  <path d="M 710 472 L 710 456 L 810 456 L 810 448" fill="none" stroke="#BE123C" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrowRed)"/>
+  <text x="744" y="467" text-anchor="middle" fill="#BE123C" font-size="8.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Stop-Grad</text>
+</svg>

@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+  <!-- 浅色不透明圆角底板 -->
+  <rect width="960" height="520" rx="16" fill="url(#bgGrad2)" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主标题与副标题 -->
+  <text x="480" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">从稀疏共现到隐向量空间：矩阵分解（MF）泛化与 BPR 成对排序梯度直觉</text>
+  <text x="480" y="56" text-anchor="middle" font-size="12.5" fill="#475569">左：低秩分解 R ≈ P · Qᵀ 跨越零共现死角 ｜ 右：BPR 损失 -ln σ(x̂_ui - x̂_uj) 驱动正样本拉近、负样本推远</text>
+
+  <!-- ==================== 左侧卡片：低秩矩阵分解 ==================== -->
+  <rect x="22" y="72" width="450" height="426" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="34" y="82" width="426" height="34" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="247" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">1. 低秩矩阵分解：填补 99.99% 稀疏矩阵的零共现盲区</text>
+
+  <!-- 稀疏交互矩阵 R (5x5)，左上角 (56, 154)，每格 24x24 -->
+  <text x="116" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">稀疏矩阵 R (m×n)</text>
+  <!-- 列名 -->
+  <text x="68" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">i₁</text>
+  <text x="92" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">i₂</text>
+  <text x="116" y="149" text-anchor="middle" font-size="10.5" fill="#64748B">i₃</text>
+  <text x="140" y="149" text-anchor="middle" font-size="10.5" fill="#64748B">i₄</text>
+  <text x="164" y="149" text-anchor="middle" font-size="10.5" fill="#64748B">i₅</text>
+  <!-- 行名 -->
+  <text x="45" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">u₁</text>
+  <text x="45" y="194" text-anchor="middle" font-size="10.5" fill="#64748B">u₂</text>
+  <text x="45" y="218" text-anchor="middle" font-size="10.5" fill="#64748B">u₃</text>
+  <text x="45" y="242" text-anchor="middle" font-size="10.5" fill="#64748B">u₄</text>
+  <text x="45" y="266" text-anchor="middle" font-size="10.5" fill="#64748B">u₅</text>
+
+  <!-- R 矩阵背景框与格子 -->
+  <rect x="56" y="154" width="120" height="120" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <!-- 已知交互格 (蓝色底) -->
+  <!-- u1: i1, i3 -->
+  <rect x="56" y="154" width="24" height="24" fill="#DBEAFE" stroke="#93C5FD"/>
+  <rect x="80" y="154" width="24" height="24" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="104" y="154" width="24" height="24" fill="#DBEAFE" stroke="#93C5FD"/>
+  <!-- u2: i2, i3 -->
+  <rect x="80" y="178" width="24" height="24" fill="#DBEAFE" stroke="#93C5FD"/>
+  <rect x="104" y="178" width="24" height="24" fill="#DBEAFE" stroke="#93C5FD"/>
+  <!-- u3: i1, i4 -->
+  <rect x="56" y="202" width="24" height="24" fill="#DBEAFE" stroke="#93C5FD"/>
+  <rect x="128" y="202" width="24" height="24" fill="#DBEAFE" stroke="#93C5FD"/>
+  <!-- u4: i2, i4 -->
+  <rect x="80" y="226" width="24" height="24" fill="#DBEAFE" stroke="#93C5FD"/>
+  <rect x="128" y="226" width="24" height="24" fill="#DBEAFE" stroke="#93C5FD"/>
+  <!-- u5: i5 -->
+  <rect x="152" y="250" width="24" height="24" fill="#DBEAFE" stroke="#93C5FD"/>
+
+  <!-- 网格线 -->
+  <g stroke="#CBD5E1" stroke-width="0.8">
+    <line x1="80" y1="154" x2="80" y2="274"/>
+    <line x1="104" y1="154" x2="104" y2="274"/>
+    <line x1="128" y1="154" x2="128" y2="274"/>
+    <line x1="152" y1="154" x2="152" y2="274"/>
+    <line x1="56" y1="178" x2="176" y2="178"/>
+    <line x1="56" y1="202" x2="176" y2="202"/>
+    <line x1="56" y1="226" x2="176" y2="226"/>
+    <line x1="56" y1="250" x2="176" y2="250"/>
+  </g>
+  <!-- 重绘高亮待预测格 (u1, i2) 边框使其醒目 -->
+  <rect x="80" y="154" width="24" height="24" fill="none" stroke="#D97706" stroke-width="1.8"/>
+
+  <!-- R 矩阵内文字 -->
+  <!-- Row 1 -->
+  <text x="68" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">1</text>
+  <text x="92" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">?</text>
+  <text x="116" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">1</text>
+  <text x="140" y="170" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <text x="164" y="170" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <!-- Row 2 -->
+  <text x="68" y="194" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <text x="92" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">1</text>
+  <text x="116" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">1</text>
+  <text x="140" y="194" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <text x="164" y="194" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <!-- Row 3 -->
+  <text x="68" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">1</text>
+  <text x="92" y="218" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <text x="116" y="218" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <text x="140" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">1</text>
+  <text x="164" y="218" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <!-- Row 4 -->
+  <text x="68" y="242" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <text x="92" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">1</text>
+  <text x="116" y="242" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <text x="140" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">1</text>
+  <text x="164" y="242" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <!-- Row 5 -->
+  <text x="68" y="266" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <text x="92" y="266" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <text x="116" y="266" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <text x="140" y="266" text-anchor="middle" font-size="10" fill="#CBD5E1">·</text>
+  <text x="164" y="266" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">1</text>
+
+  <text x="116" y="292" text-anchor="middle" font-size="10.5" fill="#B45309" font-weight="600">i₁ 与 i₂ 零共现！</text>
+
+  <!-- 约等于符号 -->
+  <text x="195" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">≈</text>
+
+  <!-- 用户隐矩阵 P (5x2)，左上角 (214, 154)，每格 28x24 -->
+  <text x="242" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">P (m×d)</text>
+  <rect x="214" y="154" width="56" height="120" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.2"/>
+  <!-- 高亮 u1 行 -->
+  <rect x="214" y="154" width="56" height="24" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.4"/>
+  <g stroke="#5EEAD4" stroke-width="0.8">
+    <line x1="242" y1="154" x2="242" y2="274"/>
+    <line x1="214" y1="178" x2="270" y2="178"/>
+    <line x1="214" y1="202" x2="270" y2="202"/>
+    <line x1="214" y1="226" x2="270" y2="226"/>
+    <line x1="214" y1="250" x2="270" y2="250"/>
+  </g>
+  <g font-size="10" text-anchor="middle" fill="#115E59">
+    <text x="228" y="170" font-weight="700">0.8</text><text x="256" y="170" font-weight="700">0.2</text>
+    <text x="228" y="194">0.7</text><text x="256" y="194">0.3</text>
+    <text x="228" y="218">0.8</text><text x="256" y="218">0.3</text>
+    <text x="228" y="242">0.7</text><text x="256" y="242">0.2</text>
+    <text x="228" y="266">0.1</text><text x="256" y="266">0.9</text>
+  </g>
+  <text x="242" y="292" text-anchor="middle" font-size="10.5" fill="#0F766E">用户隐向量</text>
+
+  <!-- 乘号 -->
+  <text x="286" y="220" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">×</text>
+
+  <!-- 物品隐矩阵 Q^T (2x5)，左上角 (302, 186)，每格 30x25 -->
+  <text x="377" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Qᵀ (d×n, d ≪ m,n)</text>
+  <text x="317" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">i₁</text>
+  <text x="347" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">i₂</text>
+  <text x="377" y="179" text-anchor="middle" font-size="10" fill="#64748B">i₃</text>
+  <text x="407" y="179" text-anchor="middle" font-size="10" fill="#64748B">i₄</text>
+  <text x="437" y="179" text-anchor="middle" font-size="10" fill="#64748B">i₅</text>
+
+  <rect x="302" y="186" width="150" height="50" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.2"/>
+  <!-- 高亮 i2 列 -->
+  <rect x="332" y="186" width="30" height="50" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <g stroke="#93C5FD" stroke-width="0.8">
+    <line x1="332" y1="186" x2="332" y2="236"/>
+    <line x1="362" y1="186" x2="362" y2="236"/>
+    <line x1="392" y1="186" x2="392" y2="236"/>
+    <line x1="422" y1="186" x2="422" y2="236"/>
+    <line x1="302" y1="211" x2="452" y2="211"/>
+  </g>
+  <rect x="332" y="186" width="30" height="50" fill="none" stroke="#D97706" stroke-width="1.5"/>
+
+  <g font-size="10" text-anchor="middle" fill="#1E3A8A">
+    <!-- Row 1 -->
+    <text x="317" y="203" font-weight="700">0.9</text>
+    <text x="347" y="203" font-weight="700" fill="#B45309">0.8</text>
+    <text x="377" y="203">0.8</text>
+    <text x="407" y="203">0.9</text>
+    <text x="437" y="203">0.1</text>
+    <!-- Row 2 -->
+    <text x="317" y="228" font-weight="700">0.2</text>
+    <text x="347" y="228" font-weight="700" fill="#B45309">0.3</text>
+    <text x="377" y="228">0.2</text>
+    <text x="407" y="228">0.3</text>
+    <text x="437" y="228">0.9</text>
+  </g>
+  <text x="366" y="256" text-anchor="middle" font-size="10.2" fill="#1E3A8A" font-weight="600">i₁=[0.9,0.2]ᵀ 与 i₂=[0.8,0.3]ᵀ</text>
+  <text x="366" y="273" text-anchor="middle" font-size="10.2" fill="#0F766E" font-weight="600">借桥梁品 i₃,i₄ 聚向同一隐空间</text>
+
+  <!-- 左侧底部原理解析面板 -->
+  <rect x="34" y="308" width="426" height="176" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="46" y="330" font-size="12" font-weight="700" fill="#1E3A8A">跨越零共现鸿沟（对比 ItemCF / Swing 统计方法）：</text>
+  <text x="46" y="353" font-size="11.2" fill="#334155">• 传统死角：i₁ 与 i₂ 无共同点击（|U_i₁ ∩ U_i₂|=0），CF 得分恒为 0</text>
+  <text x="46" y="375" font-size="11.2" fill="#334155">• 隐空间传递：点 i₁ 的 {u₁,u₃} 与点 i₂ 的 {u₂,u₄} 均点过 {i₃,i₄}，</text>
+  <text x="56" y="395" font-size="11.2" fill="#334155">梯度下降自动将 q_i₁ 与 q_i₂ 压缩至高度相近的稠密隐坐标</text>
+  <text x="46" y="420" font-size="11.5" font-weight="700" fill="#B45309">• 泛化打分：x̂(u₁,i₂) = p_u₁ᵀ q_i₂ = 0.8×0.8 + 0.2×0.3 = 0.70</text>
+  <text x="46" y="444" font-size="11.2" fill="#1E3A8A" font-weight="600">• BiasSVD 剥离偏置：x̂_ui = μ + b_u + b_i + p_uᵀ q_i</text>
+  <text x="56" y="465" font-size="10.8" fill="#475569">分离苛刻用户偏置 b_u 与大众爆款偏置 b_i，让内积专注纯粹个性化</text>
+
+
+  <!-- ==================== 右侧卡片：BPR 成对排序几何空间 ==================== -->
+  <rect x="488" y="72" width="450" height="426" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="500" y="82" width="426" height="34" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="713" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">2. BPR 成对排序学习：隐空间中的向量拉近与推远</text>
+
+  <!-- 2D 隐向量坐标系：原点 O(542, 298) -->
+  <!-- 等内积参考弧线 -->
+  <path d="M 595 135 A 185 185 0 0 1 785 288" fill="none" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+  <!-- 坐标轴 -->
+  <line x1="530" y1="298" x2="912" y2="298" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+  <line x1="542" y1="310" x2="542" y2="128" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+  <text x="910" y="314" text-anchor="end" font-size="10.5" fill="#64748B">隐维度 1</text>
+  <text x="548" y="135" font-size="10.5" fill="#64748B">隐维度 2</text>
+
+  <!-- 1. 用户向量 p_u: (542, 298) -> (776, 198) -->
+  <line x1="542" y1="298" x2="776" y2="198" stroke="#1E3A8A" stroke-width="2.8" marker-end="url(#arrowBlue)"/>
+  <text x="785" y="201" font-size="12.2" font-weight="700" fill="#1E3A8A">用户向量 p_u</text>
+
+  <!-- 2. 正样本向量 q_i (更新前): (542, 298) -> (634, 162) -->
+  <line x1="542" y1="298" x2="634" y2="162" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+  <text x="626" y="156" text-anchor="end" font-size="11.5" font-weight="700" fill="#0F766E">正样本 q_i</text>
+
+  <!-- 更新后正样本向量 q_i' (虚线): (542, 298) -> (712, 174) -->
+  <line x1="542" y1="298" x2="712" y2="174" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7" marker-end="url(#arrowTeal)"/>
+  <text x="720" y="177" font-size="11" font-weight="600" fill="#0F766E">q_i' (拉近后)</text>
+
+  <!-- 正样本拉近梯度位移箭头: (640, 163) -> (705, 173) -->
+  <line x1="640" y1="163" x2="705" y2="173" stroke="#059669" stroke-width="2.2" stroke-dasharray="3,2" marker-end="url(#arrowTeal)"/>
+  <rect x="652" y="124" width="192" height="23" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.1"/>
+  <text x="748" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">拉近正样本：+η·σ(-Δx)·p_u</text>
+
+  <!-- 3. 负样本向量 q_j (更新前): (542, 298) -> (745, 238) -->
+  <line x1="542" y1="298" x2="745" y2="238" stroke="#BE123C" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+  <text x="754" y="241" font-size="11.5" font-weight="700" fill="#BE123C">负样本 q_j</text>
+
+  <!-- 更新后负样本向量 q_j' (虚线): (542, 298) -> (664, 281) -->
+  <line x1="542" y1="298" x2="664" y2="281" stroke="#BE123C" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7" marker-end="url(#arrowRed)"/>
+  <text x="670" y="291" font-size="11" font-weight="600" fill="#BE123C">q_j' (推远后)</text>
+
+  <!-- 负样本推远梯度位移箭头: (740, 242) -> (671, 277) -->
+  <line x1="740" y1="242" x2="671" y2="277" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="3,2" marker-end="url(#arrowRed)"/>
+  <rect x="728" y="254" width="194" height="23" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.1"/>
+  <text x="825" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">推远负样本：-η·σ(-Δx)·p_u</text>
+
+  <!-- 原点圆点 -->
+  <circle cx="542" cy="298" r="3.5" fill="#334155"/>
+
+  <!-- 右侧底部 BPR 原理解析面板 -->
+  <rect x="500" y="324" width="426" height="160" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="512" y="346" font-size="12" font-weight="700" fill="#0F766E">BPR 三元组 (u, i, j) 相对排序机理（光滑近似 GAUC）：</text>
+  <text x="512" y="369" font-size="11.2" fill="#334155">• 隐式反馈真谛：未点 j 可能是未曝光，绝不能全填 0 套 MSE</text>
+  <text x="512" y="392" font-size="11.5" font-weight="700" fill="#1E3A8A">• 单对损失：ℓ_BPR = -ln σ(Δx)，分差 Δx = p_uᵀ q_i - p_uᵀ q_j</text>
+  <text x="512" y="415" font-size="11.2" fill="#334155">• 自适应梯度权重 σ(-Δx) = 1 - σ(Δx) 自动聚焦困难样本对：</text>
+  <text x="522" y="438" font-size="11.2" font-weight="600" fill="#BE123C">▸ 困难错排对 (x̂_ui &lt; x̂_uj，Δx &lt; 0)：σ(-Δx) → 1，大步长猛纠偏</text>
+  <text x="522" y="460" font-size="11.2" font-weight="600" fill="#0F766E">▸ 简单已排对 (x̂_ui ≫ x̂_uj，Δx ≫ 0)：σ(-Δx) → 0，梯度平滑归零</text>
+</svg>

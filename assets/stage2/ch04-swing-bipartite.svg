@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 浅色不透明圆角底板（兼容 GitHub 暗色/浅色模式） -->
+  <rect width="960" height="520" rx="16" fill="url(#bgGrad)" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主标题与副标题 -->
+  <text x="480" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">阿里 Swing 二部图机制：识别刷单同质小圈子 vs 提纯独立跨圈强关联</text>
+  <text x="480" y="56" text-anchor="middle" font-size="12.5" fill="#475569">单对共同用户投票权重 = 1 / (α + |I_u ∩ I_v|) （取平滑系数 α = 1，二部图重叠 4-环越多，单次共购证据越廉价）</text>
+
+  <!-- ==================== 左侧卡片：黑产刷单团伙 / 同质小圈子 ==================== -->
+  <rect x="22" y="72" width="448" height="426" rx="12" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.5"/>
+  <rect x="34" y="82" width="424" height="34" rx="8" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
+  <text x="246" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#BE123C">场景 A：黑产刷单团伙 / 同质小圈子（重度降权）</text>
+
+  <!-- 左侧二部图连线：先画背景陪刷虚线边，再画目标物品实线边 -->
+  <!-- 用户 u1 中心底部 (150, 180)，用户 u2 中心底部 (342, 180) -->
+  <!-- 8 个商品顶部中心 y=276，x 分别为: 62, 114, 166, 218, 270, 322, 374, 426 -->
+  <g stroke="#FDA4AF" stroke-width="1.35" stroke-dasharray="4,2.5" opacity="0.9">
+    <!-- u1 到 k1~k6 -->
+    <line x1="150" y1="180" x2="166" y2="276"/>
+    <line x1="150" y1="180" x2="218" y2="276"/>
+    <line x1="150" y1="180" x2="270" y2="276"/>
+    <line x1="150" y1="180" x2="322" y2="276"/>
+    <line x1="150" y1="180" x2="374" y2="276"/>
+    <line x1="150" y1="180" x2="426" y2="276"/>
+    <!-- u2 到 k1~k6 -->
+    <line x1="342" y1="180" x2="166" y2="276"/>
+    <line x1="342" y1="180" x2="218" y2="276"/>
+    <line x1="342" y1="180" x2="270" y2="276"/>
+    <line x1="342" y1="180" x2="322" y2="276"/>
+    <line x1="342" y1="180" x2="374" y2="276"/>
+    <line x1="342" y1="180" x2="426" y2="276"/>
+  </g>
+
+  <!-- u1, u2 到目标物品 i (62, 276) 与 j (114, 276) 的秋千 4-环实线 -->
+  <g stroke="#BE123C" stroke-width="2.2">
+    <line x1="150" y1="180" x2="62" y2="276"/>
+    <line x1="150" y1="180" x2="114" y2="276"/>
+    <line x1="342" y1="180" x2="62" y2="276"/>
+    <line x1="342" y1="180" x2="114" y2="276"/>
+  </g>
+
+  <!-- 连线中部的悬浮提示胶囊 -->
+  <rect x="156" y="213" width="180" height="25" rx="12.5" fill="#FFF1F2" stroke="#FB7185" stroke-width="1.2"/>
+  <text x="246" y="230" text-anchor="middle" font-size="11.5" font-weight="700" fill="#BE123C">捆绑共购 8 件（同质噪音）</text>
+
+  <!-- 左侧用户节点 u1, u2 -->
+  <rect x="90" y="140" width="120" height="40" rx="20" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.8"/>
+  <text x="150" y="165" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9F1239">用户 u₁ (水军甲)</text>
+
+  <rect x="282" y="140" width="120" height="40" rx="20" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.8"/>
+  <text x="342" y="165" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9F1239">用户 u₂ (水军乙)</text>
+
+  <!-- 左侧下层 8 个共同交互物品节点 -->
+  <!-- 目标物品 i, j -->
+  <rect x="40" y="276" width="44" height="38" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="62" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">品 i</text>
+
+  <rect x="92" y="276" width="44" height="38" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="114" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">品 j</text>
+
+  <!-- 其余 6 件陪刷商品 k1 ~ k6 -->
+  <rect x="144" y="276" width="44" height="38" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="166" y="299" text-anchor="middle" font-size="11.5" fill="#9F1239">品 k₁</text>
+
+  <rect x="196" y="276" width="44" height="38" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="218" y="299" text-anchor="middle" font-size="11.5" fill="#9F1239">品 k₂</text>
+
+  <rect x="248" y="276" width="44" height="38" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="270" y="299" text-anchor="middle" font-size="11.5" fill="#9F1239">品 k₃</text>
+
+  <rect x="300" y="276" width="44" height="38" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="322" y="299" text-anchor="middle" font-size="11.5" fill="#9F1239">品 k₄</text>
+
+  <rect x="352" y="276" width="44" height="38" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="374" y="299" text-anchor="middle" font-size="11.5" fill="#9F1239">品 k₅</text>
+
+  <rect x="404" y="276" width="44" height="38" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="426" y="299" text-anchor="middle" font-size="11.5" fill="#9F1239">品 k₆</text>
+
+  <!-- 商品分组底部括号说明 -->
+  <text x="88" y="333" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">目标对 (i, j)</text>
+  <text x="296" y="333" text-anchor="middle" font-size="11" fill="#881337">其余 6 件跟风 / 陪刷共同交互商品</text>
+
+  <!-- 左侧底部计算拆解框 -->
+  <rect x="34" y="348" width="424" height="136" rx="8" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
+  <text x="46" y="370" font-size="11.5" font-weight="700" fill="#9F1239">• 传统 CF 盲区：记为 +2 人共购（无视两人捆绑刷单的异常重合）</text>
+  <text x="46" y="393" font-size="11.5" fill="#334155">• 用户对交集规模：|I_u₁ ∩ I_u₂| = 8 件（分母急剧膨胀）</text>
+  <text x="46" y="417" font-size="12.2" font-weight="700" fill="#BE123C">• Swing 边权 = 1 / (1 + 8) = 1/9 ≈ 0.111（重度衰减）</text>
+  <text x="46" y="440" font-size="11.2" fill="#881337">• 直觉：买啥都一致的小圈子共购 i, j 毫不稀奇，投票权重打一折</text>
+  <!-- 权重进度条 -->
+  <text x="46" y="467" font-size="11" font-weight="600" fill="#64748B">置信度权重：</text>
+  <rect x="118" y="458" width="320" height="10" rx="5" fill="#E2E8F0"/>
+  <rect x="118" y="458" width="36" height="10" rx="5" fill="#BE123C"/>
+
+
+  <!-- ==================== 右侧卡片：背景迥异的独立真实用户 ==================== -->
+  <rect x="490" y="72" width="448" height="426" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="502" y="82" width="424" height="34" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="714" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">场景 B：背景迥异的独立真实用户（高置信度提纯）</text>
+
+  <!-- 右侧二部图连线 -->
+  <!-- 用户 u3 底部 (614, 180)，用户 u4 底部 (814, 180) -->
+  <!-- u3 独有商品中心: 533, 587, 641；共同目标物品 i: 699, j: 753；u4 独有商品中心: 815, 875 -->
+  <g stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="3.5,2.5">
+    <!-- u3 各自独立购买 -->
+    <line x1="614" y1="180" x2="533" y2="276"/>
+    <line x1="614" y1="180" x2="587" y2="276"/>
+    <line x1="614" y1="180" x2="641" y2="276"/>
+    <!-- u4 各自独立购买 -->
+    <line x1="814" y1="180" x2="815" y2="276"/>
+    <line x1="814" y1="180" x2="875" y2="276"/>
+  </g>
+
+  <!-- u3, u4 唯一交汇于物品 i (699, 276) 与 j (753, 276) 的高置信秋千 4-环 -->
+  <g stroke="#0F766E" stroke-width="2.5">
+    <line x1="614" y1="180" x2="699" y2="276"/>
+    <line x1="614" y1="180" x2="753" y2="276"/>
+    <line x1="814" y1="180" x2="699" y2="276"/>
+    <line x1="814" y1="180" x2="753" y2="276"/>
+  </g>
+
+  <!-- 连线中部的悬浮提示胶囊 -->
+  <rect x="634" y="213" width="168" height="25" rx="12.5" fill="#F0FDFA" stroke="#2DD4BF" stroke-width="1.2"/>
+  <text x="718" y="230" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">唯一交集：纯净秋千环</text>
+
+  <!-- 右侧用户节点 u3, u4 -->
+  <rect x="548" y="140" width="132" height="40" rx="20" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="614" y="165" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115E59">用户 u₃ (数码极客)</text>
+
+  <rect x="748" y="140" width="132" height="40" rx="20" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <text x="814" y="165" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">用户 u₄ (露营达人)</text>
+
+  <!-- 右侧下层商品节点 -->
+  <!-- u3 独有 3 件 -->
+  <rect x="509" y="276" width="48" height="38" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="533" y="299" text-anchor="middle" font-size="11" fill="#64748B">机械轴</text>
+
+  <rect x="563" y="276" width="48" height="38" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="587" y="299" text-anchor="middle" font-size="11" fill="#64748B">路由器</text>
+
+  <rect x="617" y="276" width="48" height="38" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="641" y="299" text-anchor="middle" font-size="11" fill="#64748B">显示器</text>
+
+  <!-- 唯一交汇的目标物品 i, j -->
+  <rect x="676" y="276" width="46" height="38" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.2"/>
+  <text x="699" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">品 i</text>
+
+  <rect x="730" y="276" width="46" height="38" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.2"/>
+  <text x="753" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">品 j</text>
+
+  <!-- u4 独有 2 件 -->
+  <rect x="789" y="276" width="52" height="38" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="815" y="299" text-anchor="middle" font-size="11" fill="#64748B">冲锋衣</text>
+
+  <rect x="849" y="276" width="52" height="38" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="875" y="299" text-anchor="middle" font-size="11" fill="#64748B">露营灯</text>
+
+  <!-- 商品分组底部说明 -->
+  <text x="587" y="333" text-anchor="middle" font-size="11" fill="#64748B">u₃ 独有购买</text>
+  <text x="726" y="333" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">跨圈唯一交汇 (i, j)</text>
+  <text x="845" y="333" text-anchor="middle" font-size="11" fill="#64748B">u₄ 独有购买</text>
+
+  <!-- 右侧底部计算拆解框 -->
+  <rect x="502" y="348" width="424" height="136" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="514" y="370" font-size="11.5" font-weight="700" fill="#115E59">• 传统 CF 视角：同记 +2 人共购（真关联信号易被水军淹没）</text>
+  <text x="514" y="393" font-size="11.5" fill="#334155">• 用户对交集规模：|I_u₃ ∩ I_u₄| = 2 件（除 i, j 外无其他重合）</text>
+  <text x="514" y="417" font-size="12.2" font-weight="700" fill="#0F766E">• Swing 边权 = 1 / (1 + 2) = 1/3 ≈ 0.333（水军对的 3 倍）</text>
+  <text x="514" y="440" font-size="11.2" fill="#134E4A">• 直觉：品味迥异的两人不约而同共购 i, j，印证物品内在强关联</text>
+  <!-- 权重进度条 -->
+  <text x="514" y="467" font-size="11" font-weight="600" fill="#64748B">置信度权重：</text>
+  <rect x="586" y="458" width="320" height="10" rx="5" fill="#E2E8F0"/>
+  <rect x="586" y="458" width="107" height="10" rx="5" fill="#0F766E"/>
+</svg>

@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arrowBlue2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowTeal2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowRed2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrowAmber2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Background -->
+  <rect x="2" y="2" width="956" height="596" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Top Header Banner -->
+  <rect x="20" y="16" width="920" height="54" rx="10" fill="#1E3A8A"/>
+  <text x="480" y="38" text-anchor="middle" fill="#FFFFFF" font-size="16.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">毫秒级向量检索引擎（IVF-PQ vs HNSW）与多兴趣胶囊召回几何图解</text>
+  <text x="480" y="58" text-anchor="middle" fill="#BFDBFE" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">上半部：亿级向量 5ms 近似最近邻搜索两大工业索引 · 下半部：打破单向量均值死区的多兴趣胶囊解耦</text>
+
+  <!-- ==================== TOP LEFT: IVF-PQ ==================== -->
+  <rect x="20" y="82" width="452" height="250" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="20" y="82" width="452" height="32" rx="10" fill="#EFF6FF"/>
+  <text x="246" y="103" text-anchor="middle" fill="#1E3A8A" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">一(A) IVF-PQ：倒排聚类缩圈 + 乘积量化省内存</text>
+
+  <!-- IVF Sub-panel -->
+  <text x="122" y="132" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">① IVF 倒排分桶 (只搜 nprobe 簇)</text>
+  <rect x="34" y="140" width="176" height="142" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <!-- Cluster 1 (hit) -->
+  <circle cx="84" cy="186" r="34" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <circle cx="84" cy="186" r="4" fill="#1E3A8A"/>
+  <text x="72" y="176" fill="#1E3A8A" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">C₁</text>
+  <!-- Cluster 2 (hit) -->
+  <circle cx="158" cy="184" r="32" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+  <circle cx="158" cy="184" r="4" fill="#0F766E"/>
+  <text x="166" y="176" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">C₂</text>
+  <!-- Cluster 3 & 4 (skipped) -->
+  <circle cx="82" cy="248" r="22" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="3,2"/>
+  <circle cx="156" cy="248" r="22" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="3,2"/>
+  <text x="122" y="276" text-anchor="middle" fill="#64748B" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">跳过其余 98% 远距离聚类桶</text>
+  <!-- Query point u -->
+  <circle cx="120" cy="185" r="5" fill="#BE123C"/>
+  <text x="120" y="173" text-anchor="middle" fill="#BE123C" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">u</text>
+  <line x1="115" y1="185" x2="91" y2="186" stroke="#BE123C" stroke-width="1.4" marker-end="url(#arrowRed2)"/>
+  <line x1="125" y1="185" x2="151" y2="184" stroke="#BE123C" stroke-width="1.4" marker-end="url(#arrowRed2)"/>
+
+  <!-- PQ Sub-panel -->
+  <text x="340" y="132" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">② PQ 切段量化 + 查距离表加速</text>
+  <rect x="222" y="140" width="236" height="142" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <!-- Original 128d vector -->
+  <text x="340" y="156" text-anchor="middle" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">原始 128 维 float32 (512 Bytes) 切 M=4 段：</text>
+  <rect x="234" y="163" width="53" height="24" rx="3" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="260" y="179" text-anchor="middle" fill="#1E3A8A" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">段1(32d)</text>
+  <rect x="287" y="163" width="53" height="24" rx="3" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="313" y="179" text-anchor="middle" fill="#1E3A8A" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">段2(32d)</text>
+  <rect x="340" y="163" width="53" height="24" rx="3" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="366" y="179" text-anchor="middle" fill="#1E3A8A" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">段3(32d)</text>
+  <rect x="393" y="163" width="53" height="24" rx="3" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="419" y="179" text-anchor="middle" fill="#1E3A8A" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">段4(32d)</text>
+
+  <line x1="340" y1="189" x2="340" y2="207" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal2)"/>
+  <text x="394" y="202" fill="#64748B" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">每段 256 码本</text>
+
+  <!-- Quantized 4-byte IDs -->
+  <rect x="246" y="210" width="47" height="24" rx="3" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="269" y="226" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">ID=42</text>
+  <rect x="293" y="210" width="47" height="24" rx="3" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="316" y="226" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">ID=07</text>
+  <rect x="340" y="210" width="47" height="24" rx="3" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="363" y="226" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">ID=198</text>
+  <rect x="387" y="210" width="47" height="24" rx="3" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="410" y="226" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">ID=63</text>
+
+  <text x="340" y="253" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">仅占 4 Bytes（内存暴降 128 倍！）</text>
+  <text x="340" y="271" text-anchor="middle" fill="#475569" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">预计算 u 到码本距离表，4 次查表相加即得内积</text>
+
+  <!-- IVF-PQ Summary Strip -->
+  <rect x="34" y="292" width="424" height="28" rx="6" fill="#EFF6FF"/>
+  <text x="246" y="310" text-anchor="middle" fill="#1E3A8A" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">优势：单机可装数亿向量、内存极省；代价：量化有损，Top-K 召回率略低于图索引</text>
+
+  <!-- ==================== TOP RIGHT: HNSW ==================== -->
+  <rect x="488" y="82" width="452" height="250" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="488" y="82" width="452" height="32" rx="10" fill="#F0FDFA"/>
+  <text x="714" y="103" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">一(B) HNSW：分层小世界导航图（高速跨城 → 街道精搜）</text>
+
+  <!-- Layer 2 -->
+  <rect x="504" y="124" width="420" height="44" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="516" y="150" fill="#B45309" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Layer 2 (高速层)</text>
+  <circle cx="634" cy="146" r="6" fill="#B45309"/>
+  <text x="634" y="136" text-anchor="middle" fill="#B45309" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">入口点</text>
+  <circle cx="784" cy="146" r="6" fill="#BE123C"/>
+  <line x1="640" y1="146" x2="775" y2="146" stroke="#BE123C" stroke-width="2.2" marker-end="url(#arrowRed2)"/>
+  <text x="708" y="140" text-anchor="middle" fill="#BE123C" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">大跨度远跳</text>
+
+  <!-- Drop L2 -> L1 -->
+  <line x1="784" y1="152" x2="784" y2="190" stroke="#BE123C" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arrowRed2)"/>
+
+  <!-- Layer 1 -->
+  <rect x="504" y="178" width="420" height="44" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="516" y="204" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Layer 1 (主干层)</text>
+  <line x1="634" y1="200" x2="848" y2="200" stroke="#CBD5E1" stroke-width="1.4"/>
+  <circle cx="634" cy="200" r="5" fill="#94A3B8"/>
+  <circle cx="708" cy="200" r="5" fill="#94A3B8"/>
+  <circle cx="784" cy="200" r="6" fill="#BE123C"/>
+  <circle cx="848" cy="200" r="6" fill="#BE123C"/>
+  <line x1="790" y1="200" x2="839" y2="200" stroke="#BE123C" stroke-width="2.2" marker-end="url(#arrowRed2)"/>
+  <text x="816" y="193" text-anchor="middle" fill="#BE123C" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">中距逼近</text>
+
+  <!-- Drop L1 -> L0 -->
+  <line x1="848" y1="206" x2="848" y2="246" stroke="#BE123C" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arrowRed2)"/>
+
+  <!-- Layer 0 -->
+  <rect x="504" y="232" width="420" height="50" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+  <text x="516" y="261" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Layer 0 (全量层)</text>
+  <line x1="634" y1="257" x2="892" y2="257" stroke="#CBD5E1" stroke-width="1.4"/>
+  <circle cx="634" cy="257" r="4.5" fill="#94A3B8"/>
+  <circle cx="672" cy="257" r="4.5" fill="#94A3B8"/>
+  <circle cx="708" cy="257" r="4.5" fill="#94A3B8"/>
+  <circle cx="746" cy="257" r="4.5" fill="#94A3B8"/>
+  <circle cx="784" cy="257" r="4.5" fill="#94A3B8"/>
+  <circle cx="816" cy="257" r="4.5" fill="#94A3B8"/>
+  <circle cx="848" cy="257" r="5.5" fill="#BE123C"/>
+  <circle cx="888" cy="257" r="6.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="854" y1="257" x2="879" y2="257" stroke="#BE123C" stroke-width="2.2" marker-end="url(#arrowRed2)"/>
+  <text x="888" y="244" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">命中近邻 u</text>
+
+  <!-- HNSW Summary Strip -->
+  <rect x="504" y="292" width="420" height="28" rx="6" fill="#F0FDFA"/>
+  <text x="714" y="310" text-anchor="middle" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">优势：O(log N) 极低延迟、召回率奇高(&gt;98%)；代价：需存原向量+多层邻接边，吃内存</text>
+
+  <!-- ==================== BOTTOM PANEL: SINGLE VECTOR VS MIND MULTI-INTEREST ==================== -->
+  <rect x="20" y="346" width="920" height="236" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="20" y="346" width="920" height="34" rx="10" fill="#FFF1F2"/>
+  <text x="480" y="368" text-anchor="middle" fill="#BE123C" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">二、突破单向量表达瓶颈：单双塔均值死区 vs 阿里 MIND 动态路由多兴趣胶囊</text>
+
+  <!-- Bottom Left: Single Vector Failure -->
+  <rect x="36" y="390" width="428" height="178" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4"/>
+  <text x="250" y="410" text-anchor="middle" fill="#BE123C" font-size="12.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">传统单双塔：强行压缩成 1 个平均向量 u_avg</text>
+
+  <!-- User History List -->
+  <rect x="48" y="422" width="114" height="122" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="105" y="441" text-anchor="middle" fill="#334155" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">同一宝爸点击流</text>
+  <line x1="58" y1="448" x2="152" y2="448" stroke="#E2E8F0"/>
+  <text x="105" y="467" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">1. 显卡深度评测</text>
+  <text x="105" y="487" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">2. 机械键盘拆解</text>
+  <text x="105" y="509" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">3. 幼儿早教绘本</text>
+  <text x="105" y="529" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">4. 婴儿辅食餐椅</text>
+
+  <!-- Vector Space Single Vector -->
+  <rect x="174" y="422" width="276" height="122" rx="8" fill="#FFFFFF" stroke="#FECDD3"/>
+  <!-- Digital Cluster -->
+  <circle cx="404" cy="452" r="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="404" y="456" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">数码簇</text>
+  <!-- Baby Cluster -->
+  <circle cx="404" cy="516" r="24" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <text x="404" y="520" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">母婴簇</text>
+
+  <!-- Origin and Vectors -->
+  <circle cx="196" cy="484" r="4" fill="#334155"/>
+  <line x1="196" y1="484" x2="378" y2="454" stroke="#93C5FD" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="196" y1="484" x2="378" y2="514" stroke="#FCD34D" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <!-- Dead zone average vector -->
+  <line x1="196" y1="484" x2="306" y2="484" stroke="#BE123C" stroke-width="2.6" marker-end="url(#arrowRed2)"/>
+  <rect x="312" y="472" width="76" height="24" rx="5" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.3"/>
+  <text x="350" y="488" text-anchor="middle" fill="#BE123C" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">均值死区!</text>
+
+  <text x="250" y="559" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">落在两簇夹缝无人区：既召回不了硬核数码，也漏掉母婴好物</text>
+
+  <!-- Bottom Right: MIND Multi-Interest Capsules -->
+  <rect x="496" y="390" width="428" height="178" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="710" y="410" text-anchor="middle" fill="#0F766E" font-size="12.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">MIND 多兴趣胶囊：动态路由软聚类输出 K 个向量</text>
+
+  <!-- Dynamic Routing Capsule Box -->
+  <rect x="508" y="422" width="138" height="122" rx="8" fill="#FFFFFF" stroke="#99F6E4"/>
+  <text x="577" y="440" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">B2I 动态路由 (3轮)</text>
+  <rect x="516" y="449" width="122" height="25" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="577" y="465" text-anchor="middle" fill="#1E3A8A" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">胶囊 u₁：硬核数码</text>
+  <rect x="516" y="481" width="122" height="25" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="577" y="497" text-anchor="middle" fill="#B45309" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">胶囊 u₂：母婴育儿</text>
+  <text x="577" y="522" text-anchor="middle" fill="#475569" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">训练: Label-Aware 注意力</text>
+  <text x="577" y="536" text-anchor="middle" fill="#0F766E" font-size="9.6" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">线上: K 路并发查 ANN</text>
+
+  <!-- Vector Space Multi-Vector Hit -->
+  <rect x="656" y="422" width="256" height="122" rx="8" fill="#FFFFFF" stroke="#99F6E4"/>
+  <!-- Digital Cluster -->
+  <circle cx="868" cy="452" r="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="868" y="456" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">数码簇</text>
+  <!-- Baby Cluster -->
+  <circle cx="868" cy="516" r="24" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+  <text x="868" y="520" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">母婴簇</text>
+
+  <!-- Origin and K Capsule Vectors -->
+  <circle cx="676" cy="484" r="4" fill="#0F766E"/>
+  <line x1="676" y1="484" x2="841" y2="454" stroke="#1E3A8A" stroke-width="2.3" marker-end="url(#arrowBlue2)"/>
+  <text x="756" y="458" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">胶囊 u₁ 精准命中</text>
+
+  <line x1="676" y1="484" x2="841" y2="514" stroke="#B45309" stroke-width="2.3" marker-end="url(#arrowAmber2)"/>
+  <text x="756" y="516" text-anchor="middle" fill="#B45309" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">胶囊 u₂ 精准命中</text>
+
+  <text x="772" y="488" text-anchor="middle" fill="#94A3B8" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">（避开夹缝死区）</text>
+
+  <text x="710" y="559" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">每个胶囊专注单一纯粹兴趣，K 路检索归并兼顾精度与广度</text>
+</svg>

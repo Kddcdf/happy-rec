@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Light rounded background card for GitHub Dark/Light Mode compatibility -->
+  <rect x="2" y="2" width="956" height="556" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Top Header Banner -->
+  <rect x="20" y="16" width="920" height="54" rx="10" fill="#1E3A8A"/>
+  <text x="480" y="38" text-anchor="middle" fill="#FFFFFF" font-size="16.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">双塔召回解耦架构、离线-在线推理闭环与批内负采样 LogQ 纠偏机制</text>
+  <text x="480" y="58" text-anchor="middle" fill="#BFDBFE" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">左右严格解耦支撑亿级候选 5ms 检索 · 批内矩阵复用算力 · -ln Q(i) 重要性采样消除热门打压 · 温度系数 τ 锐化梯度</text>
+
+  <!-- ==================== LEFT PANEL: TWO-TOWER ARCHITECTURE ==================== -->
+  <rect x="20" y="82" width="452" height="460" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="20" y="82" width="452" height="34" rx="10" fill="#EFF6FF"/>
+  <text x="246" y="104" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">一、双塔左右严格解耦：离线预计算 + 线上单次推理</text>
+
+  <!-- Top Left: Offline Training Box -->
+  <rect x="34" y="126" width="194" height="72" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="131" y="145" text-anchor="middle" fill="#B45309" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">【离线训练】顶部内积匹配</text>
+  <text x="131" y="164" text-anchor="middle" fill="#78350F" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">logit = ⟨u, vᵢ⟩ / τ - ln Q(i)</text>
+  <text x="131" y="182" text-anchor="middle" fill="#92400E" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">采样式 Softmax 反向更新双塔</text>
+
+  <!-- Top Right: Online Serving ANN Box -->
+  <rect x="244" y="126" width="214" height="72" rx="8" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="351" y="145" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">【线上服务】ANN 向量检索引擎</text>
+  <text x="351" y="164" text-anchor="middle" fill="#115E59" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">离线灌入亿级 vᵢ (Faiss / Milvus)</text>
+  <text x="351" y="182" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">拿实时 u 检索 Top-K 近邻 (≤ 5ms)</text>
+
+  <!-- User Vector u -->
+  <rect x="46" y="228" width="160" height="44" rx="8" fill="#1E3A8A"/>
+  <text x="126" y="247" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户向量 u (L2 归一化)</text>
+  <text x="126" y="263" text-anchor="middle" fill="#BFDBFE" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">||u||₂ = 1, 维度 d = 128</text>
+
+  <!-- Item Vector v_i -->
+  <rect x="278" y="228" width="166" height="44" rx="8" fill="#0F766E"/>
+  <text x="361" y="247" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">物品向量 vᵢ (L2 归一化)</text>
+  <text x="361" y="263" text-anchor="middle" fill="#99F6E4" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">||vᵢ||₂ = 1, 维度 d = 128</text>
+
+  <!-- Arrows from Vectors to Training & Serving -->
+  <line x1="112" y1="228" x2="112" y2="201" stroke="#B45309" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+  <line x1="168" y1="228" x2="282" y2="200" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="234" y="221" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">线上实时查 u</text>
+
+  <line x1="312" y1="228" x2="196" y2="200" stroke="#B45309" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+  <line x1="368" y1="228" x2="368" y2="201" stroke="#0F766E" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <text x="404" y="218" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">离线建库</text>
+
+  <!-- User Tower MLP -->
+  <rect x="42" y="298" width="168" height="72" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="126" y="321" text-anchor="middle" fill="#1E3A8A" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户塔 MLP 网络</text>
+  <text x="126" y="340" text-anchor="middle" fill="#1E40AF" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">序列池化 + 多层 ReLU</text>
+  <text x="126" y="357" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">（线上每次请求仅跑 1 次）</text>
+  <line x1="126" y1="298" x2="126" y2="275" stroke="#1E3A8A" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- Item Tower MLP -->
+  <rect x="274" y="298" width="174" height="72" rx="8" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="361" y="321" text-anchor="middle" fill="#0F766E" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">物品塔 MLP / 嵌入矩阵</text>
+  <text x="361" y="340" text-anchor="middle" fill="#115E59" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">ID 与属性特征非线性变换</text>
+  <text x="361" y="357" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">（离线批量刷完亿级物品）</text>
+  <line x1="361" y1="298" x2="361" y2="275" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- User Features Input -->
+  <rect x="36" y="396" width="180" height="52" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="126" y="418" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户与上下文特征</text>
+  <text x="126" y="436" text-anchor="middle" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">行为序列 / 画像 / ExampleAge=0</text>
+  <line x1="126" y1="396" x2="126" y2="373" stroke="#1E3A8A" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- Item Features Input -->
+  <rect x="268" y="396" width="186" height="52" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <text x="361" y="418" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全库亿级候选物品特征</text>
+  <text x="361" y="436" text-anchor="middle" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">物品 ID / 类目 / 作者 / 内容标签</text>
+  <line x1="361" y1="396" x2="361" y2="373" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- Red Isolation Wall -->
+  <line x1="242" y1="232" x2="242" y2="448" stroke="#BE123C" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="199" y="373" width="86" height="20" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="242" y="387" text-anchor="middle" fill="#BE123C" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">严禁底层交叉</text>
+
+  <!-- Left Bottom Complexity Comparison Box -->
+  <rect x="34" y="462" width="424" height="68" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="246" y="481" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">算力账本对比（假设候选物料池规模 N = 1 亿）：</text>
+  <text x="46" y="500" fill="#BE123C" font-size="10.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 若底层交叉：每次请求需拼 1 亿对特征跑 1 亿次神经网络 → 耗时数分钟（不可上线）</text>
+  <text x="46" y="518" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 左右解耦后：物品塔离线算好建库；线上仅跑 1 次用户塔 + 1 次 ANN → 5ms 内返回！</text>
+
+  <!-- ==================== RIGHT PANEL: IN-BATCH NEGATIVES, LOGQ & TAU ==================== -->
+  <rect x="488" y="82" width="452" height="460" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="488" y="82" width="452" height="34" rx="10" fill="#FFFBEB"/>
+  <text x="714" y="104" text-anchor="middle" fill="#B45309" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">二、批内负采样矩阵、LogQ 纠偏与温度系数 τ</text>
+
+  <!-- In-Batch Matrix Title & Headers -->
+  <text x="614" y="133" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">批内内积矩阵 U · Vᵀ (B × B)</text>
+  <text x="556" y="151" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">v₁(热)</text>
+  <text x="598" y="151" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">v₂</text>
+  <text x="640" y="151" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">v₃(热)</text>
+  <text x="682" y="151" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">v₄</text>
+
+  <!-- Row 1 (u1) -->
+  <text x="520" y="179" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">u₁</text>
+  <rect x="537" y="159" width="38" height="32" rx="5" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="556" y="179" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ 正</text>
+  <rect x="579" y="159" width="38" height="32" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="598" y="179" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负</text>
+  <rect x="621" y="159" width="38" height="32" rx="5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="640" y="179" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负!</text>
+  <rect x="663" y="159" width="38" height="32" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="682" y="179" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负</text>
+
+  <!-- Row 2 (u2) -->
+  <text x="520" y="215" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">u₂</text>
+  <rect x="537" y="195" width="38" height="32" rx="5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="556" y="215" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负!</text>
+  <rect x="579" y="195" width="38" height="32" rx="5" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="598" y="215" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ 正</text>
+  <rect x="621" y="195" width="38" height="32" rx="5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="640" y="215" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负!</text>
+  <rect x="663" y="195" width="38" height="32" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="682" y="215" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负</text>
+
+  <!-- Row 3 (u3) -->
+  <text x="520" y="251" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">u₃</text>
+  <rect x="537" y="231" width="38" height="32" rx="5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="556" y="251" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负!</text>
+  <rect x="579" y="231" width="38" height="32" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="598" y="251" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负</text>
+  <rect x="621" y="231" width="38" height="32" rx="5" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="640" y="251" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ 正</text>
+  <rect x="663" y="231" width="38" height="32" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="682" y="251" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负</text>
+
+  <!-- Row 4 (u4) -->
+  <text x="520" y="287" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">u₄</text>
+  <rect x="537" y="267" width="38" height="32" rx="5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="556" y="287" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负!</text>
+  <rect x="579" y="267" width="38" height="32" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="598" y="287" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负</text>
+  <rect x="621" y="267" width="38" height="32" rx="5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="640" y="287" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">- 负!</text>
+  <rect x="663" y="267" width="38" height="32" rx="5" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="682" y="287" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ 正</text>
+
+  <!-- LogQ Correction Card -->
+  <rect x="714" y="126" width="212" height="176" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4"/>
+  <text x="820" y="146" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">热门物品过采样打压陷阱</text>
+  <text x="724" y="165" fill="#334155" font-size="10.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">热门物品 v₁, v₃ 高频进入 Batch，</text>
+  <text x="724" y="182" fill="#334155" font-size="10.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">被其余 B-1 个用户反复当作负样</text>
+  <text x="724" y="199" fill="#334155" font-size="10.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">本误伤打压（采样概率 Q(i) 极高）</text>
+
+  <rect x="722" y="210" width="196" height="82" rx="6" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="820" y="229" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Google LogQ 重要性采样纠偏</text>
+  <text x="820" y="249" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">s_corr(u, i) = ⟨u, vᵢ⟩/τ - ln Q(i)</text>
+  <text x="820" y="267" text-anchor="middle" fill="#0F766E" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">exp(s - ln Q(i)) = exp(s) / Q(i)</text>
+  <text x="820" y="283" text-anchor="middle" fill="#475569" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">线上检索时恢复纯内积 ⟨u, vᵢ⟩ 即可</text>
+
+  <!-- Temperature Tau Card -->
+  <rect x="502" y="314" width="424" height="216" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="714" y="335" text-anchor="middle" fill="#1E3A8A" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">温度系数 τ ∈ [0.05, 0.2]：拯救 L2 归一化后的平坦梯度</text>
+  <text x="714" y="353" text-anchor="middle" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">余弦相似度 ⟨u, v⟩ ∈ [-1, 1] 跨度过窄，设正样本内积 0.8，两个负样本分别为 0.2 与 -0.1：</text>
+
+  <!-- Sub-box 1: Tau = 1.0 -->
+  <rect x="514" y="364" width="194" height="156" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="611" y="382" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">未缩放 τ = 1.0（分布平坦）</text>
+  <text x="611" y="398" text-anchor="middle" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">logits: [0.8, 0.2, -0.1]</text>
+  <line x1="528" y1="484" x2="694" y2="484" stroke="#94A3B8" stroke-width="1.2"/>
+  <!-- Bars for tau=1.0 -->
+  <rect x="540" y="442" width="32" height="42" rx="3" fill="#93C5FD"/>
+  <text x="556" y="437" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">51.2%</text>
+  <text x="556" y="497" text-anchor="middle" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">正样本</text>
+
+  <rect x="595" y="461" width="32" height="23" rx="3" fill="#CBD5E1"/>
+  <text x="611" y="456" text-anchor="middle" fill="#475569" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">28.1%</text>
+  <text x="611" y="497" text-anchor="middle" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">负样本₁</text>
+
+  <rect x="650" y="467" width="32" height="17" rx="3" fill="#CBD5E1"/>
+  <text x="666" y="462" text-anchor="middle" fill="#475569" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">20.7%</text>
+  <text x="666" y="497" text-anchor="middle" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">负样本₂</text>
+  <text x="611" y="513" text-anchor="middle" fill="#BE123C" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">正样本概率仅过半，难负样本难区分</text>
+
+  <!-- Sub-box 2: Tau = 0.1 -->
+  <rect x="720" y="364" width="194" height="156" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="817" y="382" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">温度缩放 τ = 0.1（分布锐化）</text>
+  <text x="817" y="398" text-anchor="middle" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">logits: [8.0, 2.0, -1.0]</text>
+  <line x1="734" y1="484" x2="900" y2="484" stroke="#94A3B8" stroke-width="1.2"/>
+  <!-- Bars for tau=0.1 -->
+  <rect x="746" y="415" width="32" height="69" rx="3" fill="#0F766E"/>
+  <text x="762" y="410" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">99.74%</text>
+  <text x="762" y="497" text-anchor="middle" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">正样本</text>
+
+  <rect x="801" y="480" width="32" height="4" rx="1" fill="#94A3B8"/>
+  <text x="817" y="475" text-anchor="middle" fill="#475569" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">0.25%</text>
+  <text x="817" y="497" text-anchor="middle" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">负样本₁</text>
+
+  <rect x="856" y="482" width="32" height="2" rx="1" fill="#CBD5E1"/>
+  <text x="872" y="475" text-anchor="middle" fill="#475569" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">0.01%</text>
+  <text x="872" y="497" text-anchor="middle" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">负样本₂</text>
+  <text x="817" y="513" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">梯度聚焦高相似难负样本，边界清晰</text>
+</svg>

@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Background (Light/Dark Mode Safe) -->
+  <rect x="2" y="2" width="956" height="556" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="16" width="920" height="58" rx="10" fill="#1E3A8A"/>
+  <text x="480" y="41" text-anchor="middle" fill="#FFFFFF" font-size="17.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">阿里 PRM（Personalized Re-ranking Model）个性化上下文列表重排架构</text>
+  <text x="480" y="62" text-anchor="middle" fill="#BFDBFE" font-size="12.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">将精排 Top-N 候选列表拼成序列，通过双向多头 Self-Attention 端到端捕捉商品间同质压制、价格锚点衬托与互补协同</text>
+
+  <!-- ==================== LEFT MAIN ARCHITECTURE PANEL ==================== -->
+  <rect x="20" y="86" width="602" height="456" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+
+  <!-- LAYER 4 (TOP): FINAL RERANKED OUTPUT LIST -->
+  <rect x="32" y="98" width="98" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="81" y="121" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">4. 最终曝光页</text>
+  <text x="81" y="140" text-anchor="middle" fill="#3B82F6" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">按 p̂_j 降序截断</text>
+
+  <rect x="140" y="98" width="468" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="148" y="106" width="114" height="40" rx="6" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="205" y="123" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Pos 1: 旗舰机 A</text>
+  <text x="205" y="139" text-anchor="middle" fill="#1D4ED8" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">¥7999 (稳居榜首)</text>
+
+  <rect x="268" y="106" width="118" height="40" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="327" y="123" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Pos 2: 性价比机 B</text>
+  <text x="327" y="139" text-anchor="middle" fill="#115E59" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">¥2999 (受衬托跃升!)</text>
+
+  <rect x="392" y="106" width="110" height="40" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="447" y="123" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Pos 3: 无线充底座</text>
+  <text x="447" y="139" text-anchor="middle" fill="#92400E" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">¥199 (互补联动)</text>
+
+  <rect x="508" y="106" width="92" height="40" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="554" y="123" text-anchor="middle" fill="#BE123C" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">同款机 A&apos;</text>
+  <text x="554" y="139" text-anchor="middle" fill="#9F1239" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">降权移出首屏</text>
+
+  <!-- Arrows Layer 3 -> Layer 4 -->
+  <line x1="196" y1="180" x2="196" y2="156" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="314" y1="180" x2="314" y2="156" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="432" y1="180" x2="432" y2="156" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="550" y1="180" x2="550" y2="156" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <!-- LAYER 3: SCORING & LISTWISE SOFTMAX -->
+  <rect x="32" y="180" width="98" height="62" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="81" y="205" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">3. 输出打分层</text>
+  <text x="81" y="225" text-anchor="middle" fill="#D97706" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Linear + Softmax</text>
+
+  <rect x="140" y="180" width="468" height="62" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="374" y="198" text-anchor="middle" fill="#92400E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">列表级重排概率分布：p̂_j = Softmax(W^f · f_j + b^f)   [训练损失: -Σ y_j ln p̂_j]</text>
+
+  <rect x="148" y="206" width="98" height="28" rx="6" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="197" y="224" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">p̂₁ = 0.36</text>
+
+  <rect x="265" y="206" width="98" height="28" rx="6" fill="#FFF1F2" stroke="#FB7185" stroke-width="1.2"/>
+  <text x="314" y="224" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">p̂₂ = 0.09 ↓</text>
+
+  <rect x="383" y="206" width="98" height="28" rx="6" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.3"/>
+  <text x="432" y="224" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">p̂₃ = 0.32 ↑</text>
+
+  <rect x="501" y="206" width="98" height="28" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="550" y="224" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">p̂_n = 0.23 ↑</text>
+
+  <!-- Arrows Layer 2 -> Layer 3 -->
+  <line x1="196" y1="268" x2="196" y2="244" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <line x1="314" y1="268" x2="314" y2="244" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <line x1="432" y1="268" x2="432" y2="244" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <line x1="550" y1="268" x2="550" y2="244" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+
+  <!-- LAYER 2 (CORE): MULTI-LAYER BIDIRECTIONAL TRANSFORMER ENCODER -->
+  <rect x="32" y="268" width="98" height="138" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="81" y="314" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">2. 编码交互层</text>
+  <text x="81" y="335" text-anchor="middle" fill="#115E59" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Transformer</text>
+  <text x="81" y="352" text-anchor="middle" fill="#115E59" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Encoder × N_x</text>
+  <text x="81" y="372" text-anchor="middle" fill="#0F766E" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(全列表双向可见)</text>
+
+  <rect x="140" y="268" width="468" height="138" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+
+  <!-- FFN & Add+Norm Sub-bar -->
+  <rect x="152" y="278" width="444" height="30" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="374" y="297" text-anchor="middle" fill="#115E59" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">残差连接 + LayerNorm → 前馈网络 FFN → 上下文高阶表征 [f₁, f₂, f₃, …, f_n]</text>
+
+  <!-- Bidirectional Self-Attention Sub-box -->
+  <rect x="152" y="316" width="444" height="80" rx="6" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1.2"/>
+  <text x="374" y="333" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">多头双向自注意力 Multi-Head Self-Attention：Softmax(Q·Kᵀ / √d_k) · V</text>
+
+  <!-- Contextual Interaction Arcs inside Self-Attention -->
+  <!-- 1 -> 2 Mutual Suppression (Horizontal direct link, zero overlap with upper arc) -->
+  <line x1="228" y1="383" x2="281" y2="383" stroke="#BE123C" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arrowRed)"/>
+  <text x="255" y="376" text-anchor="middle" fill="#BE123C" font-size="9.6" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">同款压制(-)</text>
+
+  <!-- 1 -> 3 Price Anchor Contrast (Clean upper arch) -->
+  <path d="M 196 373 Q 314 332 430 372" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <text x="314" y="347" text-anchor="middle" fill="#B45309" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">高价锚点衬托(+)</text>
+
+  <!-- 3 -> n Complementary (Right independent arch) -->
+  <path d="M 444 373 Q 496 344 546 372" fill="none" stroke="#0F766E" stroke-width="1.7" marker-end="url(#arrowTeal)"/>
+  <text x="496" y="352" text-anchor="middle" fill="#0F766E" font-size="9.6" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">配件互补(+)</text>
+
+  <!-- Token Nodes -->
+  <rect x="166" y="374" width="60" height="18" rx="4" fill="#1E3A8A"/>
+  <text x="196" y="387" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Token i₁</text>
+
+  <rect x="284" y="374" width="60" height="18" rx="4" fill="#BE123C"/>
+  <text x="314" y="387" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Token i₂</text>
+
+  <rect x="402" y="374" width="60" height="18" rx="4" fill="#0F766E"/>
+  <text x="432" y="387" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Token i₃</text>
+
+  <rect x="520" y="374" width="60" height="18" rx="4" fill="#B45309"/>
+  <text x="550" y="387" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Token i_n</text>
+
+  <!-- Arrows Layer 1 -> Layer 2 -->
+  <line x1="196" y1="432" x2="196" y2="408" stroke="#475569" stroke-width="1.6" marker-end="url(#arrowDark)"/>
+  <line x1="314" y1="432" x2="314" y2="408" stroke="#475569" stroke-width="1.6" marker-end="url(#arrowDark)"/>
+  <line x1="432" y1="432" x2="432" y2="408" stroke="#475569" stroke-width="1.6" marker-end="url(#arrowDark)"/>
+  <line x1="550" y1="432" x2="550" y2="408" stroke="#475569" stroke-width="1.6" marker-end="url(#arrowDark)"/>
+
+  <!-- LAYER 1 (BOTTOM): INITIAL RANKING LIST & FEATURE EMBEDDING FUSION -->
+  <rect x="32" y="432" width="98" height="98" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="81" y="462" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">1. 输入拼装层</text>
+  <text x="81" y="482" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">e_j = W[x_j; pv_j]</text>
+  <text x="81" y="498" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ pe_j</text>
+  <text x="81" y="516" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(精排 Top-30 输入)</text>
+
+  <!-- Item 1 Input Card -->
+  <rect x="142" y="432" width="108" height="98" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.4"/>
+  <rect x="142" y="432" width="108" height="22" rx="6" fill="#2563EB"/>
+  <text x="196" y="447" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">精排 #1 (分 0.12)</text>
+  <text x="196" y="468" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">旗舰机 A · ¥7999</text>
+  <rect x="148" y="476" width="96" height="20" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="196" y="490" text-anchor="middle" fill="#92400E" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">[x₁ ⊕ pv₁]</text>
+  <rect x="148" y="502" width="96" height="20" rx="4" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1"/>
+  <text x="196" y="516" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ 位置编码 pe₁</text>
+
+  <!-- Item 2 Input Card -->
+  <rect x="260" y="432" width="108" height="98" rx="8" fill="#F8FAFC" stroke="#FDA4AF" stroke-width="1.4"/>
+  <rect x="260" y="432" width="108" height="22" rx="6" fill="#E11D48"/>
+  <text x="314" y="447" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">精排 #2 (分 0.11)</text>
+  <text x="314" y="468" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">同款机 A&apos; · ¥8099</text>
+  <rect x="266" y="476" width="96" height="20" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="314" y="490" text-anchor="middle" fill="#92400E" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">[x₂ ⊕ pv₂]</text>
+  <rect x="266" y="502" width="96" height="20" rx="4" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1"/>
+  <text x="314" y="516" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ 位置编码 pe₂</text>
+
+  <!-- Item 3 Input Card -->
+  <rect x="378" y="432" width="108" height="98" rx="8" fill="#F8FAFC" stroke="#5EEAD4" stroke-width="1.4"/>
+  <rect x="378" y="432" width="108" height="22" rx="6" fill="#0F766E"/>
+  <text x="432" y="447" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">精排 #3 (分 0.08)</text>
+  <text x="432" y="468" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">性价比 B · ¥2999</text>
+  <rect x="384" y="476" width="96" height="20" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="432" y="490" text-anchor="middle" fill="#92400E" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">[x₃ ⊕ pv₃]</text>
+  <rect x="384" y="502" width="96" height="20" rx="4" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1"/>
+  <text x="432" y="516" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ 位置编码 pe₃</text>
+
+  <!-- Item n Input Card -->
+  <rect x="496" y="432" width="108" height="98" rx="8" fill="#F8FAFC" stroke="#FCD34D" stroke-width="1.4"/>
+  <rect x="496" y="432" width="108" height="22" rx="6" fill="#B45309"/>
+  <text x="550" y="447" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">精排 #n (分 0.06)</text>
+  <text x="550" y="468" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">无线底座 · ¥199</text>
+  <rect x="502" y="476" width="96" height="20" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="550" y="490" text-anchor="middle" fill="#92400E" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">[x_n ⊕ pv_n]</text>
+  <rect x="502" y="502" width="96" height="20" rx="4" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1"/>
+  <text x="550" y="516" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ 位置编码 pe_n</text>
+
+  <!-- ==================== RIGHT SIDEBAR: CORE MECHANISM BREAKDOWN ==================== -->
+  <!-- Right Top Box: PV Generation & Position Encoding -->
+  <rect x="636" y="86" width="304" height="228" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+  <rect x="636" y="86" width="304" height="34" rx="10" fill="#B45309"/>
+  <text x="788" y="108" text-anchor="middle" fill="#FFFFFF" font-size="13.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">关键设计一：个性化向量 PV 与位置编码 PE</text>
+
+  <rect x="650" y="130" width="276" height="30" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="788" y="149" text-anchor="middle" fill="#92400E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">上游预训练精排模型 f(用户行为 H_u, 物品 i_j)</text>
+
+  <line x1="788" y1="160" x2="788" y2="178" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrowAmber)"/>
+  <text x="854" y="173" text-anchor="middle" fill="#B45309" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">抽倒数第二层隐向量</text>
+
+  <rect x="650" y="180" width="276" height="28" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="788" y="198" text-anchor="middle" fill="#78350F" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">透传稠密偏好向量 pv_j ∈ R^d (零在线序列开销)</text>
+
+  <text x="648" y="228" fill="#334155" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 为何用隐向量 pv_j 而非仅传精排标量分？</text>
+  <text x="648" y="246" fill="#475569" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  蕴含细粒度意图状态：自动识别当前用户是「闲逛</text>
+  <text x="648" y="263" fill="#475569" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  求丰富打散」还是「聚焦买手机需同屏比价」。</text>
+  <text x="648" y="283" fill="#334155" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 为何必加初始名次位置编码 pe_j？</text>
+  <text x="648" y="301" fill="#475569" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  打破自注意力排列等变性，注入精排先验排序座次。</text>
+
+  <!-- Right Bottom Box: Three Contextual Mutual Influences -->
+  <rect x="636" y="326" width="304" height="216" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+  <rect x="636" y="326" width="304" height="34" rx="10" fill="#0F766E"/>
+  <text x="788" y="348" text-anchor="middle" fill="#FFFFFF" font-size="13.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">关键设计二：自注意力建模三大上下文效应</text>
+
+  <rect x="648" y="368" width="280" height="50" rx="6" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="658" y="387" fill="#BE123C" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">① 同质竞争抑制（超越手工相似度打散）</text>
+  <text x="658" y="407" fill="#475569" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">识别同款/近义重复候选，自动压低后位冗余商品分。</text>
+
+  <rect x="648" y="426" width="280" height="50" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="658" y="445" fill="#B45309" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">② 价格锚点衬托（非对称对比效应）</text>
+  <text x="658" y="465" fill="#475569" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">¥7999 高价旗舰拉高心理锚点，放大 ¥2999 机型性价比。</text>
+
+  <rect x="648" y="484" width="280" height="50" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3"/>
+  <text x="658" y="503" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">③ 跨品类互补激发（DPP 无法捕获的正向协同）</text>
+  <text x="658" y="523" fill="#475569" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">主品手机激活无线充电底座连带需求，提升整页总收益。</text>
+</svg>
