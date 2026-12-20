@@ -152,7 +152,7 @@ $$
 叠加分母平滑常数 $\alpha > 0$ （常取 $\alpha = 1$ ）与单用户活跃度防抖权重 $w _ u = \frac{1}{\sqrt{|I _ u|}}$ ，工业级 `Swing` 公式为：
 
 $$
-s_{\text{Swing}}(i, j) = \sum_{u \in U_i \cap U_j} \sum_{{v \in U_i \cap U_j ,\;  v \neq u}} w_u \cdot w_v \cdot \frac{1}{\alpha + |I_u \cap I_v|}, \qquad w_u = \frac{1}{\sqrt{|I_u|}}
+s_{\text{Swing}}(i, j) = \sum_{u \in U_i \cap U_j} \sum_{{v \in U_i \cap U_j , v \neq u}} w_u \cdot w_v \cdot \frac{1}{\alpha + |I_u \cap I_v|}, \qquad w_u = \frac{1}{\sqrt{|I_u|}}
 $$
 
 注意当共同用户数 $|U _ i \cap U _ j| < 2$ 时无法构成用户对，得分直接为 0，天然滤除了孤立偶然点击。
@@ -190,7 +190,7 @@ flowchart TD
 2. **购买先后顺序与时间衰减**：仅当 $j$ 属于 $i$ 的互补类目且**购买时间严格满足** $t _ {uj} > t _ {ui}$ （先买主机后买配件，禁止反向推荐）时计入分子，并对时间间隔施加倒数衰减（或指数衰减 $e^{-\gamma(t _ {uj} - t _ {ui})}$ ）：
 
 $$
-s_1(i, j) = \frac{\sum_{u \in U_i \cap U_j,\; t_{uj} > t_{ui}} \frac{1}{1 + |t_{ui} - t_{uj}|}}{|U_i| \cdot |U_j|}
+s_1(i, j) = \frac{\sum_{u \in U_i \cap U_j, t_{uj} > t_{ui}} \frac{1}{1 + |t_{ui} - t_{uj}|}}{|U_i| \cdot |U_j|}
 $$
 
 3. **图聚类克服单品稀疏**：在 `Swing` 相似图上运行高速**标签传播聚类（`LPA`）**，十余分钟即可将数十亿商品聚合成同款簇 $L(i)$ ，计算簇间互补分 $s _ 2(i,j) = s _ 1\big(L(i), L(j)\big)$ 并与单品分加权融合 $s(i,j) = \omega s _ 1(i,j) + (1-\omega) s _ 2(i,j)$ 。
@@ -231,19 +231,19 @@ $$
 $$
 
 $$
-\mathcal{L}_{\text{BiasSVD}} = \frac{1}{2} \sum_{(u, i) \in \mathcal{K}} \left( r_{ui} - \mu - b_u - b_i - \mathbf{p}_u^\top \mathbf{q}_i \right)^2 + \frac{\lambda}{2} \sum_{(u, i) \in \mathcal{K}} \left( b_u^2 + b_i^2 + \|\mathbf{p}_u\|_2^2 + \|\mathbf{q}_i\|_2^2 \right)
+\mathcal{L}_{\text{BiasSVD}} = \frac{1}{2} \sum_{(u, i) \in \mathcal{K}} \left( r_{ui} - \mu - b_u - b_i - \mathbf{p}_u^\top \mathbf{q}_i \right)^2 + \frac{\lambda}{2} \sum_{(u, i) \in \mathcal{K}} \left( b_u^2 + b_i^2 + \Vert \mathbf{p}_u\Vert _2^2 + \Vert \mathbf{q}_i\Vert _2^2 \right)
 $$
 
 （若遇 0 交互新用户，此时 $b _ u=0, \mathbf{p} _ u=\mathbf{0}$ ，模型平滑退化为按物品口碑榜 $\mu + b _ i$ 稳健兜底；若固定 $\mu=b _ u=b _ i=0$ 则退化为 `FunkSVD`）。
 
 对单条观测样本 $(u, i) \in \mathcal{K}$ ，记预测残差 $e _ {ui} = r _ {ui} - \hat{r} _ {ui}$ ，求偏导得 $\frac{\partial \ell _ {ui}}{\partial b _ u} = -e _ {ui} + \lambda b _ u$ ， $\frac{\partial \ell _ {ui}}{\partial \mathbf{p} _ u} = -e _ {ui}\mathbf{q} _ i + \lambda \mathbf{p} _ u$ （ $b _ i, \mathbf{q} _ i$ 对称）。设学习率为 $\eta$ ，沿负梯度方向的单步随机梯度下降（`SGD`）同步更新规则为：
 
-$$
+```math
 \begin{aligned}
 b_u &\leftarrow b_u + \eta \left( e_{ui} - \lambda b_u \right), \qquad & b_i &\leftarrow b_i + \eta \left( e_{ui} - \lambda b_i \right) \\
-\mathbf{p}_u &\leftarrow \mathbf{p}_u + \eta \left( e_{ui}\,\mathbf{q}_i - \lambda \mathbf{p}_u \right), \qquad & \mathbf{q}_i &\leftarrow \mathbf{q}_i + \eta \left( e_{ui}\,\mathbf{p}_u - \lambda \mathbf{q}_i \right)
+\mathbf{p}_u &\leftarrow \mathbf{p}_u + \eta \left( e_{ui} \mathbf{q}_i - \lambda \mathbf{p}_u \right), \qquad & \mathbf{q}_i &\leftarrow \mathbf{q}_i + \eta \left( e_{ui} \mathbf{p}_u - \lambda \mathbf{q}_i \right)
 \end{aligned}
-$$
+```
 
 #### 手算算例
 
@@ -264,12 +264,12 @@ $$
 
 ### 4.4.1 从最大化后验排序概率完整推导 BPR 损失
 
-2009 年 Rendle 等人提出的 **`BPR`**（贝叶斯个性化排序）放弃拟合绝对分值，转为构建单用户内部的成对相对偏序假设：对同一用户 $u$ ，其已交互正样本 $i \in I _ u^+$ 的优先级应高于未交互负样本 $j \in \mathcal{I} \setminus I _ u^+$ （记为 $i > _ u j$ ）。构造三元组训练集 $D _ S = \lbrace (u, i, j) \mid i \in I _ u^+,\; j \in \mathcal{I} \setminus I _ u^+ \rbrace$ ，设全部模型参数为 $\Theta$ ：
+2009 年 Rendle 等人提出的 **`BPR`**（贝叶斯个性化排序）放弃拟合绝对分值，转为构建单用户内部的成对相对偏序假设：对同一用户 $u$ ，其已交互正样本 $i \in I _ u^+$ 的优先级应高于未交互负样本 $j \in \mathcal{I} \setminus I _ u^+$ （记为 $i > _ u j$ ）。构造三元组训练集 $D _ S = \lbrace (u, i, j) \mid i \in I _ u^+, j \in \mathcal{I} \setminus I _ u^+ \rbrace$ ，设全部模型参数为 $\Theta$ ：
 
 1. **贝叶斯后验目标**：最大化给定观测偏序结构 $> _ u$ 下的参数后验概率：
 
 $$
-P(\Theta \mid >_u) = \frac{P(>_u \mid \Theta)\, P(\Theta)}{P(>_u)} \propto P(>_u \mid \Theta)\, P(\Theta)
+P(\Theta \mid >_u) = \frac{P(>_u \mid \Theta) P(\Theta)}{P(>_u)} \propto P(>_u \mid \Theta) P(\Theta)
 $$
 
 2. **独立性展开与 Sigmoid 胜出概率**：假设各用户及单用户内各样本对判断条件独立，记模型对正负样本的打分差为 $\hat{x} _ {uij} = \hat{x} _ {ui} - \hat{x} _ {uj}$ （矩阵分解下 $\hat{x} _ {ui} = \mathbf{p} _ u^\top \mathbf{q} _ i$ ，同一用户作差时全局均值 $\mu$ 与用户偏置 $b _ u$ 自动抵消），用 Sigmoid 函数 $\sigma(z) = \frac{1}{1+e^{-z}}$ 建模正样本胜出概率：
@@ -281,7 +281,7 @@ $$
 3. **高斯先验与负对数似然**：设参数服从零均值高斯先验 $P(\Theta) = \mathcal{N}(\mathbf{0}, \frac{1}{2\lambda}\mathbf{I})$ ，即 $\ln P(\Theta) = -\lambda \Vert \Theta\Vert _ 2^2 + C$ 。对后验乘积取负自然对数，即得经典的 **`BPR` 损失函数**：
 
 $$
-\mathcal{L}_{\text{BPR}} = -\sum_{(u, i, j) \in D_S} \ln \sigma(\hat{x}_{ui} - \hat{x}_{uj}) + \lambda \|\Theta\|_2^2 = \sum_{(u, i, j) \in D_S} \ln\left(1 + e^{-(\hat{x}_{ui} - \hat{x}_{uj})}\right) + \lambda \|\Theta\|_2^2
+\mathcal{L}_{\text{BPR}} = -\sum_{(u, i, j) \in D_S} \ln \sigma(\hat{x}_{ui} - \hat{x}_{uj}) + \lambda \Vert \Theta\Vert _2^2 = \sum_{(u, i, j) \in D_S} \ln\left(1 + e^{-(\hat{x}_{ui} - \hat{x}_{uj})}\right) + \lambda \Vert \Theta\Vert _2^2
 $$
 
 ### 4.4.2 梯度求导、困难样本自适应聚焦与 GAUC 同源性
@@ -293,8 +293,8 @@ $$
 $$
 
 代入内积 $\hat{x} _ {ui} - \hat{x} _ {uj} = \mathbf{p} _ u^\top(\mathbf{q} _ i - \mathbf{q} _ j)$ ，沿负梯度方向的更新式清晰展现了图 4-2 右侧的几何拉推机理：
-- $\mathbf{q} _ i \leftarrow \mathbf{q} _ i + \eta(w _ {\text{grad}}\,\mathbf{p} _ u - \lambda \mathbf{q} _ i)$ （正样本朝 $\mathbf{p} _ u$ 拉近）；
-- $\mathbf{q} _ j \leftarrow \mathbf{q} _ j + \eta(-w _ {\text{grad}}\,\mathbf{p} _ u - \lambda \mathbf{q} _ j)$ （负样本朝 $-\mathbf{p} _ u$ 推远）；
+- $\mathbf{q} _ i \leftarrow \mathbf{q} _ i + \eta(w _ {\text{grad}} \mathbf{p} _ u - \lambda \mathbf{q} _ i)$ （正样本朝 $\mathbf{p} _ u$ 拉近）；
+- $\mathbf{q} _ j \leftarrow \mathbf{q} _ j + \eta(-w _ {\text{grad}} \mathbf{p} _ u - \lambda \mathbf{q} _ j)$ （负样本朝 $-\mathbf{p} _ u$ 推远）；
 - $\mathbf{p} _ u \leftarrow \mathbf{p} _ u + \eta\big(w _ {\text{grad}}(\mathbf{q} _ i - \mathbf{q} _ j) - \lambda \mathbf{p} _ u\big)$ （用户向量朝正负差向量偏转）。
 
 标量系数 $w _ {\text{grad}} = 1 - \sigma(\hat{x} _ {ui} - \hat{x} _ {uj}) = \sigma(\hat{x} _ {uj} - \hat{x} _ {ui})$ 天然实现了**困难样本自动聚焦**：当负样本反超正样本（如 $\hat{x} _ {ui}=0.5, \hat{x} _ {uj}=3.5$ ，分差 -3.0）时， $w _ {\text{grad}} \approx 0.953 \to 1$ ，模型爆发最大梯度猛烈纠偏；当正样本早已遥遥领先（如分差 +5.0）时， $w _ {\text{grad}} \approx 0.007 \to 0$ ，梯度平滑归零，避免在简单样本上过度训练。
@@ -335,7 +335,7 @@ $$
 
 某视频平台有 4 名用户的点击记录： $u _ 1$ 点过 $\lbrace A, B \rbrace$ （2 个）， $u _ 2$ 点过 $\lbrace A, B, C \rbrace$ （3 个）， $u _ 3$ 点过 $\lbrace A, C \rbrace$ （2 个），异常挂机刷屏号 $u _ 4$ 点过包含 $\lbrace A, D \rbrace$ 在内的全站 99 个视频（ $|I _ {u _ 4}| = 99$ ），且冷门视频 $D$ 全网仅被 $u _ 4$ 点过一次（ $|U _ D| = 1$ ）。
 1. 按基础 `ItemCF` 余弦公式计算 $w _ {AB}$ 与 $w _ {AD}$ ，指出其中的异常现象。
-2. 改用对称分母的 `ItemCF-IUF` 公式 $w _ {ij}^{\text{IUF}} = \frac{\sum _ {u \in U _ i \cap U _ j} \frac{1}{\ln(1 + |I _ u|)}}{\sqrt{|U _ i|\cdot |U _ j|}}$ （取 $\ln 3 \approx 1.10,\; \ln 4 \approx 1.39,\; \ln 100 \approx 4.61$ ），重算 $w _ {AB}^{\text{IUF}}$ 与 $w _ {AD}^{\text{IUF}}$ ，并说明工程上还需配合什么手段彻底清理 $w _ {AD}$ ？
+2. 改用对称分母的 `ItemCF-IUF` 公式 $w _ {ij}^{\text{IUF}} = \frac{\sum _ {u \in U _ i \cap U _ j} \frac{1}{\ln(1 + |I _ u|)}}{\sqrt{|U _ i|\cdot |U _ j|}}$ （取 $\ln 3 \approx 1.10, \ln 4 \approx 1.39, \ln 100 \approx 4.61$ ），重算 $w _ {AB}^{\text{IUF}}$ 与 $w _ {AD}^{\text{IUF}}$ ，并说明工程上还需配合什么手段彻底清理 $w _ {AD}$ ？
 
 <details>
 <summary>💡 点击展开详细解析与面试得分要点</summary>
@@ -400,7 +400,7 @@ $$
 2. **基础版计算（每对无序组合正反计入 2 次）**：
    - $(1, 3)$ 共同用户仅 $\lbrace \text{甲, 乙} \rbrace$ ： $s(1, 3) = 2 \times \frac{1}{1 + 4} = \mathbf{0.400}$ ；
    - $(1, 2)$ 共同用户为 $\lbrace \text{甲, 乙, 丙} \rbrace$ ： $s(1, 2) = 2 \times \frac{1}{1+4} + 2 \times \frac{1}{1+2} + 2 \times \frac{1}{1+2} = \frac{2}{5} + \frac{4}{3} = \frac{26}{15} \approx \mathbf{1.733}$ ，比值为 $\frac{13}{3} \approx \mathbf{4.33\text{ 倍}}$ 。
-3. **完整加权版计算（** $w _ {\text{甲}} = w _ {\text{乙}} = 0.5,\; w _ {\text{丙}} = \frac{1}{\sqrt{2}}$ ）：
+3. **完整加权版计算（** $w _ {\text{甲}} = w _ {\text{乙}} = 0.5, w _ {\text{丙}} = \frac{1}{\sqrt{2}}$ ）：
 
    $\displaystyle s _ {\text{Swing}}(1, 3) = 2 \times \left(0.5 \times 0.5 \times \frac{1}{5}\right) = \mathbf{0.100}$
 
@@ -441,7 +441,7 @@ $$
 <details>
 <summary>💡 点击展开详细解析与面试得分要点</summary>
 
-**核心结论**：空白格填 0 会把 99.99% 的未曝光潜在兴趣曲解为 0 分厌恶品并引爆稠密矩阵存算开销；当前预测分 $\hat{r} _ {ui} = 1.2$ 、残差 $e _ {ui} = 2.0$ ，一步更新后 $\mathbf{p} _ u^{\text{new}} = [1.10,\; 0.73]^\top$ ， $\mathbf{q} _ i^{\text{new}} = [0.788,\; 1.276]^\top$ 。
+**核心结论**：空白格填 0 会把 99.99% 的未曝光潜在兴趣曲解为 0 分厌恶品并引爆稠密矩阵存算开销；当前预测分 $\hat{r} _ {ui} = 1.2$ 、残差 $e _ {ui} = 2.0$ ，一步更新后 $\mathbf{p} _ u^{\text{new}} = [1.10, 0.73]^\top$ ， $\mathbf{q} _ i^{\text{new}} = [0.788, 1.276]^\top$ 。
 
 **推导与手算步骤**：
 
@@ -451,8 +451,8 @@ $$
 
 2. **代入数值同步计算（注意更新** $\mathbf{q} _ i$ **时须代入旧** $\mathbf{p} _ u$ ）：
    - $\hat{r} _ {ui} = 1.0 \times 0.6 + 0.5 \times 1.2 = \mathbf{1.2}$ ，残差 $e _ {ui} = 3.2 - 1.2 = \mathbf{2.0}$ ；
-   - $\mathbf{p} _ u^{\text{new}} = [1.0,\; 0.5]^\top + 0.1\big(2.0\,[0.6,\; 1.2]^\top - 0.2\,[1.0,\; 0.5]^\top\big) = [1.0,\; 0.5]^\top + [0.10,\; 0.23]^\top = \mathbf{[1.10,\; 0.73]^\top}$ ；
-   - $\mathbf{q} _ i^{\text{new}} = [0.6,\; 1.2]^\top + 0.1\big(2.0\,[1.0,\; 0.5]^\top - 0.2\,[0.6,\; 1.2]^\top\big) = [0.6,\; 1.2]^\top + [0.188,\; 0.076]^\top = \mathbf{[0.788,\; 1.276]^\top}$ 。
+   - $\mathbf{p} _ u^{\text{new}} = [1.0, 0.5]^\top + 0.1\big(2.0 [0.6, 1.2]^\top - 0.2 [1.0, 0.5]^\top\big) = [1.0, 0.5]^\top + [0.10, 0.23]^\top = \mathbf{[1.10, 0.73]^\top}$ ；
+   - $\mathbf{q} _ i^{\text{new}} = [0.6, 1.2]^\top + 0.1\big(2.0 [1.0, 0.5]^\top - 0.2 [0.6, 1.2]^\top\big) = [0.6, 1.2]^\top + [0.188, 0.076]^\top = \mathbf{[0.788, 1.276]^\top}$ 。
    （验算新内积为 $1.10\times 0.788 + 0.73\times 1.276 \approx 1.798$ ，显著逼近真实分 3.2）。
 
 </details>
@@ -461,7 +461,7 @@ $$
 
 ### 题 6（核心数学推导题 · BPR 梯度推导、困难样本聚焦机制与 GAUC 联系）
 
-对隐式反馈三元组 $(u, i, j)$ ，令 $\hat{x} _ {ui} = \mathbf{p} _ u^\top \mathbf{q} _ i,\; \hat{x} _ {uj} = \mathbf{p} _ u^\top \mathbf{q} _ j$ ，单对 `BPR` 损失为 $\ell _ {uij} = -\ln \sigma(\hat{x} _ {ui} - \hat{x} _ {uj})$ 。请推导关于 $\mathbf{p} _ u, \mathbf{q} _ i, \mathbf{q} _ j$ 的偏导数，解释梯度标量系数如何自动聚焦困难样本对，并说明其与 `GAUC` 的数学关系。
+对隐式反馈三元组 $(u, i, j)$ ，令 $\hat{x} _ {ui} = \mathbf{p} _ u^\top \mathbf{q} _ i, \hat{x} _ {uj} = \mathbf{p} _ u^\top \mathbf{q} _ j$ ，单对 `BPR` 损失为 $\ell _ {uij} = -\ln \sigma(\hat{x} _ {ui} - \hat{x} _ {uj})$ 。请推导关于 $\mathbf{p} _ u, \mathbf{q} _ i, \mathbf{q} _ j$ 的偏导数，解释梯度标量系数如何自动聚焦困难样本对，并说明其与 `GAUC` 的数学关系。
 
 <details>
 <summary>💡 点击展开详细解析与面试得分要点</summary>

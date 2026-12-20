@@ -49,11 +49,11 @@
 在数学上，这被严谨地建模为一个**最优传输**问题：
 
 $$
-\min_{Q} \sum_{\mathbf{r}_H \in \mathcal{B}} \sum_{k=1}^{K} q(c_H = k \mid \mathbf{r}_H) \|\mathbf{r}_H - \mathbf{v}_k^H\|_2^2
+\min_{Q} \sum_{\mathbf{r}_H \in \mathcal{B}} \sum_{k=1}^{K} q(c_H = k \mid \mathbf{r}_H) \Vert \mathbf{r}_H - \mathbf{v}_k^H\Vert _2^2
 $$
 
 $$
-\text{s.t.} \quad \sum_{k=1}^{K} q(c_H = k \mid \mathbf{r}_H) = 1 \quad (\forall \mathbf{r}_H \in \mathcal{B}), \qquad \sum_{\mathbf{r}_H \in \mathcal{B}} q(c_H = k \mid \mathbf{r}_H) = \frac{|\mathcal{B}|}{K} \quad (\forall k \in \{1, \dots, K\})
+\text{s.t.} \quad \sum_{k=1}^{K} q(c_H = k \mid \mathbf{r}_H) = 1 \quad (\forall \mathbf{r}_H \in \mathcal{B}), \qquad \sum_{\mathbf{r}_H \in \mathcal{B}} q(c_H = k \mid \mathbf{r}_H) = \frac{|\mathcal{B}|}{K} \quad (\forall k \in \lbrace 1, \dots, K\rbrace )
 $$
 
 我们来逐一拆解公式中每个符号的物理含义：
@@ -125,7 +125,7 @@ $$
    随后送入采用**多分辨率递增码本**（例如第 1 至第 4 层码本容量依次递增为 $128, 256, 512, 1024$ ）的 `RQ-VAE`，并引入**渐进式前缀掩码重建损失**：
 
 $$
-\mathcal{L}_{\text{recon}} = \sum_{l=1}^{L} \lambda_l \left\| \mathbf{e}_{\text{final}} - \text{Decoder}\big([c_1, \dots, c_l, \text{MASK}, \dots, \text{MASK}]\big) \right\|_2^2
+\mathcal{L}_{\text{recon}} = \sum_{l=1}^{L} \lambda_l \left\Vert \mathbf{e}_{\text{final}} - \text{Decoder}\big([c_1, \dots, c_l, \text{MASK}, \dots, \text{MASK}]\big) \right\Vert _2^2
 $$
 
    其中 $L=4$ 为量化总层数， $c _ 1, \dots, c _ l$ 为前 $l$ 层选中的码本索引，后 $L-l$ 层被替换为掩码占位符 $\text{MASK}$ ， $\lambda _ l > 0$ 为各层重建权重。这一设计强迫解码器哪怕只拿到第 1 层索引 $c _ 1$ 也要尽可能还原出粗粒度大类轮廓，拿到前两层 $[c _ 1, c _ 2]$ 就要还原出垂直子频道，从而让生成的语义 ID 天然具备极高的层次语义纯度与高达 **96.7%** 的物品唯一覆盖率。
@@ -188,7 +188,7 @@ $$
 针对短视频内容高度碎片化、不同品类主导模态差异悬殊的特点（例如街头美食视频的吸引力重度依赖色泽画面，而脱口秀段子则重度依赖语速语调），`OneRec-Think` 没有简单平权拼接特征，而是通过轻量级门控多层感知机为每个视频动态预测文本、视觉、音频与协同四路塔的融合注意力权重 $\alpha _ m$ ：
 
 $$
-\mathbf{e}_{\text{item}} = \sum_{m \in \{\text{text, visual, audio, cf}\}} \alpha_m \cdot \mathbf{e}_m, \qquad \sum_m \alpha_m = 1
+\mathbf{e}_{\text{item}} = \sum_{m \in \lbrace \text{text, visual, audio, cf}\rbrace } \alpha_m \cdot \mathbf{e}_m, \qquad \sum_m \alpha_m = 1
 $$
 
 将动态融合后的表征经 `RQ-VAE` 量化为三层或四层语义 ID（如 `<item_a_8121><item_b_3259><item_c_6391>`）后，除了常规的双向标题互译，`OneRec-Think` 专门强化了**逐层前缀细化描述任务**：只给第 1 层 `<item_a_8121>` 要求生成粗类目街头美食视频；给前两层要求生成繁华夜市小吃摊场景；给完整三层要求生成包含烤串、煎饼与叫卖声细节的完整画面描述，从而把语义 ID 的每一级树节点严丝合缝地钉进大模型的推理词空间。
@@ -248,7 +248,7 @@ $$
 随后最大化带裁剪约束与参考模型 $\pi _ {\text{ref}}$ 散度正则的 `GRPO` 目标函数（写成待最小化的损失函数形式）：
 
 $$
-\mathcal{L}_{\text{GRPO}}(\theta) = -\frac{1}{K}\sum_{k=1}^{K} \left[ \min\Big( \rho_k(\theta)\hat{A}_k, \, \text{clip}\big(\rho_k(\theta), 1-\epsilon, 1+\epsilon\big)\hat{A}_k \Big) - \beta_{\text{KL}} D_{\text{KL}}\big(\pi_\theta(\cdot \mid x) \,\|\, \pi_{\text{ref}}(\cdot \mid x)\big) \right]
+\mathcal{L}_{\text{GRPO}}(\theta) = -\frac{1}{K}\sum_{k=1}^{K} \left[ \min\Big( \rho_k(\theta)\hat{A}_k, \text{ clip}\big(\rho_k(\theta), 1-\epsilon, 1+\epsilon\big)\hat{A}_k \Big) - \beta_{\text{KL}} D_{\text{KL}}\big(\pi_\theta(\cdot \mid x) \Vert \pi_{\text{ref}}(\cdot \mid x)\big) \right]
 $$
 
 我们逐一把公式里的关键符号讲明白：
@@ -371,7 +371,7 @@ sequenceDiagram
 设用户在隐空间或交互空间内的初始干净偏好向量为 $\mathbf{x} _ 0 \in \mathbb{R}^d$ 。前向过程是一个固定的马尔可夫链，在 $t = 1, 2, \dots, T$ 的每一步里，按预先设定好的微小噪声比例系数 $\beta _ t \in (0, 1)$ 削弱一点点原信号，并混入一点点标准高斯白噪声：
 
 $$
-q(\mathbf{x}_t \mid \mathbf{x}_{t-1}) = \mathcal{N}\Big(\mathbf{x}_t; \, \sqrt{1 - \beta_t}\mathbf{x}_{t-1}, \, \beta_t \mathbf{I}\Big)
+q(\mathbf{x}_t \mid \mathbf{x}_{t-1}) = \mathcal{N}\Big(\mathbf{x}_t; \sqrt{1 - \beta_t}\mathbf{x}_{t-1}, \beta_t \mathbf{I}\Big)
 $$
 
 如果每次训练都要从 $t=1$ 循环算到 $t=50$ 那就太慢了。得益于独立高斯分布相加依然服从高斯分布的优美性质，我们令单步信号保留率为 $\alpha _ t = 1 - \beta _ t$ ，并定义从第 1 步到第 $t$ 步的**累积信号保留率** $\bar{\alpha} _ t = \prod _ {i=1}^{t} \alpha _ i$ 。利用重参数化技巧，我们可以直接从初始干净向量 $\mathbf{x} _ 0$ **一步到位算出任意第** $t$ **步的加噪样本** $\mathbf{x} _ t$ ：
@@ -388,7 +388,7 @@ $$
 
 #### 直观手算算例：亲手演算一次两步前向加噪
 
-假设在二维简化偏好隐空间中（第 1 维代表硬核数码偏好，第 2 维代表户外露营偏好），某用户的初始干净偏好向量为 $\mathbf{x} _ 0 = [1.0, \, 0.5]^\top$ 。设噪声调度参数为 $\beta _ 1 = 0.10, \, \beta _ 2 = 0.10$ ，某次训练随机抽取的标准正态噪声向量为 $\boldsymbol{\epsilon} = [-0.5, \, 1.2]^\top$ 。我们来一步步手算 $t = 2$ 时刻的加噪向量 $\mathbf{x} _ 2$ ：
+假设在二维简化偏好隐空间中（第 1 维代表硬核数码偏好，第 2 维代表户外露营偏好），某用户的初始干净偏好向量为 $\mathbf{x} _ 0 = [1.0, 0.5]^\top$ 。设噪声调度参数为 $\beta _ 1 = 0.10, \beta _ 2 = 0.10$ ，某次训练随机抽取的标准正态噪声向量为 $\boldsymbol{\epsilon} = [-0.5, 1.2]^\top$ 。我们来一步步手算 $t = 2$ 时刻的加噪向量 $\mathbf{x} _ 2$ ：
 1. 计算单步保留率： $\alpha _ 1 = 1 - 0.10 = 0.90$ ， $\alpha _ 2 = 1 - 0.10 = 0.90$ ；
 2. 计算第 2 步累积保留率： $\bar{\alpha} _ 2 = \alpha _ 1 \times \alpha _ 2 = 0.90 \times 0.90 = 0.81$ ；
 3. 开方求信号振幅与噪声振幅：
@@ -396,11 +396,11 @@ $$
    - 噪声系数： $\sqrt{1 - \bar{\alpha} _ 2} = \sqrt{1 - 0.81} = \sqrt{0.19} \approx 0.436$
 4. 代入单步加噪公式计算各维数值：
 
-$$
+```math
 \mathbf{x}_2 = 0.90 \times \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} + 0.436 \times \begin{bmatrix} -0.5 \\ 1.2 \end{bmatrix} = \begin{bmatrix} 0.90 - 0.218 \\ 0.45 + 0.523 \end{bmatrix} = \begin{bmatrix} 0.682 \\ 0.973 \end{bmatrix}
-$$
+```
 
-你看，算出来的 $\mathbf{x} _ 2 = [0.682, \, 0.973]^\top$ 物理图景非常生动：由于叠加了正向噪声扰动，原本排第二的户外露营维度暂时反超了数码维度（恰如用户某天偶然多点了一次朋友转发的露营帖），但由于 $\bar{\alpha} _ 2 = 0.81$ 保留了八成底色，向量整体依然稳稳落在第一象限的正向兴趣区，没有变成毫无章法的乱码。
+你看，算出来的 $\mathbf{x} _ 2 = [0.682, 0.973]^\top$ 物理图景非常生动：由于叠加了正向噪声扰动，原本排第二的户外露营维度暂时反超了数码维度（恰如用户某天偶然多点了一次朋友转发的露营帖），但由于 $\bar{\alpha} _ 2 = 0.81$ 保留了八成底色，向量整体依然稳稳落在第一象限的正向兴趣区，没有变成毫无章法的乱码。
 
 #### 第二步：反向神经网络逐步去噪（核心学习目标）
 前向加噪是人为破坏，反向过程则是训练一个参数为 $\theta$ 的深度去噪神经网络（通常为多层感知机、U-Net 或 Diffusion Transformer），让它看着混浊的 $\mathbf{x} _ t$ 和当前步数编码 $t$ ，一步步把噪声剥离掉，拟合反向高斯转移分布 $p _ \theta(\mathbf{x} _ {t-1} \mid \mathbf{x} _ t) = \mathcal{N}(\mathbf{x} _ {t-1}; \boldsymbol{\mu} _ \theta(\mathbf{x} _ t, t), \sigma _ t^2 \mathbf{I})$ 。
@@ -410,7 +410,7 @@ $$
 - 但在推荐系统的协同去噪模型（如代表作 **`DiffRec`**）中，实验证明**直接让网络预测干净的原始偏好向量** $\mathbf{x} _ 0$ **（即** $\mathbf{x} _ 0$ **-prediction）效果显著更优**，其简化训练损失为：
 
 $$
-\mathcal{L}_{x_0}(\theta) = \mathbb{E}_{t, \mathbf{x}_0, \boldsymbol{\epsilon}} \Big[ \big\| \mathbf{x}_0 - \hat{\mathbf{x}}_\theta(\mathbf{x}_t, t) \big\|_2^2 \Big]
+\mathcal{L}_{x_0}(\theta) = \mathbb{E}_{t, \mathbf{x}_0, \boldsymbol{\epsilon}} \Big[ \big\Vert \mathbf{x}_0 - \hat{\mathbf{x}}_\theta(\mathbf{x}_t, t) \big\Vert _2^2 \Big]
 $$
 
 为什么数学上等价（已知 $\mathbf{x} _ t$ ，算出 $\hat{\mathbf{x}} _ 0$ 和算出 $\hat{\boldsymbol{\epsilon}}$ 可以互相线性换算）的两种参数化，在推荐里却高下立判？原因有二：第一，推荐模型的最终目的是拿重构出来的干净分数向量 $\hat{\mathbf{x}} _ 0$ 直接去给候选物品做 Top-K 排序，直接最小化 $\mathbf{x} _ 0$ 重建误差与排序目标完全一致；第二，用户的交互记录极其稀疏，而标准高斯噪声 $\boldsymbol{\epsilon}$ 遍布全维度且方差极大，强迫轻量级推荐网络去拟合高方差纯随机噪声会白白浪费模型容量，导致收敛缓慢甚至欠拟合。
@@ -472,7 +472,7 @@ flowchart LR
 2. **连续向量如何变回真实的离散商品 ID？** 在为长尾短序列用户做离线增强时，模型从纯高斯随机噪声出发（注意：此时有强个性化条件向量 $\mathbf{c}$ 全程导航，因此可以从纯白噪声起步！），经多步条件去噪生成 $M$ 个连续嵌入向量 $[\hat{\mathbf{e}} _ {-M}, \dots, \hat{\mathbf{e}} _ {-1}]$ ，随后执行**余弦相似度舍入**（Rounding）操作，在全库真实物品嵌入表 $\mathcal{V}$ 中检索最匹配的真实物品 ID：
 
 $$
-v_{-j} = \arg\max_{v_i \in \mathcal{V}} \frac{\hat{\mathbf{e}}_{-j}^\top \mathbf{e}_i}{\|\hat{\mathbf{e}}_{-j}\|_2 \, \|\mathbf{e}_i\|_2} \quad (j = 1, \dots, M)
+v_{-j} = \arg\max_{v_i \in \mathcal{V}} \frac{\hat{\mathbf{e}}_{-j}^\top \mathbf{e}_i}{\Vert \hat{\mathbf{e}}_{-j}\Vert _2 \Vert \mathbf{e}_i\Vert _2} \quad (j = 1, \dots, M)
 $$
 
    为了进一步保证拼接处严丝合缝，还可以引入预训练序列模型 $p _ \phi$ 的分类器梯度引导，确保合成前序 $S _ {\text{aug}}$ 顺理成章地指向用户真实历史的第 1 个物品 $v _ 1$ （最大化 $\ln p _ \phi(v _ 1 \mid S _ {\text{aug}})$ ）。最终合成的 `[防潮野餐垫, 便携收纳箱, 户外驱蚊灯]` 被拼接到真实序列前端，形成上下文丰满的增强样本 $S _ {\text{full}} = [S _ {\text{aug}} \oplus S _ {\text{raw}}]$ 。
@@ -679,7 +679,7 @@ $$
 
 ### 第 6 题：【扩散模型原理与笔试手算】为什么 DiffRec 不能加噪到纯高斯白噪声？
 **笔试计算与原理简答题**：
-1. 设某用户在一维简化偏好空间中的初始干净偏好值为 $x _ 0 = 2.0$ 。前向扩散前两步的噪声方差系数设为 $\beta _ 1 = 0.2, \, \beta _ 2 = 0.2$ ，假设某次重参数化采样抽取的标准正态噪声为 $\epsilon = -1.0$ 。请写出单步重参数化加噪公式并手算出 $t = 2$ 时刻的加噪值 $x _ 2$ （保留三位小数）。
+1. 设某用户在一维简化偏好空间中的初始干净偏好值为 $x _ 0 = 2.0$ 。前向扩散前两步的噪声方差系数设为 $\beta _ 1 = 0.2, \beta _ 2 = 0.2$ ，假设某次重参数化采样抽取的标准正态噪声为 $\epsilon = -1.0$ 。请写出单步重参数化加噪公式并手算出 $t = 2$ 时刻的加噪值 $x _ 2$ （保留三位小数）。
 2. 为什么在图像扩散（`DDPM`）中前向过程要把图片彻底加噪成纯高斯白噪声 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 且网络常预测噪声 $\boldsymbol{\epsilon}$ ，而在 `DiffRec` 等协同推荐模型中**绝对不能**加噪到纯高斯白噪声，且去噪网络更倾向于直接预测 $\mathbf{x} _ 0$ ？
 
 <details>
@@ -691,7 +691,7 @@ $$
 
 $\displaystyle x _ t = \sqrt{\bar{\alpha} _ t} x _ 0 + \sqrt{1 - \bar{\alpha} _ t} \epsilon$
 
-代入已知数值 $\beta _ 1 = 0.2, \, \beta _ 2 = 0.2, \, x _ 0 = 2.0, \, \epsilon = -1.0$ 逐步求解：
+代入已知数值 $\beta _ 1 = 0.2, \beta _ 2 = 0.2, x _ 0 = 2.0, \epsilon = -1.0$ 逐步求解：
 1. 单步信号保留率： $\alpha _ 1 = 1 - 0.2 = 0.8$ ， $\alpha _ 2 = 1 - 0.2 = 0.8$ ；
 2. 累积到 $t=2$ 的信号保留率： $\bar{\alpha} _ 2 = \alpha _ 1 \times \alpha _ 2 = 0.8 \times 0.8 = 0.64$ ；
 3. 开方求系数： $\sqrt{\bar{\alpha} _ 2} = \sqrt{0.64} = 0.800$ ， $\sqrt{1 - \bar{\alpha} _ 2} = \sqrt{1 - 0.64} = \sqrt{0.36} = 0.600$ ；

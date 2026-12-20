@@ -43,7 +43,7 @@ $$
 OneRec 直接将生成的基本单元定义为**整屏会话列表（Session-wise List）**。设一屏有序视频列表为 $\mathcal{S} = [v _ 1, v _ 2, \dots, v _ M]$ ，其中第 $m$ 个视频由 $L _ t$ 个层次化语义 Token 组成，记作 $\boldsymbol{s} _ m = [s _ m^1, \dots, s _ m^{L _ t}]$ 。OneRec 将真实高留存会话展平为长度为 $M \times L _ t$ 的连续 Token 流，直接最大化整屏联合自回归条件概率：
 
 $$
-P_\theta(\mathcal{S} \mid \mathcal{H}_u) = \prod_{m=1}^{M} \prod_{l=1}^{L_t} P_\theta\left(s_m^l \,\middle|\, \boldsymbol{s}_1, \dots, \boldsymbol{s}_{m-1},\, s_m^1, \dots, s_m^{l-1},\, \mathcal{H}_u\right)
+P_\theta(\mathcal{S} \mid \mathcal{H}_u) = \prod_{m=1}^{M} \prod_{l=1}^{L_t} P_\theta\left(s_m^l \middle| \boldsymbol{s}_1, \dots, \boldsymbol{s}_{m-1}, s_m^1, \dots, s_m^{l-1}, \mathcal{H}_u\right)
 $$
 
 注意条件项中的先序视频 $\boldsymbol{s} _ 1, \dots, \boldsymbol{s} _ {m-1}$ ：当解码器生成本屏第 2 个视频时，因果自注意力已经完整看见了排在第 1 位的视频 $\boldsymbol{s} _ 1$ 。模型从海量高质量会话日志中自发习得了整屏内容的编排节奏——例如首条放置强吸引力的 15 秒高燃短片留住用户，次条顺滑衔接同领域的 60 秒深度解说，第三条适度穿插相邻泛娱乐内容缓解审美疲劳，在单一概率分布内端到端统一了准确性与多样性。
@@ -82,21 +82,21 @@ $$
 \mathcal{L}_{\text{I2I}} = -\frac{1}{|\mathcal{B}|} \sum_{(i,j) \in \mathcal{B}} \ln \frac{\exp\left(\text{sim}(\tilde{\boldsymbol{M}}_i, \tilde{\boldsymbol{M}}_j) / \tau\right)}{\sum_{(i',j') \in \mathcal{B}} \exp\left(\text{sim}(\tilde{\boldsymbol{M}}_i, \tilde{\boldsymbol{M}}_{j'}) / \tau\right)}
 $$
 
-**阶段二：严格配额约束的 `Balanced RQ-KMeans`**。获得连续向量集 $\mathcal{R}^{(1)} = \lbrace \tilde{\boldsymbol{M}} _ i \rbrace _ {i=1}^{|\mathcal{V}|}$ 后，OneRec 在每层残差空间执行带**严格簇大小等式约束**的均衡 K-Means（ $L _ t=3,\; N _ t=8192$ ），强制第 $l$ 层每个聚类中心 $\boldsymbol{c} _ k^{(l)}$ 分配到的物品容量严格等于均匀配额 $w = |\mathcal{V}| / N _ t$ ：
+**阶段二：严格配额约束的 `Balanced RQ-KMeans`**。获得连续向量集 $\mathcal{R}^{(1)} = \lbrace \tilde{\boldsymbol{M}} _ i \rbrace _ {i=1}^{|\mathcal{V}|}$ 后，OneRec 在每层残差空间执行带**严格簇大小等式约束**的均衡 K-Means（ $L _ t=3, N _ t=8192$ ），强制第 $l$ 层每个聚类中心 $\boldsymbol{c} _ k^{(l)}$ 分配到的物品容量严格等于均匀配额 $w = |\mathcal{V}| / N _ t$ ：
 
 $$
-\min_{\{\boldsymbol{c}_k^{(l)}\},\, \boldsymbol{A}^{(l)}} \sum_{i=1}^{|\mathcal{V}|} \sum_{k=1}^{N_t} A_{i,k}^{(l)} \left\| \mathcal{R}_i^{(l)} - \boldsymbol{c}_k^{(l)} \right\|_2^2
+\min_{\lbrace \boldsymbol{c}_k^{(l)}\rbrace , \boldsymbol{A}^{(l)}} \sum_{i=1}^{|\mathcal{V}|} \sum_{k=1}^{N_t} A_{i,k}^{(l)} \left\Vert \mathcal{R}_i^{(l)} - \boldsymbol{c}_k^{(l)} \right\Vert _2^2
 $$
 
 $$
-\text{s.t.} \quad A_{i,k}^{(l)} \in \{0, 1\}, \quad \sum_{k=1}^{N_t} A_{i,k}^{(l)} = 1 \; (\forall i), \quad \sum_{i=1}^{|\mathcal{V}|} A_{i,k}^{(l)} = w = \frac{|\mathcal{V}|}{N_t} \; (\forall k)
+\text{s.t.} \quad A_{i,k}^{(l)} \in \lbrace 0, 1\rbrace , \quad \sum_{k=1}^{N_t} A_{i,k}^{(l)} = 1 \text{ } (\forall i), \quad \sum_{i=1}^{|\mathcal{V}|} A_{i,k}^{(l)} = w = \frac{|\mathcal{V}|}{N_t} \text{ } (\forall k)
 $$
 
 迭代求解时，各质心按欧氏距离由近及远依次认领最近的未分配物品，一旦满额 $w$ 即停止纳新，迫使扎堆的热门样本自动分流至邻近次优质心；随后更新质心均值并将残差 $\mathcal{R} _ i^{(l+1)} = \mathcal{R} _ i^{(l)} - \boldsymbol{c} _ {s _ i^l}^{(l)}$ 传至下一层。新视频上线时无需重训码本，仅需三次最近邻向量检索即可实时获取稳定的语义 ID。
 
 **手算算例：普通聚类 vs. 均衡聚类的前缀树分叉对比**
 
-设有 $|\mathcal{V}| = 9$ 个一维视频向量 $\mathcal{R}^{(1)} = \lbrace 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, \; 5.0, 5.2, \; 9.0 \rbrace$ （前 6 个为扎堆的热门视频），用 $L _ t=2$ 层、每层 $N _ t=3$ （理论容量 $3^2=9$ ）构建语义 ID：
+设有 $|\mathcal{V}| = 9$ 个一维视频向量 $\mathcal{R}^{(1)} = \lbrace 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 5.0, 5.2, 9.0 \rbrace$ （前 6 个为扎堆的热门视频），用 $L _ t=2$ 层、每层 $N _ t=3$ （理论容量 $3^2=9$ ）构建语义 ID：
 * **普通无约束 K-Means**：第 1 层三个质心收敛至 1.25（吞入 **6 个**视频）、5.10（**2 个**）、9.00（**1 个**），分桶畸变为 `6 : 2 : 1`，层信息熵降至 $-\frac{6}{9}\log _ 2\frac{6}{9} - \frac{2}{9}\log _ 2\frac{2}{9} - \frac{1}{9}\log _ 2\frac{1}{9} \approx \mathbf{1.22\text{ bits}}$ 。进入第 2 层后，前缀 `[1, *]` 下的 6 个视频只能分配 3 种后缀（`[1,1]`, `[1,2]`, `[1,3]`），根据抽屉原理**必然产生至少 3 次以上 ID 碰撞**，而前缀 `[3, *]` 下有 2 个分支彻底空置。
 * **OneRec Balanced RQ-KMeans**：强制每簇配额 $w = 9 / 3 = \mathbf{3}$ 。第 1 层质心 1 认领 $\lbrace 1.0, 1.1, 1.2 \rbrace$ 后即满额关门，迫使 $\lbrace 1.3, 1.4, 1.5 \rbrace$ 分流至质心 2，其余 $\lbrace 5.0, 5.2, 9.0 \rbrace$ 归入质心 3。一级桶严格呈 **`3 : 3 : 3`**，信息熵拉满至理论最大值 $\log _ 2 3 \approx \mathbf{1.585\text{ bits}}$ 。第 2 层残差继续按 $w=3$ 均分，9 个视频完美映射为 **9 个零冲突、树宽严格均等的语义 ID**。
 
@@ -181,17 +181,17 @@ $$
 
    其中 $d _ {\text{head}}$ 为注意力头维度， $G _ {kv}$ 为分组查询注意力（`GQA`）的键值头组数， $L _ {kv}$ 为跨层共享的键值层组数， $S _ {kv} \in \lbrace 1, 2 \rbrace$ 为键值分离系数（ $S _ {kv}=2$ 表示 K、V 独立切片； $S _ {kv}=1$ 表示 K 与 V 直接共用同一向量）。将输出沿通道切分为 $L _ {kv} \cdot S _ {kv}$ 组后，仅经过无矩阵乘的 `RMSNorm` 即可生成静态键值对：
 
-$$
+```math
 \boldsymbol{k}_l = \text{RMSNorm}_{k,l}\left(\boldsymbol{C}_{l \cdot S_{kv}}\right), \qquad \boldsymbol{v}_l = \begin{cases} \text{RMSNorm}_{v,l}\left(\boldsymbol{C}_{l \cdot S_{kv} + 1}\right), & S_{kv} = 2 \\ \boldsymbol{k}_l, & S_{kv} = 1 \end{cases}
-$$
+```
 
-   例如取 $d _ {\text{head}}=128,\; G _ {kv}=2$ ，在极致共享配置 $L _ {kv}=1,\; S _ {kv}=1$ 下， $d _ {\text{context}} = 1 \times 1 \times 2 \times 128 = \mathbf{256}$ ，每个上下文位置仅需一个 256 维窄向量即可喂饱全网所有解码层。
+   例如取 $d _ {\text{head}}=128, G _ {kv}=2$ ，在极致共享配置 $L _ {kv}=1, S _ {kv}=1$ 下， $d _ {\text{context}} = 1 \times 1 \times 2 \times 128 = \mathbf{256}$ ，每个上下文位置仅需一个 256 维窄向量即可喂饱全网所有解码层。
 
 2. **第二刀：`Lazy Cross-Attention`（跨层只读共享 KV + 零线性投影 + GQA）**。
    主干网络仅输入目标物品序列 $\boldsymbol{h}^{(0)} = \text{Embed}([\text{BOS}, s^1, s^2]) \in \mathbb{R}^{3 \times d _ {\text{model}}}$ 。在第 $l$ 层 `Lazy Decoder Block` 中，依次执行惰性交叉注意力、因果自注意力与 FFN/MoE：
 
 $$
-\boldsymbol{h}_{\text{cross}}^{(l)} = \boldsymbol{h}^{(l-1)} + \text{LazyCrossAttn}\left(\text{RMSNorm}(\boldsymbol{h}^{(l-1)}),\; \boldsymbol{k}_{l_{kv}},\; \boldsymbol{v}_{l_{kv}}\right)
+\boldsymbol{h}_{\text{cross}}^{(l)} = \boldsymbol{h}^{(l-1)} + \text{LazyCrossAttn}\left(\text{RMSNorm}(\boldsymbol{h}^{(l-1)}), \boldsymbol{k}_{l_{kv}}, \boldsymbol{v}_{l_{kv}}\right)
 $$
 
 $$
@@ -204,7 +204,7 @@ $$
    在同为 **1B 参数** 的基准对比中，V1 `Encoder-Decoder` 单样本耗费 **296.36 GFLOPs**（收敛损失 **3.28**），而 V2 `Lazy Decoder-Only` 仅耗费 **18.89 GFLOPs**（**计算开销降低 94%，训练资源节约 90%**），且因 1B 参数全部集中于生成决策端，收敛损失进一步优化至 **3.27**。借此红利，OneRec-V2 从 `0.1B` 一路扩展至 **`8B`**，验证了清晰的幂律 `Scaling Law`：
 
 $$
-\hat{L}(N) = E + \frac{A}{N^\alpha}, \qquad \left(E = 3.13,\; A = 3660,\; \alpha = 0.489\right)
+\hat{L}(N) = E + \frac{A}{N^\alpha}, \qquad \left(E = 3.13, A = 3660, \alpha = 0.489\right)
 $$
 
    线上主力形态采用总参数 **4B、每次仅激活 0.5B 的稀疏 `MoE`**，收敛损失达 **3.22**，以 `0.5B` 的推理开销击败了 `2B` 稠密模型（损失 3.23）。
@@ -240,11 +240,11 @@ $$
    完整版技术报告进一步升级为利用全部 $G$ 个样本组内标准化优势 $A _ i = (r _ i - \mu _ r)/\sigma _ r$ 的 **`ECPO`（Early Clipped GRPO）**。针对原始 `GRPO` 在负优势（ $A _ i < 0$ ）且策略比率 $\pi _ \theta / \pi _ {\theta _ {\text{old}}} \gg 1$ 时因乘积更负而逃脱 $\min$ 裁剪引发的梯度爆炸，`ECPO` 引入 $\delta > 0$ 对分母做早期封顶修正：
 
 $$
-\mathcal{J}_{\text{ECPO}}(\theta) = \mathbb{E} \left[ \frac{1}{G} \sum_{i=1}^{G} \min \left( \frac{\pi_\theta(o_i \mid u)}{\pi_{\theta_{\text{old}}}'(o_i \mid u)} A_i,\; \text{clip}\left(\frac{\pi_\theta(o_i \mid u)}{\pi_{\theta_{\text{old}}}'(o_i \mid u)},\, 1-\epsilon,\, 1+\epsilon\right) A_i \right) \right]
+\mathcal{J}_{\text{ECPO}}(\theta) = \mathbb{E} \left[ \frac{1}{G} \sum_{i=1}^{G} \min \left( \frac{\pi_\theta(o_i \mid u)}{\pi_{\theta_{\text{old}}}'(o_i \mid u)} A_i,\text{ clip}\left(\frac{\pi_\theta(o_i \mid u)}{\pi_{\theta_{\text{old}}}'(o_i \mid u)}, 1-\epsilon, 1+\epsilon\right) A_i \right) \right]
 $$
 
 $$
-\pi_{\theta_{\text{old}}}'(o_i \mid u) = \max \left( \frac{\text{sg}(\pi_\theta(o_i \mid u))}{1 + \epsilon + \delta},\; \pi_{\theta_{\text{old}}}(o_i \mid u) \right)
+\pi_{\theta_{\text{old}}}'(o_i \mid u) = \max \left( \frac{\text{sg}(\pi_\theta(o_i \mid u))}{1 + \epsilon + \delta}, \pi_{\theta_{\text{old}}}(o_i \mid u) \right)
 $$
 
 ### 24.4.3 OneRec-V2：根治 `Reward Hacking`，迈向真实在线反馈与 `GBPO`
@@ -260,14 +260,14 @@ $$
 * **同桶历史百分位计算**：在该用户 $u$ 于桶 $b$ 内的历史播放时长集 $P _ {u,b}$ 中，计算当前播放时长 $p _ i$ 的经验百分位 $q _ i$ ：
 
 $$
-q_i = \frac{\left|\{p_j \in P_{u,b} \mid p_j \le p_i\}\right|}{|P_{u,b}|}
+q_i = \frac{\left|\lbrace p_j \in P_{u,b} \mid p_j \le p_i\rbrace \right|}{|P_{u,b}|}
 $$
 
 * **去噪优势分配**：仅取桶内排名前 25%（ $q _ i > \tau _ B = 0.75$ ）且无负反馈的样本赋正优势 +1，触发显式负反馈（ $neg _ i = 1$ ，如点不喜欢）赋 -1，其余模糊中间样本置 0 过滤：
 
-$$
-A_i = \begin{cases} +1, & q_i > \tau_B \;\text{且}\; neg_i = 0 \\ -1, & neg_i = 1 \\ 0, & \text{其他情况} \end{cases}
-$$
+```math
+A_i = \begin{cases} +1, & q_i > \tau_B \text{ 且} \text{ } neg_i = 0 \\ -1, & neg_i = 1 \\ 0, & \text{其他情况} \end{cases}
+```
 
 #### 2. 有界梯度策略优化 `GBPO`（Gradient-Bounded Policy Optimization）
 
@@ -281,9 +281,9 @@ $$
 
 借鉴二元交叉熵（`BCE`）负样本损失 $-\ln(1 - \pi _ \theta)$ 求导分母为 $1 - \pi _ \theta$ （当 $\pi _ \theta \to 0$ 时分母趋于 1 极其稳定）的优良性质，`GBPO` 取消硬截断（保留 100% 样本探索梯度），直接用 `BCE` 稳态包络构造非对称有界分母：
 
-$$
-\mathcal{J}_{\text{GBPO}}(\theta) = -\mathbb{E} \left[ \frac{1}{G} \sum_{i=1}^{G} \frac{\pi_\theta(o_i \mid u)}{\pi_{\theta_{\text{old}}}'(o_i \mid u)} \cdot A_i \right], \qquad \pi_{\theta_{\text{old}}}'(o_i \mid u) = \begin{cases} \max\left(\pi_{\theta_{\text{old}}},\; \text{sg}(\pi_\theta)\right), & A_i \ge 0 \\ \max\left(\pi_{\theta_{\text{old}}},\; 1 - \text{sg}(\pi_\theta)\right), & A_i < 0 \end{cases}
-$$
+```math
+\mathcal{J}_{\text{GBPO}}(\theta) = -\mathbb{E} \left[ \frac{1}{G} \sum_{i=1}^{G} \frac{\pi_\theta(o_i \mid u)}{\pi_{\theta_{\text{old}}}'(o_i \mid u)} \cdot A_i \right], \qquad \pi_{\theta_{\text{old}}}'(o_i \mid u) = \begin{cases} \max\left(\pi_{\theta_{\text{old}}},\text{ sg}(\pi_\theta)\right), & A_i \ge 0 \\ \max\left(\pi_{\theta_{\text{old}}}, 1 - \text{sg}(\pi_\theta)\right), & A_i < 0 \end{cases}
+```
 
 **手算算例：时长感知塑形与 GBPO 稳态梯度验证**
 
@@ -294,7 +294,7 @@ $$
   在 `PPO / ECPO` 下，比率 1.0 不触发任何裁剪， $\nabla _ \theta \pi _ \theta$ 前的排斥放大系数为 $1 / 0.01 = \mathbf{100.0\text{ 倍}}$ ；而在 `GBPO` 下，负优势分母变为 $\max(0.01, 1 - 0.01) = 0.99$ ，梯度系数立刻收敛为：
 
 $$
-W_{\text{GBPO}} = \frac{|A_{\text{乙}}|}{\max(\pi_{\theta_{\text{old}}},\, 1 - \pi_\theta)} = \frac{1}{0.99} \approx \mathbf{1.01\text{ 倍}}
+W_{\text{GBPO}} = \frac{|A_{\text{乙}}|}{\max(\pi_{\theta_{\text{old}}}, 1 - \pi_\theta)} = \frac{1}{0.99} \approx \mathbf{1.01\text{ 倍}}
 $$
 
 ### 24.4.4 线上 A/B 真实收益与落地边界
@@ -353,14 +353,14 @@ $$
 1. **单品搜索的独立性盲区**：单品模型优化 $P _ \theta(v \mid \mathcal{H} _ u)$ ，`Beam Search` 各候选路径互不知晓对方内容，峰值附近高度雷同的视频会一并入选造成刷屏。
 2. **Session-wise 联合条件分解**：将真实高留存整屏序列 $\mathcal{S} = [\boldsymbol{s} _ 1, \dots, \boldsymbol{s} _ M]$ 展平，直接优化：
 
-   $\displaystyle P _ \theta(\mathcal{S} \mid \mathcal{H} _ u) = \prod _ {m=1}^{M} \prod _ {l=1}^{L _ t} P _ \theta\left(s _ m^l \,\middle|\, \boldsymbol{s} _ {\lt m},\, s _ m^{\lt l},\, \mathcal{H} _ u\right)$
+   $\displaystyle P _ \theta(\mathcal{S} \mid \mathcal{H} _ u) = \prod _ {m=1}^{M} \prod _ {l=1}^{L _ t} P _ \theta\left(s _ m^l \middle| \boldsymbol{s} _ {\lt m}, s _ m^{\lt l}, \mathcal{H} _ u\right)$
 
 3. **内生多样性涌现**：条件中显式包含本屏已选先序视频 $\boldsymbol{s} _ {\lt m}$ ，模型在生成 $\boldsymbol{s} _ 1, \boldsymbol{s} _ 2$ 后会根据历史高留存会话规律自动压低同质前缀在 $\boldsymbol{s} _ 3$ 处的条件概率，端到端统一了精排与重排。
 
 </details>
 
 ### 第 3 题：沙漏瓶颈、不均衡码本灾难与 Balanced RQ-KMeans 手算
-**题目（笔试计算与原理题）**：设 8 个物品的一维特征残差为 $\lbrace 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, \; 6.0, \; 10.0 \rbrace$ ，构建 $L _ t=2$ 层、每层词表 $N _ t=2$ 的语义 ID 树（共 $2^2=4$ 个叶子桶）。
+**题目（笔试计算与原理题）**：设 8 个物品的一维特征残差为 $\lbrace 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 6.0, 10.0 \rbrace$ ，构建 $L _ t=2$ 层、每层词表 $N _ t=2$ 的语义 ID 树（共 $2^2=4$ 个叶子桶）。
 1. 手算对比：第 1 层用普通无约束 K-Means（收敛至前 6 个一簇、后 2 个一簇）与用 OneRec `Balanced K-Means`（配额 $w = |\mathcal{V}|/N _ t$ ）时，第 1 层香农信息熵 $H = -\sum _ k p _ k \log _ 2 p _ k$ 分别是多少？经第 2 层量化后，最拥挤叶子桶最少装入几个冲突物品？
 2. 说明桶不均衡对线上受限前缀树 `Beam Search` 的两重致命打击。
 
@@ -370,7 +370,7 @@ $$
 **核心结论**：普通 K-Means 第 1 层信息熵跌至 **0.811 bits**，最拥挤叶子桶至少挤入 3～5 **个冲突物品**；`Balanced K-Means` 强制配额 $w=4$ ，第 1 层信息熵达理论极大值 **1.000 bit**，两层均分后每个叶子桶严格各装 **2 个物品**。
 
 **完整手算与工程影响**：
-1. **普通 K-Means 手算**：第 1 层两簇占比 $p _ 1 = 6/8 = 0.75,\; p _ 2 = 2/8 = 0.25$ ，信息熵 $H _ {\text{std}} = -0.75\log _ 2 0.75 - 0.25\log _ 2 0.25 \approx \mathbf{0.811\text{ bits}}$ 。前缀 `[1, *]` 下的 6 个物品在第 2 层仅 2 个码字可分，即便对半分单桶也至少有 **3 个物品碰撞**。
+1. **普通 K-Means 手算**：第 1 层两簇占比 $p _ 1 = 6/8 = 0.75, p _ 2 = 2/8 = 0.25$ ，信息熵 $H _ {\text{std}} = -0.75\log _ 2 0.75 - 0.25\log _ 2 0.25 \approx \mathbf{0.811\text{ bits}}$ 。前缀 `[1, *]` 下的 6 个物品在第 2 层仅 2 个码字可分，即便对半分单桶也至少有 **3 个物品碰撞**。
 2. **Balanced K-Means 手算**：配额 $w = 8/2 = 4$ 。第 1 层质心 1 认领 $\lbrace 1.0, 1.1, 1.2, 1.3 \rbrace$ 后满员，其余 4 个归质心 2， $p _ 1=p _ 2=0.5$ ，信息熵 $H _ {\text{bal}} = \mathbf{1.000\text{ bit}}$ 。第 2 层继续均分，4 个叶子桶严格各装 **2 个物品**。
 3. **对 `Beam Search` 的两重打击**：一是踏入数十万视频拥挤桶后爆发大面积 **ID 碰撞**，丧失细粒度排序能力；二是巨型热门桶边际先验概率极高，迅速占满有限束宽 $B$ ，导致冷门桶内的精准长尾视频在前期即被剪枝淘汰。
 
@@ -434,12 +434,12 @@ $$
 ### 第 7 题：同策略负样本低概率梯度爆炸推导与 GBPO 手算验证
 **题目（笔试数学推导深水区）**：在线强化学习中，某同策略下发样本被用户点「不喜欢」（ $A _ i = -1$ ，且 $\pi _ {\theta _ {\text{old}}} = \pi _ \theta$ ）。
 1. 推导说明为何此时 `PPO / GRPO` 的 `clip` 机制彻底失效，并在 $\pi _ \theta = 0.004$ 时引发灾难？
-2. 写出 V2 `GBPO` 的动态分母公式，手算当 $\pi _ {\theta _ {\text{old}}} = \pi _ \theta = 0.004,\; A _ i = -1$ 时，`GBPO` 将 $\nabla _ \theta \pi _ \theta$ 前的梯度放大系数从多少倍压降至多少倍，并指出其与 `BCE` 损失的数学联系。
+2. 写出 V2 `GBPO` 的动态分母公式，手算当 $\pi _ {\theta _ {\text{old}}} = \pi _ \theta = 0.004, A _ i = -1$ 时，`GBPO` 将 $\nabla _ \theta \pi _ \theta$ 前的梯度放大系数从多少倍压降至多少倍，并指出其与 `BCE` 损失的数学联系。
 
 <details>
 <summary>💡 点击展开详细解析与面试得分要点</summary>
 
-**核心结论**：同策略样本比率恒为 $\pi _ \theta / \pi _ {\theta _ {\text{old}}} = 1.0 \in [1-\epsilon, 1+\epsilon]$ ，导致传统比率裁剪 **100% 休眠**；当 $\pi _ \theta = 0.004,\; A _ i = -1$ 时，传统策略梯度放大系数高达 **250.0 倍**，而 `GBPO` 借助 `BCE` 负样本稳态导数界将其压降至 **1.004 倍**。
+**核心结论**：同策略样本比率恒为 $\pi _ \theta / \pi _ {\theta _ {\text{old}}} = 1.0 \in [1-\epsilon, 1+\epsilon]$ ，导致传统比率裁剪 **100% 休眠**；当 $\pi _ \theta = 0.004, A _ i = -1$ 时，传统策略梯度放大系数高达 **250.0 倍**，而 `GBPO` 借助 `BCE` 负样本稳态导数界将其压降至 **1.004 倍**。
 
 **完整推导与手算过程**：
 1. **传统 Clip 失效推导**：比率等于 1.0 时裁剪函数退化为恒等映射，对 $\theta$ 求导得：
@@ -447,7 +447,7 @@ $$
    $\displaystyle \nabla _ \theta \mathcal{J} _ {\text{PPO}}^i(\theta) = A _ i \cdot \frac{1}{\pi _ {\theta _ {\text{old}}}} \nabla _ \theta \pi _ \theta = -\frac{1}{\pi _ \theta} \nabla _ \theta \pi _ \theta$
 
    代入 $\pi _ \theta = 0.004$ ，该负样本概率本已极低，却承受了 $1 / 0.004 = \mathbf{250.0}$ 倍的排斥梯度冲击，极易炸毁词表参数。
-2. **`GBPO` 手算与 `BCE` 同构性**：`GBPO` 定义非对称分母 $\pi _ {\theta _ {\text{old}}}' = \max(\pi _ {\theta _ {\text{old}}}, \text{sg}(\pi _ \theta))$ （当 $A _ i \ge 0$ ）或 $\max(\pi _ {\theta _ {\text{old}}}, 1 - \text{sg}(\pi _ \theta))$ （当 $A _ i < 0$ ）。代入 $A _ i = -1,\; \pi _ {\theta _ {\text{old}}} = \pi _ \theta = 0.004$ ，分母为 $\max(0.004, 1 - 0.004) = \mathbf{0.996}$ ，梯度系数降至：
+2. **`GBPO` 手算与 `BCE` 同构性**：`GBPO` 定义非对称分母 $\pi _ {\theta _ {\text{old}}}' = \max(\pi _ {\theta _ {\text{old}}}, \text{sg}(\pi _ \theta))$ （当 $A _ i \ge 0$ ）或 $\max(\pi _ {\theta _ {\text{old}}}, 1 - \text{sg}(\pi _ \theta))$ （当 $A _ i < 0$ ）。代入 $A _ i = -1, \pi _ {\theta _ {\text{old}}} = \pi _ \theta = 0.004$ ，分母为 $\max(0.004, 1 - 0.004) = \mathbf{0.996}$ ，梯度系数降至：
 
    $\displaystyle W _ {\text{GBPO}} = \frac{|A _ i|}{\pi _ {\theta _ {\text{old}}}'} = \frac{1}{0.996} \approx \mathbf{1.004\text{ 倍}}$
 

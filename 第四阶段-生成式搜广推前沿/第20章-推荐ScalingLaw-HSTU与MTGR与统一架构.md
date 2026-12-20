@@ -74,7 +74,7 @@ $$
 `HSTU` 果断砍掉独立的 `FFN` 子层，对输入 $\mathbf{X} \in \mathbb{R}^{N \times d}$ 仅执行**一次**融合大矩阵线性投影与 `SiLU` 激活 $\varphi _ 1(z) = \frac{z}{1 + e^{-z}}$ ，直接切分出门控 $\mathbf{U}$ 、值 $\mathbf{V}$ 、查询 $\mathbf{Q}$ 、键 $\mathbf{K}$ 四路张量：
 
 $$
-\big[\mathbf{U}(\mathbf{X}),\; \mathbf{V}(\mathbf{X}),\; \mathbf{Q}(\mathbf{X}),\; \mathbf{K}(\mathbf{X})\big] = \text{Split}\Big(\varphi_1\big(\mathbf{X}\mathbf{W}_1 + \mathbf{b}_1\big)\Big)
+\big[\mathbf{U}(\mathbf{X}), \mathbf{V}(\mathbf{X}), \mathbf{Q}(\mathbf{X}), \mathbf{K}(\mathbf{X})\big] = \text{Split}\Big(\varphi_1\big(\mathbf{X}\mathbf{W}_1 + \mathbf{b}_1\big)\Big)
 $$
 
 其中 $\mathbf{W} _ 1 \in \mathbb{R}^{d \times (2d _ v + 2d _ {qk})}$ 将四次小矩阵乘合并为单次宽矩阵乘法以拉满 `GPU` 算力密度； $\mathbf{Q}, \mathbf{K} \in \mathbb{R}^{N \times d _ {qk}}$ 负责序列相关性匹配， $\mathbf{V} \in \mathbb{R}^{N \times d _ v}$ 承载历史事件与动作语义，而 $\mathbf{U} \in \mathbb{R}^{N \times d _ v}$ 作为逐元素门控张量直接替代 `FFN` 完成非线性通道调制。这一精简将单层每词元的激活显存从 $33d$ 压降至 $14d$ （节省近 58%），使同等显存预算下堆叠 24 层以上深层网络成为可能。
@@ -101,13 +101,13 @@ $$
 
 **直观手算算例：对比 `Softmax` 与 `SiLU` 面对 5 倍兴趣频次差距的输出响应**
 
-设待打分候选物品为实战篮球鞋，查询向量 $\mathbf{q} = [1.0,\; 0.0]$ ，暂令 $r^{p,t} = 0$ 。考察两位用户：
-- **路人用户** $A$ ：历史含 1 条球鞋视频（ $\mathbf{k} _ 1 = [2.0,\; 0.0],\; v _ 1 = 1.0$ ）和 1 条风景视频（ $\mathbf{k} _ 2 = [0.0,\; 2.0],\; v _ 2 = 0.1$ ）。内积得分 $s _ 1 = 2.0,\; s _ 2 = 0.0$ 。
-- **狂热买家** $B$ ：历史含 **5 条**球鞋视频（ $\mathbf{k} _ {1..5} = [2.0,\; 0.0],\; v _ {1..5} = 1.0$ ）和 1 条风景视频（ $\mathbf{k} _ 6 = [0.0,\; 2.0],\; v _ 6 = 0.1$ ）。内积得分 $s _ {1..5} = 2.0,\; s _ 6 = 0.0$ 。
+设待打分候选物品为实战篮球鞋，查询向量 $\mathbf{q} = [1.0, 0.0]$ ，暂令 $r^{p,t} = 0$ 。考察两位用户：
+- **路人用户** $A$ ：历史含 1 条球鞋视频（ $\mathbf{k} _ 1 = [2.0, 0.0], v _ 1 = 1.0$ ）和 1 条风景视频（ $\mathbf{k} _ 2 = [0.0, 2.0], v _ 2 = 0.1$ ）。内积得分 $s _ 1 = 2.0, s _ 2 = 0.0$ 。
+- **狂热买家** $B$ ：历史含 **5 条**球鞋视频（ $\mathbf{k} _ {1..5} = [2.0, 0.0], v _ {1..5} = 1.0$ ）和 1 条风景视频（ $\mathbf{k} _ 6 = [0.0, 2.0], v _ 6 = 0.1$ ）。内积得分 $s _ {1..5} = 2.0, s _ 6 = 0.0$ 。
 
-代入数值手算聚合输出（已知 $e^{2.0} \approx 7.389,\; e^0 = 1.0$ ， $\text{SiLU}(2.0) = \frac{2.0}{1 + e^{-2.0}} \approx 1.762$ ， $\text{SiLU}(0) = 0$ ）：
+代入数值手算聚合输出（已知 $e^{2.0} \approx 7.389, e^0 = 1.0$ ， $\text{SiLU}(2.0) = \frac{2.0}{1 + e^{-2.0}} \approx 1.762$ ， $\text{SiLU}(0) = 0$ ）：
 1. **传统 `Softmax` 注意力**：
-   - 路人 $A$ ： $w _ 1 = \frac{7.389}{7.389 + 1} \approx 0.881,\; w _ 2 \approx 0.119$ ，输出 $o _ A^{\text{Softmax}} = 0.881 \times 1.0 + 0.119 \times 0.1 \approx \mathbf{0.893}$ ；
+   - 路人 $A$ ： $w _ 1 = \frac{7.389}{7.389 + 1} \approx 0.881, w _ 2 \approx 0.119$ ，输出 $o _ A^{\text{Softmax}} = 0.881 \times 1.0 + 0.119 \times 0.1 \approx \mathbf{0.893}$ ；
    - 买家 $B$ ：分母膨胀至 $5 \times 7.389 + 1 = 37.945$ ，单条球鞋权重被稀释至 0.1947，5 条合计总权重 0.9737，输出 $o _ B^{\text{Softmax}} = 0.9737 \times 1.0 + 0.0263 \times 0.1 \approx \mathbf{0.976}$ 。
    5 倍的真实球鞋消费频次差距，在 `Softmax` 后仅微增 9%（若买家 $B$ 同时看了 5 条风景，输出更会跌回 0.893，与路人 $A$ 完全相等）！
 2. **`HSTU` 的 `SiLU` 点积聚合**：
@@ -128,7 +128,7 @@ $$
 \mathcal{C}_{\text{M-FALCON}} = O\big((n^2 d + n d^2) + (m d^2 + m n d)\big)
 $$
 
-**直观手算算账**：代入 $n = 2000,\; d = 512,\; m = 300$ ：
+**直观手算算账**：代入 $n = 2000, d = 512, m = 300$ ：
 - 朴素逐候选推理： $300 \times (2000^2 \times 512 + 2000 \times 512^2) = 300 \times 2.572 \times 10^9 \approx \mathbf{7.716 \times 10^{11}}$ ；
 - `M-FALCON` 缓存推理：前缀算 1 次开销 $2.572 \times 10^9$ ，加上 300 个候选增量开销 $300 \times (512^2 + 2000 \times 512) \approx 0.386 \times 10^9$ ，合计仅 $\mathbf{2.958 \times 10^9}$ ！
 
@@ -198,13 +198,13 @@ $$
 `MTGR` 将同一用户在时间窗口内的 $m$ 个曝光候选聚合成一条四段式复合序列：
 
 $$
-\mathbf{X}_{\text{MTGR}} = \big[\mathbf{U}_1, \dots, \mathbf{U}_{L_u},\; \mathbf{S}_1, \dots, \mathbf{S}_{L_s},\; \mathbf{RT}_1, \dots, \mathbf{RT}_{L_r},\; \mathbf{C}_1, \mathbf{C}_2, \dots, \mathbf{C}_m\big]
+\mathbf{X}_{\text{MTGR}} = \big[\mathbf{U}_1, \dots, \mathbf{U}_{L_u}, \mathbf{S}_1, \dots, \mathbf{S}_{L_s}, \mathbf{RT}_1, \dots, \mathbf{RT}_{L_r}, \mathbf{C}_1, \mathbf{C}_2, \dots, \mathbf{C}_m\big]
 $$
 
 前三段（用户静态画像 $\mathbf{U}$ 、长期历史序列 $\mathbf{S}$ 、实时行为序列 $\mathbf{RT}$ ）是纯粹的不含候选信息的用户上下文，单样本内仅编码一次；第四段每个候选词元 $\mathbf{C} _ k$ 则将物品固有属性与针对该候选提取的全部手工交叉统计特征 $\text{Cross} _ {u, k}$ 融合在一起：
 
 $$
-\mathbf{C}_k = \text{MLP}\Big(\text{Concat}\big(\text{Emb}(\text{Item}_k),\; \text{Emb}(\text{Cross}_{u, k})\big)\Big)
+\mathbf{C}_k = \text{MLP}\Big(\text{Concat}\big(\text{Emb}(\text{Item}_k),\text{ Emb}(\text{Cross}_{u, k})\big)\Big)
 $$
 
 监督损失仅在末尾 $m$ 个候选位置计算。交叉特征只挂在彼此隔离的末端候选词元上，不污染共享历史前缀，实现了上百个黄金交叉特征的 100% 无损继承与 $O((n + m)^2)$ 的用户级共享加速。
@@ -224,10 +224,10 @@ $$
 \text{GLN}(\mathbf{x}_i) = \frac{\mathbf{x}_i - \mu(\mathbf{x}_i)}{\sqrt{\sigma^2(\mathbf{x}_i) + \epsilon}} \odot \boldsymbol{\gamma}_{g(i)} + \boldsymbol{\beta}_{g(i)}
 $$
 
-**直观手算算例**：设隐层简化为 $d = 2,\; \epsilon = 0$ 。假设占序列 95% 数量的行为词元为滤除第 2 维高频噪声，将共享缩放参数训成了 $\boldsymbol{\gamma} _ {\text{shared}} = [2.0,\; 0.1],\;\boldsymbol{\beta} = \mathbf{0}$ ；而末尾候选词元 $\mathbf{x} _ {\text{cand}} = [4.0,\; 6.0]$ 的第 1 维是普通热度（4.0），**第 2 维恰恰是最关键的类目交叉点击率特征（6.0）**。
-- 先对 $\mathbf{x} _ {\text{cand}}$ 做词元内标准化：均值 $\mu = 5.0$ ，标准差 $\sigma = 1.0$ ，得 $\hat{\mathbf{x}} _ {\text{cand}} = [-1.0,\; 1.0]$ ；
-- **若共用全局 `LayerNorm`**： $\hat{\mathbf{x}} _ {\text{cand}} \odot [2.0,\; 0.1] = [-2.0,\; \mathbf{0.1}]$ ，最宝贵的第 2 维交叉点击率被强行乘 0.1 压扁湮灭！
-- **改用 `Group LayerNorm`**：候选组拥有专属 $\boldsymbol{\gamma} _ {\text{cand}} = [0.5,\; 3.0]$ ，输出 $\hat{\mathbf{x}} _ {\text{cand}} \odot [0.5,\; 3.0] = [-0.5,\; \mathbf{3.0}]$ ，精准放大强交叉判别信号！依靠这三大支柱，`MTGR` 将集群训练 `MFU` 成倍推高，在稳赢强交叉 `DLRM` 基线的同时跑出了清晰的算力幂律收益。
+**直观手算算例**：设隐层简化为 $d = 2, \epsilon = 0$ 。假设占序列 95% 数量的行为词元为滤除第 2 维高频噪声，将共享缩放参数训成了 $\boldsymbol{\gamma} _ {\text{shared}} = [2.0, 0.1], \boldsymbol{\beta} = \mathbf{0}$ ；而末尾候选词元 $\mathbf{x} _ {\text{cand}} = [4.0, 6.0]$ 的第 1 维是普通热度（4.0），**第 2 维恰恰是最关键的类目交叉点击率特征（6.0）**。
+- 先对 $\mathbf{x} _ {\text{cand}}$ 做词元内标准化：均值 $\mu = 5.0$ ，标准差 $\sigma = 1.0$ ，得 $\hat{\mathbf{x}} _ {\text{cand}} = [-1.0, 1.0]$ ；
+- **若共用全局 `LayerNorm`**： $\hat{\mathbf{x}} _ {\text{cand}} \odot [2.0, 0.1] = [-2.0, \mathbf{0.1}]$ ，最宝贵的第 2 维交叉点击率被强行乘 0.1 压扁湮灭！
+- **改用 `Group LayerNorm`**：候选组拥有专属 $\boldsymbol{\gamma} _ {\text{cand}} = [0.5, 3.0]$ ，输出 $\hat{\mathbf{x}} _ {\text{cand}} \odot [0.5, 3.0] = [-0.5, \mathbf{3.0}]$ ，精准放大强交叉判别信号！依靠这三大支柱，`MTGR` 将集群训练 `MFU` 成倍推高，在稳赢强交叉 `DLRM` 基线的同时跑出了清晰的算力幂律收益。
 
 <p align="center">
   <img src="../assets/papers/genrank.png" alt="图 20-2a：小红书 GenRank 面向动作的压缩序列组织与生成式排序架构原论文图" width="84%"/>
@@ -269,10 +269,10 @@ $$
 当特征词元数 $T$ 达数百时，标准自注意力的 $O(T^2 D)$ 内积与 `Softmax` 归约依然沉重。`RankMixer` 洞察到高阶特征交叉只需将不同特征域的信息揉进同一向量做非线性变换，无需两两算内积相似度。它将每个词元 $\mathbf{x} _ t \in \mathbb{R}^D$ 均切为 $H$ 个子头 $\mathbf{x} _ t^{(h)} \in \mathbb{R}^{D/H}$ ，再将所有 $T$ 个词元的第 $h$ 个头跨特征域拼接成新词元：
 
 $$
-\mathbf{s}^{(h)} = \text{Concat}\Big(\mathbf{x}_1^{(h)},\; \mathbf{x}_2^{(h)},\; \dots,\; \mathbf{x}_T^{(h)}\Big) \in \mathbb{R}^{T D / H}
+\mathbf{s}^{(h)} = \text{Concat}\Big(\mathbf{x}_1^{(h)}, \mathbf{x}_2^{(h)}, \dots, \mathbf{x}_T^{(h)}\Big) \in \mathbb{R}^{T D / H}
 $$
 
-取 $H = T$ 时输出仍为 $\mathbb{R}^{T \times D}$ 。**直观手算转置**：设 $T = 3$ （年龄 $\mathbf{x} _ 1$ 、类目 $\mathbf{x} _ 2$ 、时段 $\mathbf{x} _ 3$ ）， $D = 6,\; H = 3$ （每头宽 2）：
+取 $H = T$ 时输出仍为 $\mathbb{R}^{T \times D}$ 。**直观手算转置**：设 $T = 3$ （年龄 $\mathbf{x} _ 1$ 、类目 $\mathbf{x} _ 2$ 、时段 $\mathbf{x} _ 3$ ）， $D = 6, H = 3$ （每头宽 2）：
 - 混合前按域隔离： $\mathbf{x} _ 1 = [u _ 1, u _ 2 \mid u _ 3, u _ 4 \mid u _ 5, u _ 6]$ ， $\mathbf{x} _ 2 = [c _ 1, c _ 2 \mid c _ 3, c _ 4 \mid c _ 5, c _ 6]$ ， $\mathbf{x} _ 3 = [t _ 1, t _ 2 \mid t _ 3, t _ 4 \mid t _ 5, t _ 6]$ ；
 - 切片重排后： $\mathbf{s}^{(1)} = [u _ 1, u _ 2, c _ 1, c _ 2, t _ 1, t _ 2]$ ， $\mathbf{s}^{(2)} = [u _ 3, u _ 4, c _ 3, c _ 4, t _ 3, t _ 4]$ ， $\mathbf{s}^{(3)} = [u _ 5, u _ 6, c _ 5, c _ 6, t _ 5, t _ 6]$ 。
 
@@ -317,11 +317,11 @@ flowchart TB
 
 #### 第一板斧：统一词元化与混合参数化（Mixed Parameterization）
 
-将多路用户行为按时间戳对齐合并为保留完整事件粒度的 $L _ S$ 个序列词元 `S-tokens`，将静态与候选交叉特征经自动切分映射为 $L _ {NS}$ 个非序列词元 `NS-tokens`（通常 $L _ {NS} \ll L _ S$ ，如 $L _ S = 1178,\; L _ {NS} = 12$ ），按 `S-tokens` 在前、`NS-tokens` 在后拼成 $\mathbf{X}^{(0)} \in \mathbb{R}^{(L _ S + L _ {NS}) \times d}$ 并配 `Pre-RMSNorm` 稳定异构尺度。权重分配遵循同质共享、异质隔离原则：
+将多路用户行为按时间戳对齐合并为保留完整事件粒度的 $L _ S$ 个序列词元 `S-tokens`，将静态与候选交叉特征经自动切分映射为 $L _ {NS}$ 个非序列词元 `NS-tokens`（通常 $L _ {NS} \ll L _ S$ ，如 $L _ S = 1178, L _ {NS} = 12$ ），按 `S-tokens` 在前、`NS-tokens` 在后拼成 $\mathbf{X}^{(0)} \in \mathbb{R}^{(L _ S + L _ {NS}) \times d}$ 并配 `Pre-RMSNorm` 稳定异构尺度。权重分配遵循同质共享、异质隔离原则：
 
-$$
-\mathbf{W}_i^{\Psi} = \begin{cases} \mathbf{W}_{\text{S}}^{\Psi}, & 1 \le i \le L_S \\ \mathbf{W}_{\text{NS}, i}^{\Psi}, & L_S < i \le L_S + L_{NS} \end{cases}, \qquad \Psi \in \{Q, K, V, \text{FFN}_1, \text{FFN}_2\}
-$$
+```math
+\mathbf{W}_i^{\Psi} = \begin{cases} \mathbf{W}_{\text{S}}^{\Psi}, & 1 \le i \le L_S \\ \mathbf{W}_{\text{NS}, i}^{\Psi}, & L_S < i \le L_S + L_{NS} \end{cases}, \qquad \Psi \in \lbrace Q, K, V, \text{FFN}_1, \text{FFN}_2\rbrace
+```
 
 前 $L _ S$ 个同处于物品交互空间的 `S-tokens` 共享一套权重省去千倍冗余参数；后 $L _ {NS}$ 个高度异质的 `NS-tokens` 各自独享专属权重，在下三角因果掩码下既能回头全局扫描所有历史 `S-tokens`，又能在尾部内部完成高阶特征交叉。
 
@@ -369,7 +369,7 @@ $$
 
 在 Meta `HSTU` 面试追问中，面试官常问：**标准 `Transformer` 的 `Softmax` 注意力在语言模型中不可或缺，为什么 `HSTU` 在推荐场景里必须砍掉 `Softmax` 改用逐元素 `SiLU` 点积聚合？**
 1. 请从兴趣绝对强度（频次计数）、非平稳流式偏好去噪、`GPU` 核函数效率三个维度剖析；
-2. **手算验证**：设候选查询向量 $\mathbf{q} = [1, 1]$ ，某用户历史含 $K$ 条高相关正反馈（ $\mathbf{k} _ + = [1, 0],\; v _ + = 2.0$ ）和 $K$ 条弱相关记录（ $\mathbf{k} _ - = [0, 0],\; v _ - = 0.0$ ），忽略缩放与偏置。请手算对比 $K = 1$ 与 $K = 10$ 时标准 `Softmax` 与 `SiLU` 点积注意力的输出（已知 $e^1 \approx 2.718,\; \frac{1}{1 + e^{-1}} \approx 0.731$ ）。
+2. **手算验证**：设候选查询向量 $\mathbf{q} = [1, 1]$ ，某用户历史含 $K$ 条高相关正反馈（ $\mathbf{k} _ + = [1, 0], v _ + = 2.0$ ）和 $K$ 条弱相关记录（ $\mathbf{k} _ - = [0, 0], v _ - = 0.0$ ），忽略缩放与偏置。请手算对比 $K = 1$ 与 $K = 10$ 时标准 `Softmax` 与 `SiLU` 点积注意力的输出（已知 $e^1 \approx 2.718, \frac{1}{1 + e^{-1}} \approx 0.731$ ）。
 
 <details>
 <summary>💡 点击展开详细解析与面试得分要点</summary>
@@ -380,7 +380,7 @@ $$
 1. **三维度机制**：（1）精排需输出经严格校准的概率（`CTR/CVR`）与时长，点过 100 次与 1 次球鞋购买率悬殊，`Softmax` 分母随命中数同步膨胀导致无法计数，而 `SiLU` 天然线性累加频次；（2）面对与历史全不相关的冷门探索候选（内积 ≤ 0），`Softmax` 仍凑出和为 1 的历史噪声，`SiLU` 则干净衰减趋零；（3）免去 `Softmax` 跨行求最大值与求指数和的两次全局归约（`Row-wise Reduction`），更利于矩阵分块融合。
 2. **手算对比**：内积得分 $s _ + = \mathbf{q} \cdot \mathbf{k} _ + = 1$ ， $s _ - = \mathbf{q} \cdot \mathbf{k} _ - = 0$ 。
    - **标准 `Softmax`**： $K = 1$ 时， $w _ + = \frac{2.718}{2.718 + 1} \approx 0.731$ ，输出 $o _ {K=1} = 0.731 \times 2.0 = \mathbf{1.462}$ ； $K = 10$ 时，单条权重 $\frac{e^1}{10(e^1 + 1)}$ ，10 条总权重仍为 $\frac{e^1}{e^1 + 1} \approx 0.731$ ，输出 $o _ {K=10} = \mathbf{1.462}$ （频次暴增 10 倍，输出却毫无变化！）。
-   - **`SiLU` 点积聚合**： $\text{SiLU}(1) \approx 0.731,\; \text{SiLU}(0) = 0$ 。 $K = 1$ 时输出 $1 \times 0.731 \times 2.0 = \mathbf{1.462}$ ； $K = 10$ 时输出 $10 \times 0.731 \times 2.0 = \mathbf{14.620}$ ，精准还原 $10 : 1$ 的真实兴趣厚度。
+   - **`SiLU` 点积聚合**： $\text{SiLU}(1) \approx 0.731,\text{ SiLU}(0) = 0$ 。 $K = 1$ 时输出 $1 \times 0.731 \times 2.0 = \mathbf{1.462}$ ； $K = 10$ 时输出 $10 \times 0.731 \times 2.0 = \mathbf{14.620}$ ，精准还原 $10 : 1$ 的真实兴趣厚度。
 
 </details>
 

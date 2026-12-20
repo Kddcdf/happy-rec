@@ -126,7 +126,7 @@ $$
 既然直接为每一对特征 $(i, j)$ 学习独立参数 $w _ {ij}$ 会因为缺乏直接共现样本而学不出来，`FM` 干脆取消了独立的 $w _ {ij}$ 参数表，改为：**为每一个原始特征** $i \in \lbrace 1, 2, \dots, n \rbrace$ **分配一个长度为** $k$ **的低维稠密隐向量（Latent Factor Vector，即现代深度学习语境下的 Embedding 向量）**：
 
 $$
-\mathbf{v}_i = [v_{i,1}, \; v_{i,2}, \; \dots, \; v_{i,k}]^\top \in \mathbb{R}^k
+\mathbf{v}_i = [v_{i,1}, v_{i,2}, \dots, v_{i,k}]^\top \in \mathbb{R}^k
 $$
 
 其中超参数 $k$ 是隐向量的维度（工业界常用取值范围为 8～64 ，满足 $k \ll n$ ）。随后，`FM` 令任意两个特征 $i$ 与 $j$ 的二阶交叉权重，直接等于它们各自隐向量的**点积（内积）**：
@@ -188,13 +188,13 @@ $$
 
 仔细观察中括号内的第一项 $\sum _ {i=1}^{n} \sum _ {j=1}^{n} (v _ {i,f} x _ i)(v _ {j,f} x _ j)$ ：当固定外层下标 $i$ 与 $f$ 、对内层下标 $j$ 从 1 到 $n$ 求和时，因子 $(v _ {i,f} x _ i)$ 与下标 $j$ 完全无关，相当于一个常数公因式，可以直接提到内层求和号 $\sum _ {j=1}^{n}$ 的外面！提取之后，剩下的 $\left(\sum _ {j=1}^{n} v _ {j,f} x _ j\right)$ 又变成了与外层下标 $i$ 无关的公因式：
 
-$$
+```math
 \begin{aligned}
 \sum_{i=1}^{n} \sum_{j=1}^{n} (v_{i,f} x_i)(v_{j,f} x_j) &= \sum_{i=1}^{n} (v_{i,f} x_i) \left( \sum_{j=1}^{n} v_{j,f} x_j \right) \\
 &= \left( \sum_{i=1}^{n} v_{i,f} x_i \right) \left( \sum_{j=1}^{n} v_{j,f} x_j \right) \\
 &= \left( \sum_{i=1}^{n} v_{i,f} x_i \right)^2
 \end{aligned}
-$$
+```
 
 （从初等代数视角看，这一步其实就是中学熟悉的完全平方公式 $a _ 1 a _ 2 + a _ 1 a _ 3 + a _ 2 a _ 3 = \frac{1}{2}\big[(a _ 1 + a _ 2 + a _ 3)^2 - (a _ 1^2 + a _ 2^2 + a _ 3^2)\big]$ 向 $n$ 维空间的自然推广。）
 
@@ -222,9 +222,9 @@ $$
 为了彻底消除对公式符号的陌生感，我们代入一组包含“0/1 类别特征 + 连续数值特征”的真实小数字，同时用原始两两内积法与 $\mathcal{O}(kn)$ 化简公式手算对账。
 
 假设某条样本共命中 3 个非零特征（其余未命中特征 $x _ i = 0$ 自动忽略），设隐向量维度 $k = 2$ ：
-- **特征 1**（`职业=程序员`，类别特征）： $x _ 1 = 1.0$ ，隐向量 $\mathbf{v} _ 1 = [0.8, \; 0.4]^\top$ ；
-- **特征 2**（`时段=周五深夜`，类别特征）： $x _ 2 = 1.0$ ，隐向量 $\mathbf{v} _ 2 = [0.6, \; 0.5]^\top$ ；
-- **特征 3**（`近1小时数码类浏览时长归一化分`，连续特征）： $x _ 3 = 2.0$ ，隐向量 $\mathbf{v} _ 3 = [0.5, \; -0.2]^\top$ 。
+- **特征 1**（`职业=程序员`，类别特征）： $x _ 1 = 1.0$ ，隐向量 $\mathbf{v} _ 1 = [0.8, 0.4]^\top$ ；
+- **特征 2**（`时段=周五深夜`，类别特征）： $x _ 2 = 1.0$ ，隐向量 $\mathbf{v} _ 2 = [0.6, 0.5]^\top$ ；
+- **特征 3**（`近1小时数码类浏览时长归一化分`，连续特征）： $x _ 3 = 2.0$ ，隐向量 $\mathbf{v} _ 3 = [0.5, -0.2]^\top$ 。
 
 #### 方法一：按原始定义枚举全部 `C(3, 2) = 3` 个特征对逐对求内积
 
@@ -237,9 +237,9 @@ $$
 #### 方法二：按 O(kn) 化简公式“先求带权向量，再算和的平方减平方的和”
 
 首先将每个特征的标量取值 $x _ i$ 乘进其隐向量 $\mathbf{v} _ i$ ，得到带权向量 $\mathbf{u} _ i = x _ i \mathbf{v} _ i$ ：
-- $\mathbf{u} _ 1 = 1.0 \times [0.8, \; 0.4]^\top = [0.8, \; 0.4]^\top$
-- $\mathbf{u} _ 2 = 1.0 \times [0.6, \; 0.5]^\top = [0.6, \; 0.5]^\top$
-- $\mathbf{u} _ 3 = 2.0 \times [0.5, \; -0.2]^\top = [1.0, \; -0.4]^\top$
+- $\mathbf{u} _ 1 = 1.0 \times [0.8, 0.4]^\top = [0.8, 0.4]^\top$
+- $\mathbf{u} _ 2 = 1.0 \times [0.6, 0.5]^\top = [0.6, 0.5]^\top$
+- $\mathbf{u} _ 3 = 2.0 \times [0.5, -0.2]^\top = [1.0, -0.4]^\top$
 
 接着在 $k = 2$ 个维度上分别计算 $\left(\sum _ {i=1}^3 u _ {i,f}\right)^2 - \sum _ {i=1}^3 u _ {i,f}^2$ ：
 - **第** $f = 1$ **维**：
@@ -270,7 +270,7 @@ $$
 为此，他们提出了横扫 Criteo 与 Avazu 两大国际 CTR 预估竞赛冠军的 **域感知因子分解机（Field-aware Factorization Machines, FFM）**。假设全部 $n$ 个特征归属于 $F$ 个特征域（Field），`FFM` 为每个特征 $i$ 针对每一个特征域 $f _ {\text{field}} \in \lbrace 1, \dots, F \rbrace$ 都单独维护一个专属隐向量 $\mathbf{v} _ {i, f _ {\text{field}}} \in \mathbb{R}^k$ 。当特征 $i$ 与特征 $j$ 交叉时，特征 $i$ 专门掏出**针对** $j$ **所属域** $F(j)$ 的隐向量 $\mathbf{v} _ {i, F(j)}$ ，特征 $j$ 也专门掏出**针对** $i$ **所属域** $F(i)$ 的隐向量 $\mathbf{v} _ {j, F(i)}$ 来做内积：
 
 $$
-y_{\text{FFM}}(\mathbf{x}) = w_0 + \sum_{i=1}^{n} w_i x_i + \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} \langle \mathbf{v}_{i, F(j)}, \; \mathbf{v}_{j, F(i)} \rangle x_i x_j
+y_{\text{FFM}}(\mathbf{x}) = w_0 + \sum_{i=1}^{n} w_i x_i + \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} \langle \mathbf{v}_{i, F(j)}, \mathbf{v}_{j, F(i)} \rangle x_i x_j
 $$
 
 `FFM` 的离线精度在纯二阶模型中几乎登峰造极，但在真实的工业级高并发在线精排系统中，它却很少被直接部署为主干模型，原因在于两笔算不过来的工程硬账：
@@ -322,11 +322,11 @@ $$
 其完整数学预测公式如下：
 
 $$
-\hat{y}_{\text{WD}}(\mathbf{x}) = \sigma\left( \mathbf{w}_{\text{wide}}^\top \big[\mathbf{x}, \, \boldsymbol{\phi}(\mathbf{x})\big] + \mathbf{w}_{\text{deep}}^\top \mathbf{a}^{(L)} + b \right)
+\hat{y}_{\text{WD}}(\mathbf{x}) = \sigma\left( \mathbf{w}_{\text{wide}}^\top \big[\mathbf{x}, \boldsymbol{\phi}(\mathbf{x})\big] + \mathbf{w}_{\text{deep}}^\top \mathbf{a}^{(L)} + b \right)
 $$
 
 我们逐项拆解两侧的分工与符号含义：
-- **Wide 侧输入** $\big[\mathbf{x}, \, \boldsymbol{\phi}(\mathbf{x})\big]$ ：包含原始稀疏特征 $\mathbf{x}$ 以及**人工精心设计的笛卡尔积交叉变换特征** $\boldsymbol{\phi}(\mathbf{x})$ 。其中第 $k$ 个交叉特征定义为 $\phi _ k(\mathbf{x}) = \prod _ {i=1}^{d} x _ i^{c _ {ki}}$ （布尔开关 $c _ {ki} \in \lbrace 0, 1 \rbrace$ 决定第 $i$ 个特征是否参与该组合，例如在 Google Play 落地中，最核心的一组交叉就是 `已安装应用 ID × 当前待曝光应用 ID`）。
+- **Wide 侧输入** $\big[\mathbf{x}, \boldsymbol{\phi}(\mathbf{x})\big]$ ：包含原始稀疏特征 $\mathbf{x}$ 以及**人工精心设计的笛卡尔积交叉变换特征** $\boldsymbol{\phi}(\mathbf{x})$ 。其中第 $k$ 个交叉特征定义为 $\phi _ k(\mathbf{x}) = \prod _ {i=1}^{d} x _ i^{c _ {ki}}$ （布尔开关 $c _ {ki} \in \lbrace 0, 1 \rbrace$ 决定第 $i$ 个特征是否参与该组合，例如在 Google Play 落地中，最核心的一组交叉就是 `已安装应用 ID × 当前待曝光应用 ID`）。
 - **Deep 侧末层输出** $\mathbf{a}^{(L)}$ ：所有类别型特征先通过词表查表映射为 32 维稠密 Embedding 向量，与连续数值特征拼接成初始稠密向量 $\mathbf{a}^{(0)} = [\mathbf{e} _ 1^\top, \dots, \mathbf{e} _ m^\top, \mathbf{x} _ {\text{dense}}^\top]^\top$ ，随后经过 $L$ 层（论文中为 3 层：`1024 → 512 → 256`）带 ReLU 激活的全连接层递推 $\mathbf{a}^{(l+1)} = \text{ReLU}(\mathbf{W}^{(l)} \mathbf{a}^{(l)} + \mathbf{b}^{(l)})$ 得到高层抽象表征 $\mathbf{a}^{(L)}$ 。
 - **顶层融合**：两侧输出的 Logit 直接相加，加上全局偏置 $b$ 后统一送入同一个 Sigmoid 函数并计算同一个交叉熵损失，反向传播梯度同时流向两侧。
 
@@ -371,13 +371,13 @@ $$
 2. **右路 `Deep` 组件（隐式捕捉 3 阶及以上高阶非线性特征交互）**：
    将同一个查表得到的 $m$ 个 $k$ 维向量首尾展平拼接，构成长度为 $m \times k$ 的初始稠密层 $\mathbf{a}^{(0)}$ ，送入 $H$ 层全连接网络：
 
-$$
+```math
 \begin{aligned}
-\mathbf{a}^{(0)} &= \big[\mathbf{e}_1^\top, \; \mathbf{e}_2^\top, \; \dots, \; \mathbf{e}_m^\top\big]^\top \in \mathbb{R}^{mk} \\
-\mathbf{a}^{(l+1)} &= \text{ReLU}\!\left( \mathbf{W}^{(l)} \mathbf{a}^{(l)} + \mathbf{b}^{(l)} \right), \quad l = 0, 1, \dots, H-1 \\
+\mathbf{a}^{(0)} &= \big[\mathbf{e}_1^\top, \mathbf{e}_2^\top, \dots, \mathbf{e}_m^\top\big]^\top \in \mathbb{R}^{mk} \\
+\mathbf{a}^{(l+1)} &= \text{ReLU}\left( \mathbf{W}^{(l)} \mathbf{a}^{(l)} + \mathbf{b}^{(l)} \right), \quad l = 0, 1, \dots, H-1 \\
 y_{\text{Deep}} &= \mathbf{w}_{\text{deep}}^\top \mathbf{a}^{(H)} + b_{\text{deep}}
 \end{aligned}
-$$
+```
 
 3. **顶层合流预测**：
    将低阶显式输出 $y _ {\text{FM}}$ 与高阶隐式输出 $y _ {\text{Deep}}$ 直接相加后过 Sigmoid 函数，全程只需**单一优化器（如 `Adam`）端到端一次训练成型**：
@@ -432,7 +432,7 @@ $$
 实验结果令人大跌眼镜：**普通全连接 `ReLU` 网络在拟合纯粹的乘法/点积交互时，参数效率极度低下**！
 
 从底层数学结构上看，原因非常清晰：
-1. **分段线性折线拼凑光滑曲面的先天劣势**：全连接层的核心算子是**加性仿射变换 + 逐元素折线截断** $\mathbf{h} = \max\big(\mathbf{0}, \, \mathbf{W}[\mathbf{u}; \mathbf{v}] + \mathbf{b}\big)$ 。无论堆叠多少层 `ReLU` 网络，它在整个输入空间上表示出来的函数本质上都是**分段线性超平面**；而两个变量相乘 $y = u \cdot v$ 在几何上是一个光滑弯曲的马鞍面（双曲抛物面）。要用直愣愣的折线去拼出一个处处弯曲的光滑马鞍面，哪怕只在 $[-1, 1]^2$ 的狭小区间里达到可接受的误差，隐层也必须消耗数百倍的冗余神经元去密密麻麻地切分网格！
+1. **分段线性折线拼凑光滑曲面的先天劣势**：全连接层的核心算子是**加性仿射变换 + 逐元素折线截断** $\mathbf{h} = \max\big(\mathbf{0}, \mathbf{W}[\mathbf{u}; \mathbf{v}] + \mathbf{b}\big)$ 。无论堆叠多少层 `ReLU` 网络，它在整个输入空间上表示出来的函数本质上都是**分段线性超平面**；而两个变量相乘 $y = u \cdot v$ 在几何上是一个光滑弯曲的马鞍面（双曲抛物面）。要用直愣愣的折线去拼出一个处处弯曲的光滑马鞍面，哪怕只在 $[-1, 1]^2$ 的狭小区间里达到可接受的误差，隐层也必须消耗数百倍的冗余神经元去密密麻麻地切分网格！
 2. **区间外泛化彻底崩盘**：一旦线上遇到某个连续统计特征数值稍微超出了训练集常见范围（例如大促当天商品实时热度翻了 3 倍），乘法关系 $u \cdot v$ 本应按二次曲线自然增长，而 `ReLU` 分段线性网络在训练边界之外只能沿着最后一段直线的斜率做线性延伸，预估偏差瞬间急剧放大。
 
 而在真实的在线精排服务中，每次请求只有 `20 ~ 35ms` 来完成 300 个候选物品的前向推理，工程预算根本不允许我们把全连接层堆到几十层深、几万维宽去笨拙地用折线拟合乘法。因此，现代精排架构形成了一条铁律：**在网络结构中直接引入原生的显式乘法交叉算子高效负责多阶特征组合，让全连接 MLP 专心负责高维平滑非线性变换**。
@@ -446,7 +446,7 @@ $$
 在底层输入端，`DCN` 不再像 `DeepFM` 那样要求各特征域向量两两做内积，而是允许算法工程师根据每个特征域的词表基数大小，自由定制最合理的 Embedding 维度（例如经验公式 $k _ i \approx 6 \times (\text{词表大小})^{1/4}$ ：`性别` 域配 4 维，`类目` 域配 16 维，亿级 `物品 ID` 域配 64 维），最后连同归一化后的稠密数值特征 $\mathbf{x} _ {\text{dense}}$ 一并首尾拼接成一条总长度为 $d$ 的初始稠密列向量 $\mathbf{x} _ 0 \in \mathbb{R}^d$ ：
 
 $$
-\mathbf{x}_0 = \big[ \mathbf{e}_1^\top, \; \mathbf{e}_2^\top, \; \dots, \; \mathbf{e}_m^\top, \; \mathbf{x}_{\text{dense}}^\top \big]^\top \in \mathbb{R}^d
+\mathbf{x}_0 = \big[ \mathbf{e}_1^\top, \mathbf{e}_2^\top, \dots, \mathbf{e}_m^\top, \mathbf{x}_{\text{dense}}^\top \big]^\top \in \mathbb{R}^d
 $$
 
 #### 2. Cross Network v1 的递推公式与结合律算力魔术
@@ -478,7 +478,7 @@ $$
 - **【归纳起点** $l = 0$ 】：将 $l = 0$ 代入无偏置递推式 $\mathbf{x} _ {l+1} = \mathbf{x} _ 0 (\mathbf{x} _ l^\top \mathbf{w} _ l) + \mathbf{x} _ l$ ：
 
 $$
-\mathbf{x}_1 = \mathbf{x}_0 (\mathbf{x}_0^\top \mathbf{w}_0) + \mathbf{x}_0 = \underbrace{\big(1 + \mathbf{x}_0^\top \mathbf{w}_0\big)}_{\text{记作标量 } \alpha_1(\mathbf{x}_0) \in \mathbb{R}} \cdot \mathbf{x}_0 = \alpha_1(\mathbf{x}_0) \, \mathbf{x}_0
+\mathbf{x}_1 = \mathbf{x}_0 (\mathbf{x}_0^\top \mathbf{w}_0) + \mathbf{x}_0 = \underbrace{\big(1 + \mathbf{x}_0^\top \mathbf{w}_0\big)}_{\text{记作标量 } \alpha_1(\mathbf{x}_0) \in \mathbb{R}} \cdot \mathbf{x}_0 = \alpha_1(\mathbf{x}_0) \mathbf{x}_0
 $$
 
   看清楚了： $\alpha _ 1(\mathbf{x} _ 0) = 1 + \mathbf{x} _ 0^\top \mathbf{w} _ 0$ 是一个彻头彻尾的**一维实数标量**！因此第一层的输出向量 $\mathbf{x} _ 1$ 在方向上与输入向量 $\mathbf{x} _ 0$ 完全共线，仅仅是把 $\mathbf{x} _ 0$ 的每一个维度乘上了同一个放大倍数 $\alpha _ 1$ 。
@@ -486,18 +486,18 @@ $$
 - **【归纳假设】**：假设到了第 $l$ 层，其输出向量依然只是初始向量 $\mathbf{x} _ 0$ 的某个标量倍，即存在标量多项式函数 $\alpha _ l(\mathbf{x} _ 0) \in \mathbb{R}$ ，使得：
 
 $$
-\mathbf{x}_l = \alpha_l(\mathbf{x}_0) \, \mathbf{x}_0
+\mathbf{x}_l = \alpha_l(\mathbf{x}_0) \mathbf{x}_0
 $$
 
 - **【归纳递推** $l \to l+1$ 】：考察第 $l+1$ 层的输出，将归纳假设 $\mathbf{x} _ l = \alpha _ l(\mathbf{x} _ 0)\mathbf{x} _ 0$ 代入递推公式：
 
-$$
+```math
 \begin{aligned}
 \mathbf{x}_{l+1} &= \mathbf{x}_0 \big( \alpha_l(\mathbf{x}_0) \mathbf{x}_0 \big)^\top \mathbf{w}_l + \alpha_l(\mathbf{x}_0) \mathbf{x}_0 \\
-&= \alpha_l(\mathbf{x}_0) \, (\mathbf{x}_0^\top \mathbf{w}_l) \, \mathbf{x}_0 + \alpha_l(\mathbf{x}_0) \, \mathbf{x}_0 \\
-&= \underbrace{\alpha_l(\mathbf{x}_0) \big( 1 + \mathbf{x}_0^\top \mathbf{w}_l \big)}_{\text{记作新标量 } \alpha_{l+1}(\mathbf{x}_0) \in \mathbb{R}} \cdot \mathbf{x}_0 = \alpha_{l+1}(\mathbf{x}_0) \, \mathbf{x}_0
+&= \alpha_l(\mathbf{x}_0) (\mathbf{x}_0^\top \mathbf{w}_l) \mathbf{x}_0 + \alpha_l(\mathbf{x}_0) \mathbf{x}_0 \\
+&= \underbrace{\alpha_l(\mathbf{x}_0) \big( 1 + \mathbf{x}_0^\top \mathbf{w}_l \big)}_{\text{记作新标量 } \alpha_{l+1}(\mathbf{x}_0) \in \mathbb{R}} \cdot \mathbf{x}_0 = \alpha_{l+1}(\mathbf{x}_0) \mathbf{x}_0
 \end{aligned}
-$$
+```
 
 - **【证毕与几何结论】**：由数学归纳法可知，对于任意层数 $L \ge 1$ ，无论你把 `DCN v1` 堆叠 3 层、10 层还是 100 层，最终输出的 $d$ 维特征向量恒等于：
 
@@ -533,32 +533,32 @@ $$
 
 #### 第二步：用二维极简小数字手算，一眼看清 v1 与 v2 的表达自由度天壤之别
 
-设输入拼接向量仅有 $d = 2$ 维（第 1 维代表某用户特征，第 2 维代表某商品特征），令当前样本 $\mathbf{x} _ 0 = [1, \; 2]^\top$ ，忽略偏置 $\mathbf{b} _ 0 = \mathbf{0}$ ，只看第 1 层交叉输出 $\mathbf{x} _ 1$ ：
+设输入拼接向量仅有 $d = 2$ 维（第 1 维代表某用户特征，第 2 维代表某商品特征），令当前样本 $\mathbf{x} _ 0 = [1, 2]^\top$ ，忽略偏置 $\mathbf{b} _ 0 = \mathbf{0}$ ，只看第 1 层交叉输出 $\mathbf{x} _ 1$ ：
 
-- **在 `DCN v1` 下**：无论模型怎么绞尽脑汁训练权重向量 $\mathbf{w} _ 0 = [w _ {0,1}, \; w _ {0,2}]^\top$ （比如取 $\mathbf{w} _ 0 = [3, \; -1]^\top$ ）：
+- **在 `DCN v1` 下**：无论模型怎么绞尽脑汁训练权重向量 $\mathbf{w} _ 0 = [w _ {0,1}, w _ {0,2}]^\top$ （比如取 $\mathbf{w} _ 0 = [3, -1]^\top$ ）：
   1. 先算内积标量： $\alpha _ 1 = \mathbf{x} _ 0^\top \mathbf{w} _ 0 = 1 \times 3 + 2 \times (-1) = 1$ ；
-  2. 再算输出： $\mathbf{x} _ 1 = \mathbf{x} _ 0 \cdot \alpha _ 1 + \mathbf{x} _ 0 = (1 + 1) \times [1, \; 2]^\top = [\mathbf{2}, \; \mathbf{4}]^\top$ 。
-  你换成任何别的权重试试（比如 $\mathbf{w} _ 0 = [-2, \; 0.5]^\top$ ，算得 $\alpha _ 1 = -1$ ， $\mathbf{x} _ 1 = [0, \; 0]^\top$ ；或者 $\mathbf{w} _ 0 = [0, \; 1]^\top$ ，算得 $\alpha _ 1 = 2$ ， $\mathbf{x} _ 1 = [3, \; 6]^\top$ ）。**无论参数怎么变，输出向量第二维永远死死等于第一维的 2 倍（** $x _ {1,2} / x _ {1,1} \equiv 2$ ）！想让第一维放大、第二维缩小？在 `DCN v1` 里门儿都没有！
+  2. 再算输出： $\mathbf{x} _ 1 = \mathbf{x} _ 0 \cdot \alpha _ 1 + \mathbf{x} _ 0 = (1 + 1) \times [1, 2]^\top = [\mathbf{2}, \mathbf{4}]^\top$ 。
+  你换成任何别的权重试试（比如 $\mathbf{w} _ 0 = [-2, 0.5]^\top$ ，算得 $\alpha _ 1 = -1$ ， $\mathbf{x} _ 1 = [0, 0]^\top$ ；或者 $\mathbf{w} _ 0 = [0, 1]^\top$ ，算得 $\alpha _ 1 = 2$ ， $\mathbf{x} _ 1 = [3, 6]^\top$ ）。**无论参数怎么变，输出向量第二维永远死死等于第一维的 2 倍（** $x _ {1,2} / x _ {1,1} \equiv 2$ ）！想让第一维放大、第二维缩小？在 `DCN v1` 里门儿都没有！
 
 - **在 `DCN v2` 下**：设二阶满秩权重矩阵 $\mathbf{W} _ 0$ 如下：
 
-$$
+```math
 \mathbf{W}_0 = \begin{bmatrix} 2 & -0.5 \\ -1 & 0 \end{bmatrix}
-$$
+```
 
   1. 先算矩阵乘向量得到 2 维调制向量（第 1 维获得 +1 倍正向增益，第 2 维同时获得 -1 倍反向抑制！）：
 
-$$
+```math
 \mathbf{W}_0 \mathbf{x}_0 = \begin{bmatrix} 2 \times 1 + (-0.5) \times 2 \\ (-1) \times 1 + 0 \times 2 \end{bmatrix} = \begin{bmatrix} \mathbf{1} \\ \mathbf{-1} \end{bmatrix}
-$$
+```
 
   2. 再与 $\mathbf{x} _ 0$ 做逐元素哈达玛积并加残差：
 
-$$
+```math
 \mathbf{x}_1 = \mathbf{x}_0 \odot (\mathbf{W}_0 \mathbf{x}_0) + \mathbf{x}_0 = \begin{bmatrix} 1 \\ 2 \end{bmatrix} \odot \begin{bmatrix} 1 \\ -1 \end{bmatrix} + \begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 1 \\ -2 \end{bmatrix} + \begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} \mathbf{2} \\ \mathbf{0} \end{bmatrix}
-$$
+```
 
-  输出从 $[1, \; 2]^\top$ 自由旋转到了 $[2, \; 0]^\top$ ，彻底挣脱了共线枷锁！
+  输出从 $[1, 2]^\top$ 自由旋转到了 $[2, 0]^\top$ ，彻底挣脱了共线枷锁！
 
 #### 第三步：直面 `O(d²)` 算力暴涨，用“低秩分解 + 多专家混合（MoE）”压回工业红线
 
@@ -570,17 +570,17 @@ Google 团队做了一项关键诊断：他们把训练收敛后的满秩矩阵 
 既然 $\mathbf{W} _ l$ 天然是数值低秩的，我们根本没必要傻乎乎地直接学一个 $d \times d$ 的大胖矩阵，而是直接将其**低秩分解**（Low-Rank Decomposition）为两个瘦高矩阵的乘积：
 
 $$
-\mathbf{W}_l \approx \mathbf{U}_l \mathbf{V}_l^\top, \quad \text{其中 } \mathbf{U}_l \in \mathbb{R}^{d \times r}, \; \mathbf{V}_l \in \mathbb{R}^{d \times r}, \; \text{子空间秩 } r \ll d
+\mathbf{W}_l \approx \mathbf{U}_l \mathbf{V}_l^\top, \quad \text{其中 } \mathbf{U}_l \in \mathbb{R}^{d \times r}, \mathbf{V}_l \in \mathbb{R}^{d \times r}, \text{ 子空间秩 } r \ll d
 $$
 
 不仅如此，作者更进一步引入了 **多专家混合（Mixture-of-Experts, MoE）** 机制（见图 8-2 右上角）：与其把全部预算押注在一个秩为 $r _ {\text{total}}$ 的单一分解上，不如将其拆分为 $K$ 个并行的极低秩专家（例如 $K = 4$ 个秩为 $r = 32$ 的专家），每个专家分别负责在特定语义子空间（如“价格敏感度交叉子空间”、“时段场景交叉子空间”）完成“降维投影 → 非线性提纯 $g(\cdot)$ → 升维还原”，再由一个轻量的门控网络 $G _ k(\mathbf{x} _ l)$ 根据当前样本特征动态分配各专家的发言权重：
 
-$$
+```math
 \begin{aligned}
 \mathbf{x}_{l+1} &= \mathbf{x}_0 \odot \left( \sum_{k=1}^{K} G_k(\mathbf{x}_l) \cdot \mathbf{E}_k(\mathbf{x}_l) + \mathbf{b}_l \right) + \mathbf{x}_l \\
-\mathbf{E}_k(\mathbf{x}_l) &= \mathbf{U}_l^{(k)} \, g\!\left( \mathbf{V}_l^{(k)\top} \mathbf{x}_l \right), \quad G_k(\mathbf{x}_l) = \frac{\exp(\mathbf{w}_{g,k}^\top \mathbf{x}_l)}{\sum_{m=1}^{K} \exp(\mathbf{w}_{g,m}^\top \mathbf{x}_l)}
+\mathbf{E}_k(\mathbf{x}_l) &= \mathbf{U}_l^{(k)} g\left( \mathbf{V}_l^{(k)\top} \mathbf{x}_l \right), \quad G_k(\mathbf{x}_l) = \frac{\exp(\mathbf{w}_{g,k}^\top \mathbf{x}_l)}{\sum_{m=1}^{K} \exp(\mathbf{w}_{g,m}^\top \mathbf{x}_l)}
 \end{aligned}
-$$
+```
 
 其中 $g(\cdot)$ 通常取逐元素的非线性激活函数（如 $\tanh$ ）。
 
@@ -625,13 +625,13 @@ $$
 在第 $h$ 个注意力头（ $h = 1, \dots, H$ ）中，利用查询矩阵 $\mathbf{W} _ Q^{(h)}$ 、键矩阵 $\mathbf{W} _ K^{(h)}$ 与值矩阵 $\mathbf{W} _ V^{(h)} \in \mathbb{R}^{d' \times d}$ ，计算特征域 $m$ 对任意特征域 $k$ 的归一化相关性权重 $\alpha _ {m,k}^{(h)}$ 并聚合成新的上下文交互表征 $\tilde{\mathbf{e}} _ m^{(h)}$ ：
 
 $$
-\alpha_{m,k}^{(h)} = \frac{\exp\!\left( \frac{\langle \mathbf{W}_Q^{(h)} \mathbf{e}_m, \; \mathbf{W}_K^{(h)} \mathbf{e}_k \rangle}{\sqrt{d'}} \right)}{\sum_{l=1}^{M} \exp\!\left( \frac{\langle \mathbf{W}_Q^{(h)} \mathbf{e}_m, \; \mathbf{W}_K^{(h)} \mathbf{e}_l \rangle}{\sqrt{d'}} \right)}, \qquad \tilde{\mathbf{e}}_m^{(h)} = \sum_{k=1}^{M} \alpha_{m,k}^{(h)} \left( \mathbf{W}_V^{(h)} \mathbf{e}_k \right)
+\alpha_{m,k}^{(h)} = \frac{\exp\left( \frac{\langle \mathbf{W}_Q^{(h)} \mathbf{e}_m, \mathbf{W}_K^{(h)} \mathbf{e}_k \rangle}{\sqrt{d'}} \right)}{\sum_{l=1}^{M} \exp\left( \frac{\langle \mathbf{W}_Q^{(h)} \mathbf{e}_m, \mathbf{W}_K^{(h)} \mathbf{e}_l \rangle}{\sqrt{d'}} \right)}, \qquad \tilde{\mathbf{e}}_m^{(h)} = \sum_{k=1}^{M} \alpha_{m,k}^{(h)} \left( \mathbf{W}_V^{(h)} \mathbf{e}_k \right)
 $$
 
 随后拼接全部 $H$ 个注意力头的输出，并通过残差连接与 `ReLU` 激活保留原始低阶特征信息：
 
 $$
-\mathbf{e}_m^{\text{Res}} = \text{ReLU}\!\left( \mathbf{e}_m + \mathbf{W}_{\text{Res}} \big[ \tilde{\mathbf{e}}_m^{(1)} \oplus \tilde{\mathbf{e}}_m^{(2)} \oplus \cdots \oplus \tilde{\mathbf{e}}_m^{(H)} \big] \right)
+\mathbf{e}_m^{\text{Res}} = \text{ReLU}\left( \mathbf{e}_m + \mathbf{W}_{\text{Res}} \big[ \tilde{\mathbf{e}}_m^{(1)} \oplus \tilde{\mathbf{e}}_m^{(2)} \oplus \cdots \oplus \tilde{\mathbf{e}}_m^{(H)} \big] \right)
 $$
 
 堆叠多层自注意力模块后，原本的一阶特征域向量便逐层融合了二阶、三阶乃至更高阶的动态特征组合。
@@ -875,7 +875,7 @@ $$
    - **参数压缩率**： $\frac{801,792}{3,148,800} \approx \mathbf{25.46}$% ，即成功削减了 **74.54%** 的参数量！
 
 3. **单请求** $B = 300$ **候选下的矩阵乘加运算量（MACs）对比**：
-   - **正确右结合顺序** $\mathbf{U} _ l \, g(\mathbf{V} _ l^\top \mathbf{x} _ l)$ ：对单个候选，每层 4 个专家加门控的主体乘加次数为 $4 \times (1024 \times 32 + 1024 \times 32) + 4 \times 1024 \approx 2.66 \times 10^5$ MACs；3 层 $\times 300$ 个候选总计约 $2.40 \times 10^8$ **MACs**（对比满秩版的 $3 \times 300 \times 1024^2 \approx 9.44 \times 10^8$ MACs，实打实省下 75% 算力）。
+   - **正确右结合顺序** $\mathbf{U} _ l g(\mathbf{V} _ l^\top \mathbf{x} _ l)$ ：对单个候选，每层 4 个专家加门控的主体乘加次数为 $4 \times (1024 \times 32 + 1024 \times 32) + 4 \times 1024 \approx 2.66 \times 10^5$ MACs；3 层 $\times 300$ 个候选总计约 $2.40 \times 10^8$ **MACs**（对比满秩版的 $3 \times 300 \times 1024^2 \approx 9.44 \times 10^8$ MACs，实打实省下 75% 算力）。
    - **错误左结合顺序** $(\mathbf{U} _ l \mathbf{V} _ l^\top) \mathbf{x} _ l$ （且若存在子空间非线性激活 $g(\cdot)$ 时数学上还根本不能左结合合并！即便无激活在线动态乘）：仅单次构造 $\mathbf{U} _ l \mathbf{V} _ l^\top \in \mathbb{R}^{1024 \times 1024}$ 就需 $1024 \times 32 \times 1024 \approx 3.35 \times 10^7$ MACs，再对 300 个候选做 $1024 \times 1024$ 满矩阵乘向量又得回到 $9.44 \times 10^8$ MACs，完全丧失了低秩加速红利。
 
 </details>

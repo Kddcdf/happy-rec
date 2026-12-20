@@ -64,13 +64,13 @@ flowchart LR
 1. **内层循环（模拟新用户线上少样本微调）**：从公共元初始参数 $\theta _ 0$ 出发，仅用该用户的少量支持集样本计算损失并执行一步（或两步）局部梯度下降，得到该用户的个性化适配参数 $\theta _ u'$ ：
 
 $$
-\theta_u' = \theta_0 - \alpha \nabla_{\theta_0} \mathcal{L}\left(\mathcal{D}_u^{\text{sup}};\, \theta_0\right)
+\theta_u' = \theta_0 - \alpha \nabla_{\theta_0} \mathcal{L}\left(\mathcal{D}_u^{\text{sup}}; \theta_0\right)
 $$
 
 2. **外层循环（优化公共元初始起点）**：检验微调后的参数 $\theta _ u'$ 在该用户后续查询集上的泛化预测效果，汇总一批用户（Meta-batch）在查询集上的总损失，反向传播去更新公共起点 $\theta _ 0$ ：
 
 $$
-\theta_0 \leftarrow \theta_0 - \beta \nabla_{\theta_0} \sum_{u} \mathcal{L}\left(\mathcal{D}_u^{\text{qry}};\, \theta_u'\right)
+\theta_0 \leftarrow \theta_0 - \beta \nabla_{\theta_0} \sum_{u} \mathcal{L}\left(\mathcal{D}_u^{\text{qry}}; \theta_u'\right)
 $$
 
 其中 $\alpha$ 为内层个体快速适应步长， $\beta$ 为外层元参数学习率。注意外层梯度是关于微调后参数 $\theta _ u'$ 在查询集上的表现对起点 $\theta _ 0$ 求导——这相当于要求起点 $\theta _ 0$ 自身未必对谁都最准，但**潜力最大、可塑性最强**。
@@ -148,9 +148,9 @@ $$
 
 最直观的折中想法是保留大部分流量做贪婪利用，硬性划出固定小比例 $\epsilon \in (0, 1)$ （例如 $\epsilon = 0.05$ ，即 5% 流量）做完全随机探索。设第 $t$ 轮前臂 $i$ 已被曝光 $n _ i$ 次，观测到的历史经验平均点击率为 $\bar{r} _ i$ ，则 `Epsilon-Greedy` 的选择规则为：
 
-$$
-a_t = \begin{cases} \arg\max_{i \in \{1,\dots,K\}} \bar{r}_i, & \text{以 } 1 - \epsilon \text{ 的概率（利用已知最优）} \\ \text{Uniform}\{1, \dots, K\}, & \text{以 } \epsilon \text{ 的概率（全池均匀盲抽）} \end{cases}
-$$
+```math
+a_t = \begin{cases} \arg\max_{i \in \lbrace 1,\dots,K\rbrace } \bar{r}_i, & \text{以 } 1 - \epsilon \text{ 的概率（利用已知最优）} \\ \text{Uniform}\lbrace 1, \dots, K\rbrace , & \text{以 } \epsilon \text{ 的概率（全池均匀盲抽）} \end{cases}
+```
 
 该方法实现仅需三行代码，至今仍常被用作线上 E&E 实验的基线对照组，但它的底层缺陷一目了然：
 1. **探索毫无针对性，浪费宝贵流量**：在 $\epsilon$ 随机探索阶段，一个已经曝光了 10 万次、确凿无疑点击率只有 0.002 的劣质标题党，与一个刚刚入库曝光 0 次的潜力新品，被抽中的概率竟然完全相等！明明已经百分之百确定是垃圾的物料，还在源源不断地分走探索流量。
@@ -171,7 +171,7 @@ $$
 令右侧的误判上界概率随总轮次 $t$ 衰减为极小值 $t^{-4}$ （即 $\exp(-2 n _ i \Delta^2) = t^{-4}$ ），两边取对数解出置信区间半径 $\Delta = \sqrt{\frac{2 \ln t}{n _ i}}$ 。这意味着真实点击率 $\mu _ i$ 以至少 $1 - t^{-4}$ 的极高概率不会超过上界 $\bar{r} _ i + \sqrt{\frac{2 \ln t}{n _ i}}$ ！把常数 $\sqrt{2}$ 推广为可适配业务点击率量级的探索温度超参数 $c > 0$ ，就得到了工业界大名鼎鼎的 `UCB` 决策公式：
 
 $$
-a_t = \arg\max_{i \in \{1, \dots, K\}} \left( \underbrace{\bar{r}_i}_{\text{利用项：历史经验均值}} + \underbrace{c \sqrt{\frac{\ln t}{n_i}}}_{\text{探索奖励项：置信区间半宽}} \right)
+a_t = \arg\max_{i \in \lbrace 1, \dots, K\rbrace } \left( \underbrace{\bar{r}_i}_{\text{利用项：历史经验均值}} + \underbrace{c \sqrt{\frac{\ln t}{n_i}}}_{\text{探索奖励项：置信区间半宽}} \right)
 $$
 
 让我们逐一拆解公式中每个符号的物理含义与精妙联动：
@@ -233,7 +233,7 @@ $$
 在点击率预估中，每次曝光只有「点击（1）」和「未点击（0）」两种结果，服从参数为真实点击率 $\theta _ i \in [0, 1]$ 的伯努利分布 $\text{Bernoulli}(\theta _ i)$ 。在贝叶斯视角下，我们不把未知的真实点击率 $\theta _ i$ 看作一个死板的固定数值，而是把它看作一个随机变量，用一个定义在 $[0, 1]$ 区间上的 $\text{Beta}(\alpha, \beta)$ **概率分布**来刻画我们对 $\theta _ i$ 认知的确定程度，其概率密度函数为：
 
 $$
-p(\theta; \alpha, \beta) = \frac{\Gamma(\alpha + \beta)}{\Gamma(\alpha)\Gamma(\beta)} \, \theta^{\alpha - 1} (1 - \theta)^{\beta - 1}, \quad \theta \in [0, 1]
+p(\theta; \alpha, \beta) = \frac{\Gamma(\alpha + \beta)}{\Gamma(\alpha)\Gamma(\beta)} \theta^{\alpha - 1} (1 - \theta)^{\beta - 1}, \quad \theta \in [0, 1]
 $$
 
 之所以专门挑选 Beta 分布，是因为它在数学上是伯努利似然函数的**共轭先验**（Conjugate Prior）——这意味着先验分布乘上观测数据的似然函数后，得到的后验分布**依然是一个纯正的 Beta 分布**，参数更新甚至不需要做任何梯度下降或数值积分，只需做两次整数加法！
@@ -255,7 +255,7 @@ $$
 3. **在线抽样决策**：每当线上来一次推荐请求，对每个候选物品 $i$ ，实时从其当前的后验分布中**独立随机采样一个数值** $\tilde{\theta} _ i \sim \text{Beta}(\alpha _ i, \beta _ i)$ ，然后按当次抽出来的样本值 $\tilde{\theta} _ i$ 从大到小排序选出胜者：
 
 $$
-a_t = \arg\max_{i \in \{1, \dots, K\}} \tilde{\theta}_i, \quad \text{其中 } \tilde{\theta}_i \sim \text{Beta}(\alpha_i, \beta_i)
+a_t = \arg\max_{i \in \lbrace 1, \dots, K\rbrace } \tilde{\theta}_i, \quad \text{其中 } \tilde{\theta}_i \sim \text{Beta}(\alpha_i, \beta_i)
 $$
 
 回看前文图 12-1 右下方的两条密度曲线，汤普森采样的破冰智慧与工程优越性跃然纸上：
@@ -356,7 +356,7 @@ $$
 由全概率乘法公式，历史日志中观测到的表面点击概率被精确分解为两个独立模块输出概率的标量乘积（见图 12-2 左半部分）：
 
 $$
-P(\text{Click}=1 \mid \mathbf{x}, \text{pos}) = \underbrace{P(\text{Seen}=1 \mid \text{pos})}_{\text{位置曝光倾向塔 }\hat{p}_{\text{seen}}(\text{pos};\,\Phi)} \times \underbrace{P(\text{Click}=1 \mid \mathbf{x}, \text{Seen}=1)}_{\text{真实内容偏好主塔 }\hat{p}_{\text{rel}}(\mathbf{x};\,\Theta)}
+P(\text{Click}=1 \mid \mathbf{x}, \text{pos}) = \underbrace{P(\text{Seen}=1 \mid \text{pos})}_{\text{位置曝光倾向塔 }\hat{p}_{\text{seen}}(\text{pos}; \Phi)} \times \underbrace{P(\text{Click}=1 \mid \mathbf{x}, \text{Seen}=1)}_{\text{真实内容偏好主塔 }\hat{p}_{\text{rel}}(\mathbf{x}; \Theta)}
 $$
 
 对应到两阶段工程实现：
@@ -364,7 +364,7 @@ $$
   左路主塔（可用 DeepFM、DIN 等任意复杂精排架构，参数为 $\Theta$ ）**严禁输入任何位置排位特征**，专心输出真实偏好点击率 $\hat{p} _ {\text{rel}}(\mathbf{x}) = \sigma(f _ {\text{rel}}(\mathbf{x}; \Theta))$ ；右路位置塔（仅需一层 Embedding 加一两层极轻量 MLP，参数为 $\Phi$ ）只接收位置上下文 $\text{pos}$ ，输出位置可见概率 $\hat{p} _ {\text{seen}}(\text{pos}) = \sigma(g _ {\text{pos}}(\text{pos}; \Phi))$ 。两塔仅在最顶端做标量相乘 $\hat{p} _ {\text{click}} = \hat{p} _ {\text{rel}} \cdot \hat{p} _ {\text{seen}}$ ，无需任何人工标注的眼球追踪「真看见」标签，直接对齐历史日志点击标签 $y _ k \in \lbrace 0, 1 \rbrace$ 最小化二元交叉熵损失：
 
 $$
-\mathcal{L}_{\text{PAL}}(\Theta, \Phi) = -\frac{1}{N} \sum_{k=1}^{N} \Big[ y_k \ln\big(\hat{p}_{\text{rel}}(\mathbf{x}_k)\,\hat{p}_{\text{seen}}(\text{pos}_k)\big) + (1 - y_k) \ln\big(1 - \hat{p}_{\text{rel}}(\mathbf{x}_k)\,\hat{p}_{\text{seen}}(\text{pos}_k)\big) \Big]
+\mathcal{L}_{\text{PAL}}(\Theta, \Phi) = -\frac{1}{N} \sum_{k=1}^{N} \Big[ y_k \ln\big(\hat{p}_{\text{rel}}(\mathbf{x}_k) \hat{p}_{\text{seen}}(\text{pos}_k)\big) + (1 - y_k) \ln\big(1 - \hat{p}_{\text{rel}}(\mathbf{x}_k) \hat{p}_{\text{seen}}(\text{pos}_k)\big) \Big]
 $$
 
 - **线上推理阶段（彻底摘除位置塔）**：
@@ -396,14 +396,14 @@ $$
 统计学与因果推断给出的经典纠偏药方是**逆倾向评分（Inverse Propensity Scoring, `IPS`）**：给每一条观测到的已曝光样本，除以它当初获得这次曝光的倾向概率估计值 $\hat{p} _ {u,i}$ 作为重加权系数：
 
 $$
-\mathcal{L}_{\text{IPS}}(\hat{Y}) = \frac{1}{|\mathcal{U}| \cdot |\mathcal{I}|} \sum_{(u,i):\, o_{u,i}=1} \frac{\ell(y_{u,i}, \hat{y}_{u,i})}{\hat{p}_{u,i}} = \frac{1}{|\mathcal{U}| \cdot |\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \frac{o_{u,i}}{\hat{p}_{u,i}} \, \ell(y_{u,i}, \hat{y}_{u,i})
+\mathcal{L}_{\text{IPS}}(\hat{Y}) = \frac{1}{|\mathcal{U}| \cdot |\mathcal{I}|} \sum_{(u,i): o_{u,i}=1} \frac{\ell(y_{u,i}, \hat{y}_{u,i})}{\hat{p}_{u,i}} = \frac{1}{|\mathcal{U}| \cdot |\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \frac{o_{u,i}}{\hat{p}_{u,i}} \ell(y_{u,i}, \hat{y}_{u,i})
 $$
 
 **一行公式看懂 `IPS` 的严格无偏性证明**（笔试与面试手推高频考点）：
 假设每个格子的倾向概率估计准确（即 $\hat{p} _ {u,i} = p _ {u,i} > 0$ ），对曝光观测分布 $O$ 求数学期望，由于全空间真实潜在损失 $\ell(y _ {u,i}, \hat{y} _ {u,i})$ 是确定量，期望算子直接穿透求和号作用在唯一的随机变量 $o _ {u,i}$ 上（且伯努利变量期望 $\mathbb{E} _ {O}[o _ {u,i}] = 1 \cdot p _ {u,i} + 0 \cdot (1 - p _ {u,i}) = p _ {u,i}$ ）：
 
 $$
-\mathbb{E}_{O}\left[ \mathcal{L}_{\text{IPS}}(\hat{Y}) \right] = \frac{1}{|\mathcal{U}| \cdot |\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \frac{\mathbb{E}_{O}[o_{u,i}]}{p_{u,i}} \, \ell(y_{u,i}, \hat{y}_{u,i}) = \frac{1}{|\mathcal{U}| \cdot |\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \frac{p_{u,i}}{p_{u,i}} \, \ell(y_{u,i}, \hat{y}_{u,i}) = \mathcal{R}_{\text{ideal}}(\hat{Y})
+\mathbb{E}_{O}\left[ \mathcal{L}_{\text{IPS}}(\hat{Y}) \right] = \frac{1}{|\mathcal{U}| \cdot |\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \frac{\mathbb{E}_{O}[o_{u,i}]}{p_{u,i}} \ell(y_{u,i}, \hat{y}_{u,i}) = \frac{1}{|\mathcal{U}| \cdot |\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \frac{p_{u,i}}{p_{u,i}} \ell(y_{u,i}, \hat{y}_{u,i}) = \mathcal{R}_{\text{ideal}}(\hat{Y})
 $$
 
 这行推导背后的物理直觉极其通透：如果某类热门组合原本有 $p _ {u,i} = 0.5$ 的高概率被推出来，那观测到的 1 条样本只代表全空间里的 $1 / 0.5 = 2$ 条同类格子；而某条长尾小众组合原本只有 $p _ {u,i} = 0.005$ （千分之五）的渺茫机会被曝光，一旦它幸运地出现在日志里，它其实替背后沉默未曝光的 $1 / 0.005 = 200$ 条同类长尾格子发声，因此必须赋予它 200 倍的损失梯度权重，才能把倾斜的天平重新压平！
@@ -422,7 +422,7 @@ $$
    既然祸根在于极小分母，工程上最务实的做法就是设置倾向概率安全下限阈值 $\tau \in (0, 1)$ （对应样本最大权重上限 $M = 1/\tau$ ，工业界常取 $M \in [10, 100]$ ，即 $\tau \in [0.01, 0.1]$ ）：
 
 $$
-\mathcal{L}_{\text{Clipped-IPS}} = \frac{1}{|\mathcal{U}| \cdot |\mathcal{I}|} \sum_{(u,i):\, o_{u,i}=1} \min\left( \frac{1}{\hat{p}_{u,i}},\ M \right) \ell(y_{u,i}, \hat{y}_{u,i})
+\mathcal{L}_{\text{Clipped-IPS}} = \frac{1}{|\mathcal{U}| \cdot |\mathcal{I}|} \sum_{(u,i): o_{u,i}=1} \min\left( \frac{1}{\hat{p}_{u,i}},\ M \right) \ell(y_{u,i}, \hat{y}_{u,i})
 $$
 
    同时在每个训练 Mini-batch 内用当批所有样本截断权重之和做分母归一化（即 Self-Normalized IPS，`SNIPS`），主动牺牲微不足道的一点理论无偏性，换取训练梯度方差几个数量级的断崖式下降。
@@ -467,7 +467,7 @@ $$
   为了防止主分支大包大揽架空两个单边分支，训练总损失由主融合交叉熵与两个单边分支各自拟合历史点击标签的辅助交叉熵共同组成：
 
 $$
-\mathcal{L}_{\text{MACR}} = \mathcal{L}_{\text{BCE}}(y_{u,i},\ \hat{y}_{u,i}) + \alpha \, \mathcal{L}_{\text{BCE}}\big(y_{u,i},\ \sigma(\hat{y}_I(i))\big) + \beta \, \mathcal{L}_{\text{BCE}}\big(y_{u,i},\ \sigma(\hat{y}_U(u))\big)
+\mathcal{L}_{\text{MACR}} = \mathcal{L}_{\text{BCE}}(y_{u,i},\ \hat{y}_{u,i}) + \alpha \mathcal{L}_{\text{BCE}}\big(y_{u,i},\ \sigma(\hat{y}_I(i))\big) + \beta \mathcal{L}_{\text{BCE}}\big(y_{u,i},\ \sigma(\hat{y}_U(u))\big)
 $$
 
   如此一来， $\sigma(\hat{y} _ I(i))$ 被明确锚定去独自吸收物品的无差别全局热门度先验，从而让主干网络 $\hat{y} _ M(u, i)$ 从迎合热门的捷径中彻底解脱出来，专心刻画细粒度人货契合度。
@@ -659,11 +659,11 @@ flowchart TD
 **1. IPS 定义与无偏性证明**
 全空间理想无偏风险与 IPS 估计量分别为：
 
-$\displaystyle \mathcal{R} _ {\text{ideal}} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \ell _ {u,i}, \qquad \mathcal{L} _ {\text{IPS}} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \frac{o _ {u,i}}{\hat{p} _ {u,i}} \, \ell _ {u,i}$
+$\displaystyle \mathcal{R} _ {\text{ideal}} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \ell _ {u,i}, \qquad \mathcal{L} _ {\text{IPS}} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \frac{o _ {u,i}}{\hat{p} _ {u,i}} \ell _ {u,i}$
 
 当倾向估计无偏（即 $\hat{p} _ {u,i} = p _ {u,i} > 0$ ）且给定特征下曝光事件 $o _ {u,i}$ 与潜在结果独立时，对曝光观测分布 $O$ 取期望，由期望的线性性质及 $\mathbb{E} _ O[o _ {u,i}] = 1 \cdot P(o _ {u,i}=1) + 0 \cdot P(o _ {u,i}=0) = p _ {u,i}$ ：
 
-$\displaystyle \mathbb{E} _ O\left[\mathcal{L} _ {\text{IPS}}\right] = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \frac{\mathbb{E} _ O[o _ {u,i}]}{p _ {u,i}} \, \ell _ {u,i} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \frac{p _ {u,i}}{p _ {u,i}} \, \ell _ {u,i} = \mathcal{R} _ {\text{ideal}}$
+$\displaystyle \mathbb{E} _ O\left[\mathcal{L} _ {\text{IPS}}\right] = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \frac{\mathbb{E} _ O[o _ {u,i}]}{p _ {u,i}} \ell _ {u,i} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \frac{p _ {u,i}}{p _ {u,i}} \ell _ {u,i} = \mathcal{R} _ {\text{ideal}}$
 
 证毕。
 

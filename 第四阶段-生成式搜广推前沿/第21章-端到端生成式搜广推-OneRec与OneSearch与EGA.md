@@ -45,7 +45,7 @@ flowchart TB
 `OneRec` 将任务升级为**会话级列表生成（Session-wise List Generation）**：针对用户单次下拉刷新的整刷列表（设含 $K$ 个视频），将列表内各视频的语义 ID 按展示顺序首尾相连，令解码器在感知前序已生成视频的前提下自回归生成整页结果：
 
 $$
-P(\mathcal{S}_{\text{session}} \mid \mathcal{C}_u) = \prod_{m=1}^{K} \prod_{j=1}^{L_t} P\left(s_{m}^{j} \,\middle|\, s_{m}^{\lt j},\, \mathcal{S}_{1:m-1},\, \mathcal{C}_u\right)
+P(\mathcal{S}_{\text{session}} \mid \mathcal{C}_u) = \prod_{m=1}^{K} \prod_{j=1}^{L_t} P\left(s_{m}^{j} \middle| s_{m}^{\lt j}, \mathcal{S}_{1:m-1}, \mathcal{C}_u\right)
 $$
 
 式中， $\mathcal{C} _ u$ 为用户 $u$ 的多尺度上下文， $s _ m^j \in \lbrace 1, \dots, N _ t \rbrace$ 为整刷列表中第 $m$ 个视频的第 $j$ 层语义 ID（取层数 $L _ t = 3$ ，单层词表 $N _ t = 8192$ ）， $\mathcal{S} _ {1:m-1}$ 为同一刷内排在第 $m$ 个视频之前的已生成序列。借助条件项 $\mathcal{S} _ {1:m-1}$ ，模型在生成第 2 个视频时已完整知晓第 1 个视频的题材风格，从而在单次自回归中同时完成了传统召回、精排与重排的多样性穿插。
@@ -70,19 +70,19 @@ $$
 
 1. **轻量上下文处理器（Context Processor）**：将所有异构用户历史拼成上下文序列后，不做自注意力与深层 FFN，仅做一次轻量线性映射至维度 $d _ {\text{context}} = S _ {kv} \cdot L _ {kv} \cdot G _ {kv} \cdot d _ {\text{head}}$ （ $d _ {\text{head}}$ 为头维度， $G _ {kv}$ 为分组查询注意力 `GQA` 的键值头组数， $L _ {kv}$ 为键值组层数， $S _ {kv} \in \lbrace 1, 2 \rbrace$ 控制键值合一或分离）。随后沿特征维切分为 $L _ {kv}$ 组并经 `RMSNorm` 归一化，直接生成静态键值对：
 
-$$
+```math
 \boldsymbol{k}_l = \text{RMSNorm}_{k,l}\left(\boldsymbol{C}_{l \cdot S_{kv}}\right), \quad \boldsymbol{v}_l = \begin{cases} \text{RMSNorm}_{v,l}\left(\boldsymbol{C}_{l \cdot S_{kv} + 1}\right), & S_{kv} = 2 \\ \boldsymbol{k}_l, & S_{kv} = 1 \end{cases}
-$$
+```
 
 2. **惰性解码块（Lazy Decoder Block）**：进入 $N _ {\text{layer}}$ 层主干网络的序列**仅含目标语义 ID**（如 $\boldsymbol{h}^{(0)} = \text{Embed}([\text{BOS}, s^1, s^2]) \in \mathbb{R}^{3 \times d _ {\text{model}}}$ ）。第 $l$ 层依次执行：
 
-$$
+```math
 \begin{aligned}
-\boldsymbol{h}_{\text{cross}}^{(l)} &= \boldsymbol{h}^{(l-1)} + \text{LazyCrossAttn}\left(\text{RMSNorm}(\boldsymbol{h}^{(l-1)}),\, \boldsymbol{k}_{l_{kv}},\, \boldsymbol{v}_{l_{kv}}\right) \\
+\boldsymbol{h}_{\text{cross}}^{(l)} &= \boldsymbol{h}^{(l-1)} + \text{LazyCrossAttn}\left(\text{RMSNorm}(\boldsymbol{h}^{(l-1)}), \boldsymbol{k}_{l_{kv}}, \boldsymbol{v}_{l_{kv}}\right) \\
 \boldsymbol{h}_{\text{self}}^{(l)} &= \boldsymbol{h}_{\text{cross}}^{(l)} + \text{CausalSelfAttn}\left(\text{RMSNorm}(\boldsymbol{h}_{\text{cross}}^{(l)})\right) \\
 \boldsymbol{h}^{(l)} &= \boldsymbol{h}_{\text{self}}^{(l)} + \text{FFN/MoE}^{(l)}\left(\text{RMSNorm}(\boldsymbol{h}_{\text{self}}^{(l)})\right)
 \end{aligned}
-$$
+```
 
 其惰性（Lazy）省算力机制体现在三点：(1) **免除解码层内的** $W _ K, W _ V$ **投影矩阵**，直接读取第 $l _ {kv} = \lfloor (l-1)L _ {kv}/N _ {\text{layer}} \rfloor$ 组预计算静态 KV；(2) **多层共享同一组 KV**（实验表明即便取极致配置 $L _ {kv}=1, S _ {kv}=1$ 全层共享同一组键值合一向量，收敛损失也几乎无损），结合 `GQA` 显著降低显存带宽；(3) **重型 FFN / MoE 仅对短短几个目标 Token 运算**。
 
@@ -100,9 +100,9 @@ $$
 
 为此，系统将全量合法在库视频的语义 ID 预先组织为一棵深度为 $L _ t = 3$ 的 **前缀树（Trie）**。在集束搜索解码第 $l$ 步、给定已生成前缀 $s _ {\lt l}$ 时，以 $O(1)$ 时间查出当前树节点下的合法子节点集 $\mathcal{V} _ {\text{valid}}(s _ {\lt l})$ ，对原始输出 Logits $\boldsymbol{z}$ 施加硬性掩码：
 
-$$
-P_{\text{Trie}}\left(s^l \,\middle|\, s_{\lt l},\, \mathcal{C}_u\right) = \frac{\exp\left(z_{s^l} + m_{s^l}\right)}{\sum_{v=1}^{N_t} \exp\left(z_v + m_v\right)}, \quad m_v = \begin{cases} 0, & v \in \mathcal{V}_{\text{valid}}(s_{\lt l}) \\ -\infty, & v \notin \mathcal{V}_{\text{valid}}(s_{\lt l}) \end{cases}
-$$
+```math
+P_{\text{Trie}}\left(s^l \middle| s_{\lt l}, \mathcal{C}_u\right) = \frac{\exp\left(z_{s^l} + m_{s^l}\right)}{\sum_{v=1}^{N_t} \exp\left(z_v + m_v\right)}, \quad m_v = \begin{cases} 0, & v \in \mathcal{V}_{\text{valid}}(s_{\lt l}) \\ -\infty, & v \notin \mathcal{V}_{\text{valid}}(s_{\lt l}) \end{cases}
+```
 
 **【手算算例】** 设简化词表 $N _ t=4$ ，深度 $L _ t=3$ （总空间 64），当前合法在库视频仅 4 个：`A:[1,2,1]`、`B:[1,2,3]`、`C:[1,4,2]`、`D:[3,1,2]`（原视频 `E:[1,3,1]` 刚下架从 Trie 摘除），束宽 $B=2$ ：
 - **第 1 步**：根节点合法子集为 $\lbrace 1, 3 \rbrace$ 。若原始 Logits 为 $[2.0, 3.5, 1.0, 0.5]$ ，最高分码字 `2`（3.5）因无库存被置 $-\infty$ 淘汰；仅在 `{1, 3}` 上归一化得 $P(1) = \frac{e^2}{e^2+e^1} \approx 0.731$ （对数 -0.313）， $P(3) \approx 0.269$ （对数 -1.313），保留前缀 `[1]` 与 `[3]`。
@@ -124,9 +124,9 @@ $$
   为进一步扩大组采样探索空间，V1 引入组相对策略优化改进版 **`ECPO`**：采样 $G$ 个候选计算组内标准化优势 $A _ i = (r _ i - \mu _ r)/\sigma _ r$ ，通过修正分母 $\pi' _ {\theta _ {\text{old}}} = \max\left(\frac{\text{sg}(\pi _ \theta)}{1+\epsilon+\delta}, \pi _ {\theta _ {\text{old}}}\right)$ 提前封顶负优势比率，并加入合法格式奖励防止负梯度把合法 Token 概率压低到与非法空号混同（即**挤压效应 Squeezing Effect**）。
   到了 V2 吸收线上真实曝光样本（此时新旧策略比率等于 1，传统 `[1-\epsilon, 1+\epsilon]` 裁剪完全失效）时，策略梯度导数为 $-A _ i \frac{1}{\pi _ \theta} \nabla _ \theta \pi _ \theta$ 。若某负样本（ $A _ i = -1$ ）当前概率 $\pi _ \theta$ 极小，分母 $\pi _ \theta$ 会引发百倍梯度爆炸。V2 借鉴二元交叉熵（BCE）负例有界梯度特性，提出 **`GBPO`（Gradient-Bounded Policy Optimization）**：
 
-$$
-\mathcal{J}_{\text{GBPO}}(\theta) = -\mathbb{E}\left[ \frac{1}{G} \sum_{i=1}^{G} \frac{\pi_\theta(o_i \mid u)}{\pi'_{\theta_{\text{old}}}(o_i \mid u)} \cdot A_i \right], \quad \pi'_{\theta_{\text{old}}}(o_i \mid u) = \begin{cases} \max\left(\pi_{\theta_{\text{old}}},\, \text{sg}(\pi_\theta)\right), & A_i \ge 0 \\ \max\left(\pi_{\theta_{\text{old}}},\, 1 - \text{sg}(\pi_\theta)\right), & A_i < 0 \end{cases}
-$$
+```math
+\mathcal{J}_{\text{GBPO}}(\theta) = -\mathbb{E}\left[ \frac{1}{G} \sum_{i=1}^{G} \frac{\pi_\theta(o_i \mid u)}{\pi'_{\theta_{\text{old}}}(o_i \mid u)} \cdot A_i \right], \quad \pi'_{\theta_{\text{old}}}(o_i \mid u) = \begin{cases} \max\left(\pi_{\theta_{\text{old}}},\text{ sg}(\pi_\theta)\right), & A_i \ge 0 \\ \max\left(\pi_{\theta_{\text{old}}}, 1 - \text{sg}(\pi_\theta)\right), & A_i < 0 \end{cases}
+```
 
 **【手算对比】** 设某真实曝光负例 $A _ i = -1$ ，当前预测概率 $\pi _ \theta = \pi _ {\theta _ {\text{old}}} = 0.01$ 。传统裁剪因比率 $1.0 \in [0.8, 1.2]$ 不触发，反传梯度缩放系数高达 $\left|\frac{-1}{0.01}\right| = \mathbf{100.0}$ ，极易冲垮参数；而在 `GBPO` 下，因 $A _ i < 0$ ，分母自动切为 $\max(0.01, 1 - 0.01) = 0.99$ ，梯度系数被稳稳限制在 $\frac{1}{0.99} \approx \mathbf{1.01}$ ，而在正例（ $A _ i = +1, \pi _ \theta=0.01$ ）上仍保留 100.0 的强拉升梯度挖掘潜力好内容。
 
@@ -161,7 +161,7 @@ $$
 2. **六级反馈与奖励加权排序（RWR）**：为避免模型只推「凑热闹高点击但不下单」的提示词，`OneSug` 将用户反馈划分为 6 个商业等级：成交下单（ $\lambda=2.0$ ）> 商品点击（1.5）> 词点击（1.0）> 曝光未点（0.5）> 召回未展（0.2）> 随机负例（0.0），定义奖励 $r(x _ u, q) = \lambda \cdot e^{p _ i}$ （ $p _ i$ 为层内归一化频次）。在构造跨层级偏好对 $(q _ w, q _ l)$ 做混合 `DPO` 对齐时，引入**分差反比权重** $rw _ \Delta$ 与奖励边界 $\delta$ ：
 
 $$
-rw_\Delta = \frac{1.0}{r(x_u, q_w) - r(x_u, q_l)}, \quad \mathcal{L}_{\text{pair}} = -\mathbb{E}\left[ \ln \sigma\left( rw_\Delta \cdot \max\left(0,\, \hat{r}_\theta(x_u, q_w) - \hat{r}_\theta(x_u, q_l) - \delta\right) \right) + \alpha \ln \pi_\theta(q_w \mid x_u) \right]
+rw_\Delta = \frac{1.0}{r(x_u, q_w) - r(x_u, q_l)}, \quad \mathcal{L}_{\text{pair}} = -\mathbb{E}\left[ \ln \sigma\left( rw_\Delta \cdot \max\left(0, \hat{r}_\theta(x_u, q_w) - \hat{r}_\theta(x_u, q_l) - \delta\right) \right) + \alpha \ln \pi_\theta(q_w \mid x_u) \right]
 $$
 
 分差越小的难区分边界样本对（如 `<商品点击, 仅词点击>`）获得越大的 $rw _ \Delta$ 梯度权重，迫使模型精细分辨转化价值，同时 $+\alpha \ln \pi _ \theta(q _ w \mid x _ u)$ 维持正例生成流畅度。
@@ -225,7 +225,7 @@ flowchart LR
 ### 21.3.1 拍卖大厦的经济学铁律：为什么黑盒大模型不能直接吃出价吐广告？
 
 设广告主 $i$ 对单次点击的真实心理估值为 $v _ i$ ，申报出价为 $b _ i$ ，平台实际扣费为 $p _ i$ ，点击率为 $\text{pCTR} _ i$ ，其余对手出价为 $\boldsymbol{b} _ {-i}$ ，则广告主期望净效用为 $u _ i(v _ i; b _ i, \boldsymbol{b} _ {-i}) = (v _ i - p _ i) \cdot \text{pCTR} _ i$ 。健康的拍卖机制必须满足两大经济学约束：
-- **激励相容（`IC`, Incentive Compatibility）**：如实申报真实估值（ $b _ i = v _ i$ ）永远使广告主自身效用最大化，即 $u _ i(v _ i; v _ i, \boldsymbol{b} _ {-i}) \ge u _ i(v _ i; b _ i, \boldsymbol{b} _ {-i}),\; \forall b _ i > 0$ ；
+- **激励相容（`IC`, Incentive Compatibility）**：如实申报真实估值（ $b _ i = v _ i$ ）永远使广告主自身效用最大化，即 $u _ i(v _ i; v _ i, \boldsymbol{b} _ {-i}) \ge u _ i(v _ i; b _ i, \boldsymbol{b} _ {-i}), \forall b _ i > 0$ ；
 - **个体理性（`IR`, Individual Rationality）**：实际扣费不超过申报出价 $p _ i \le b _ i$ ，确保诚实参拍绝不亏损。
 
 根据 Myerson 单参数机制设计定理，满足 `IC` 的充要条件是**分配概率关于出价单调不减**，且扣费由临界价格积分唯一确定。若直接把 $b _ i$ 当普通特征喂进黑盒生成大模型并按自身出价比例扣费：一方面广告主发现压低报价能少交钱且照样赢（赢家诅咒），全网将陷入恶意压价震荡；另一方面黑盒神经网络无法保证对出价特征的单调性——一旦广告主发现故意改低出价反而能触发某条非线性神经通路骗取更高曝光率，整个竞价商业体系将瞬间崩塌。
@@ -240,7 +240,7 @@ flowchart LR
    用两套 3 层 `RQ-VAE`（单层码本 $W=1024$ ）分别编码广告商户标的 $\boldsymbol{a}^{\text{poi}}$ 与创意图片 $\boldsymbol{a}^{\text{img}}$ 。为避免单解码器拼出「川菜馆 A 商户 + 健身房 B 海报」的错配组合，`EGA` 在编码自然内容与广告混合历史序列 $\mathcal{S}^u$ 后，采用并联双解码器按条件概率分解生成：
 
 $$
-P\left(\boldsymbol{a}_{t+1}^{\text{poi}},\, \boldsymbol{a}_{t+1}^{\text{img}} \,\middle|\, \mathcal{S}^u_{1:t}\right) = P\left(\boldsymbol{a}_{t+1}^{\text{poi}} \,\middle|\, \mathcal{S}^u_{1:t}\right) \cdot P\left(\boldsymbol{a}_{t+1}^{\text{img}} \,\middle|\, \boldsymbol{a}_{t+1}^{\text{poi}},\, \mathcal{S}^u_{1:t}\right)
+P\left(\boldsymbol{a}_{t+1}^{\text{poi}}, \boldsymbol{a}_{t+1}^{\text{img}} \middle| \mathcal{S}^u_{1:t}\right) = P\left(\boldsymbol{a}_{t+1}^{\text{poi}} \middle| \mathcal{S}^u_{1:t}\right) \cdot P\left(\boldsymbol{a}_{t+1}^{\text{img}} \middle| \boldsymbol{a}_{t+1}^{\text{poi}}, \mathcal{S}^u_{1:t}\right)
 $$
 
    先由 `POI 解码器` 选定商户，再以 $\boldsymbol{a} _ {t+1}^{\text{poi}}$ 为硬条件令 `创意解码器` 从该店过审素材中挑出最契合当前用户的海报（如对吃货出招牌菜特写，对价格敏感用户出满减券），预训练阶段屏蔽出价，通过 $\mathcal{L} _ {\text{NTP}}^{\text{POI}} + \mathcal{L} _ {\text{MTP}}^{\text{Creative}}$ 纯粹学习用户兴趣。
@@ -257,7 +257,7 @@ $$
 
    当 $\alpha > 0$ 时，广告主提高出价 $b _ i$ 会使自身路径分配概率 $z _ i$ **严格单调不减**；而自然内容（ $b=0$ ）凭借偏置 $\beta > 0$ 获得平滑混排概率。
    - **分配与支付解耦**：开辟独立的 **POI 级可微支付网络**，输入生成列表表示 $\mathcal{S}^{\ast}$ 、**剔除商户** $i$ **自身出价的自排除竞价矩阵** $\mathcal{B}^- = \lbrace \boldsymbol{b} _ {-1}, \dots, \boldsymbol{b} _ {-K} \rbrace$ 及期望价值 $\mathcal{Z}\cdot\Theta$ ，经 Sigmoid 输出支付率 $\eta _ i \in (0, 1)$ 并计算实际扣费 $p _ i = \eta _ i \cdot b _ i$ （因 $\eta _ i \le 1$ ，**100% 严格满足个体理性 `IR` 约束** $p _ i \le b _ i$ ）。
-   - **事后遗憾（Ex-post Regret）拉格朗日优化**：采样 $N _ v$ 个假出价 $\lbrace b' _ j \rbrace$ 度量广告主撒谎所能攫取的最大额外净利 $\widehat{\text{rgt}} _ i = \frac{1}{N _ v}\sum _ {j=1}^{N _ v} \max\left(0,\, u _ i(v _ i; b' _ j, \boldsymbol{b} _ {-i}) - u _ i(v _ i; v _ i, \boldsymbol{b} _ {-i})\right)$ ，通过增广拉格朗日对偶法交替更新支付网络与乘子 $\lambda _ i$ ，在最大化平台营收 $\sum p _ i \hat{r} _ i^{\text{pctr}}$ 的同时将 $\widehat{\text{rgt}} _ i$ 压向 0：
+   - **事后遗憾（Ex-post Regret）拉格朗日优化**：采样 $N _ v$ 个假出价 $\lbrace b' _ j \rbrace$ 度量广告主撒谎所能攫取的最大额外净利 $\widehat{\text{rgt}} _ i = \frac{1}{N _ v}\sum _ {j=1}^{N _ v} \max\left(0, u _ i(v _ i; b' _ j, \boldsymbol{b} _ {-i}) - u _ i(v _ i; v _ i, \boldsymbol{b} _ {-i})\right)$ ，通过增广拉格朗日对偶法交替更新支付网络与乘子 $\lambda _ i$ ，在最大化平台营收 $\sum p _ i \hat{r} _ i^{\text{pctr}}$ 的同时将 $\widehat{\text{rgt}} _ i$ 压向 0：
 
 $$
 \mathcal{L}_{\text{Pay}} = -\frac{1}{|\mathcal{D}|} \sum_{d \in \mathcal{D}} \left( \sum_{i=1}^{K} p_i \hat{r}_i^{\text{pctr}} - \sum_{i=1}^{K} \lambda_i \widehat{\text{rgt}}_i - \frac{\rho}{2} \sum_{i=1}^{K} \left(\widehat{\text{rgt}}_i\right)^2 \right), \quad \lambda_i \leftarrow \lambda_i + \rho \cdot \widehat{\text{rgt}}_i

@@ -37,18 +37,18 @@ $$
 我们可以代入一组二维小数字手算一遍，直观感受信号是如何被噪声淹没的。为方便心算，设 Embedding 维度 $d = 2$ ，其中第 1 维刻画“数码硬件属性”，第 2 维刻画“居家生活与宠物运动属性”：
 
 - 用户 $U$ 过去共有 $L = 5$ 次点击记录：
-  - 1 次数码点击：机械键盘 $\mathbf{e} _ 1 = [1.0,\; 0.0]$ ；
-  - 2 次宠物点击：两款猫粮 $\mathbf{e} _ 2 = [0.0,\; 1.0]$ ， $\mathbf{e} _ 3 = [0.0,\; 1.0]$ ；
-  - 2 次运动点击：两款跑鞋 $\mathbf{e} _ 4 = [0.1,\; 0.9]$ ， $\mathbf{e} _ 5 = [0.1,\; 0.9]$ 。
+  - 1 次数码点击：机械键盘 $\mathbf{e} _ 1 = [1.0, 0.0]$ ；
+  - 2 次宠物点击：两款猫粮 $\mathbf{e} _ 2 = [0.0, 1.0]$ ， $\mathbf{e} _ 3 = [0.0, 1.0]$ ；
+  - 2 次运动点击：两款跑鞋 $\mathbf{e} _ 4 = [0.1, 0.9]$ ， $\mathbf{e} _ 5 = [0.1, 0.9]$ 。
 - 采用 `Mean Pooling` 计算该用户的固定兴趣表征 $\mathbf{v} _ U^{\text{mean}}$ ：
 
 $$
-\mathbf{v}_U^{\text{mean}} = \frac{1}{5} \big( [1.0, 0.0] + [0.0, 1.0] + [0.0, 1.0] + [0.1, 0.9] + [0.1, 0.9] \big) = [0.24,\; 0.76]
+\mathbf{v}_U^{\text{mean}} = \frac{1}{5} \big( [1.0, 0.0] + [0.0, 1.0] + [0.0, 1.0] + [0.1, 0.9] + [0.1, 0.9] \big) = [0.24, 0.76]
 $$
 
 现在，召回与粗排送来了两个候选广告进入精排PK：
-1. **候选商品** $A _ 1$ **（罗技无线游戏鼠标）**：显然与用户刚看过的机械键盘高度配套，其向量为 $\mathbf{v} _ {A _ 1} = [0.95,\; 0.05]$ 。
-2. **候选商品** $A _ 2$ **（某大众平庸抽纸）**：用户其实从未看过纸巾，只是因为日用百货天然偏向第 2 维，其向量为 $\mathbf{v} _ {A _ 2} = [0.10,\; 0.60]$ 。
+1. **候选商品** $A _ 1$ **（罗技无线游戏鼠标）**：显然与用户刚看过的机械键盘高度配套，其向量为 $\mathbf{v} _ {A _ 1} = [0.95, 0.05]$ 。
+2. **候选商品** $A _ 2$ **（某大众平庸抽纸）**：用户其实从未看过纸巾，只是因为日用百货天然偏向第 2 维，其向量为 $\mathbf{v} _ {A _ 2} = [0.10, 0.60]$ 。
 
 如果我们考察用户向量与两个候选向量的内积匹配度：
 - 对高度契合的罗技鼠标： $\langle \mathbf{v} _ U^{\text{mean}}, \mathbf{v} _ {A _ 1} \rangle = 0.24 \times 0.95 + 0.76 \times 0.05 = 0.228 + 0.038 = \mathbf{0.266}$ ；
@@ -77,7 +77,7 @@ $$
 为了在数学上刻画局部激活，`DIN` 引入了以候选物品 $A$ 为查询基准（Query）、以用户历史行为序列 $\lbrace \mathbf{e} _ 1, \mathbf{e} _ 2, \dots, \mathbf{e} _ L \rbrace$ 为键值记忆（Keys & Values）的**目标注意力机制（Target Attention）**。此时，用户 $U$ 的兴趣表征不再是常量 $\mathbf{v} _ U$ ，而变成了随候选广告 $A$ 动态改变的二元函数 $\mathbf{v} _ U(A)$ ：
 
 $$
-\mathbf{v}_U(A) = f(\mathbf{v}_A;\; \mathbf{e}_1, \mathbf{e}_2, \dots, \mathbf{e}_L) = \sum_{j=1}^{L} a(\mathbf{e}_j, \mathbf{v}_A) \mathbf{e}_j = \sum_{j=1}^{L} w_j \mathbf{e}_j
+\mathbf{v}_U(A) = f(\mathbf{v}_A; \text{ } \mathbf{e}_1, \mathbf{e}_2, \dots, \mathbf{e}_L) = \sum_{j=1}^{L} a(\mathbf{e}_j, \mathbf{v}_A) \mathbf{e}_j = \sum_{j=1}^{L} w_j \mathbf{e}_j
 $$
 
 公式中各符号的物理含义非常清晰：
@@ -85,7 +85,7 @@ $$
 - $\mathbf{v} _ A \in \mathbb{R}^d$ ：当前待预估候选广告 $A$ 的同构属性 Embedding 向量；
 - $a(\mathbf{e} _ j, \mathbf{v} _ A) \to w _ j \in \mathbb{R}$ ：**局部激活单元**（一个小型前馈神经网络），输入第 $j$ 条历史行为与候选广告 $A$ ，输出标量激活权重 $w _ j$ ，衡量该条历史记忆在面对候选 $A$ 时应当被唤醒的程度。
 
-回到 9.1.2 节的算例：当候选广告是罗技鼠标 $A _ 1$ 时，激活单元会自动给机械键盘打出高权重 $w _ 1 = 0.92$ ，而给猫粮和跑鞋打出接近零的权重 $w _ 2 = w _ 3 = 0.02, w _ 4 = w _ 5 = 0.03$ ，加权聚合后的 $\mathbf{v} _ U(A _ 1) \approx [0.93,\; 0.09]$ 瞬间提纯为纯粹的数码偏好；而下一毫秒当另一个候选广告变成“耐克运动护膝”时，同一套网络又会自动把猫粮和键盘静音，单独把两双跑鞋的记忆高权重唤醒。不用扩充哪怕 1 维 Embedding，用户多元兴趣互相干扰的死结便迎刃而解。
+回到 9.1.2 节的算例：当候选广告是罗技鼠标 $A _ 1$ 时，激活单元会自动给机械键盘打出高权重 $w _ 1 = 0.92$ ，而给猫粮和跑鞋打出接近零的权重 $w _ 2 = w _ 3 = 0.02, w _ 4 = w _ 5 = 0.03$ ，加权聚合后的 $\mathbf{v} _ U(A _ 1) \approx [0.93, 0.09]$ 瞬间提纯为纯粹的数码偏好；而下一毫秒当另一个候选广告变成“耐克运动护膝”时，同一套网络又会自动把猫粮和键盘静音，单独把两双跑鞋的记忆高权重唤醒。不用扩充哪怕 1 维 Embedding，用户多元兴趣互相干扰的死结便迎刃而解。
 
 ### 9.2.2 极其关键的工业细节：为什么 DIN 的注意力权重故意不做 Softmax 归一化？
 
@@ -136,10 +136,10 @@ $$
 
 #### 1. 激活单元的四元组显式交互输入
 
-局部激活单元 $a(\mathbf{e} _ j, \mathbf{v} _ A)$ 的职责是快速判断两个向量是否相关。正如我们在第 08 章特征交叉中所学到的，单纯把两个向量首尾拼接成 $[\mathbf{e} _ j,\; \mathbf{v} _ A]$ 喂给浅层 `MLP`，网络很难凭空拟合出点积与差值关系。因此，`DIN` 在进入激活单元的小型全连接层（如 `36 -> 1`）之前，显式构造了四元组交互向量作为输入：
+局部激活单元 $a(\mathbf{e} _ j, \mathbf{v} _ A)$ 的职责是快速判断两个向量是否相关。正如我们在第 08 章特征交叉中所学到的，单纯把两个向量首尾拼接成 $[\mathbf{e} _ j, \mathbf{v} _ A]$ 喂给浅层 `MLP`，网络很难凭空拟合出点积与差值关系。因此，`DIN` 在进入激活单元的小型全连接层（如 `36 -> 1`）之前，显式构造了四元组交互向量作为输入：
 
 $$
-\mathbf{z}_j = \big[\, \mathbf{e}_j,\; \mathbf{v}_A,\; \mathbf{e}_j - \mathbf{v}_A,\; \mathbf{e}_j \odot \mathbf{v}_A \,\big] \in \mathbb{R}^{4d}
+\mathbf{z}_j = \big[ \mathbf{e}_j, \mathbf{v}_A, \mathbf{e}_j - \mathbf{v}_A, \mathbf{e}_j \odot \mathbf{v}_A \big] \in \mathbb{R}^{4d}
 $$
 
 其中 $\mathbf{e} _ j - \mathbf{v} _ A$ 逐维衡量历史物品与候选物品的**特征差异**， $\mathbf{e} _ j \odot \mathbf{v} _ A$ （逐元素哈达玛积，原论文中曾借用 `OutProduct` 一词指代，但开源代码与线上实际部署均为同维逐元素相乘 $\odot$ ，输出仍为 $d$ 维而非 $d^2$ 维外积矩阵以节省算力）逐维衡量两者的**特征对齐共振度**。四者合一，让两层极窄的网络就能精准算出相关性权重 $w _ j$ 。
@@ -148,16 +148,16 @@ $$
 
 在 `DIN` 的激活单元与顶层 `MLP` 中，原本广泛采用 `PReLU` 激活函数：
 
-$$
+```math
 f_{\text{PReLU}}(s) = \begin{cases} s, & \text{若 } s > 0 \\ \alpha s, & \text{若 } s \le 0 \end{cases} = p(s) \cdot s + \big(1 - p(s)\big) \cdot \alpha s, \quad p(s) = I(s > 0)
-$$
+```
 
 阿里团队在实验中发现 `PReLU` 有两个不适应搜广推数据特性的毛病：第一，不管每一层神经元的实际输入均值漂移到了 +5 还是 -3，`PReLU` 永远死板地把折点（整流开关）锁死在 $s = 0$ 处；第二，在 $s = 0$ 处采用非黑即白的阶跃硬开关 $I(s > 0)$ ，梯度在边界处发生突变。
 
 为此，`DIN` 提出了 **`Dice` 激活函数**，用当前小批量数据（Mini-batch）的实时均值 $\mathbb{E}[s]$ 与方差 $\text{Var}[s]$ 构造出一个平滑、随分布自动平移的软门控概率 $p(s)$ ：
 
 $$
-f_{\text{Dice}}(s) = p(s) \cdot s + \big(1 - p(s)\big) \cdot \alpha s, \quad p(s) = \frac{1}{1 + \exp\!\left( -\dfrac{s - \mathbb{E}[s]}{\sqrt{\text{Var}[s] + \epsilon}} \right)}
+f_{\text{Dice}}(s) = p(s) \cdot s + \big(1 - p(s)\big) \cdot \alpha s, \quad p(s) = \frac{1}{1 + \exp\left( -\dfrac{s - \mathbb{E}[s]}{\sqrt{\text{Var}[s] + \epsilon}} \right)}
 $$
 
 其中 $\epsilon = 10^{-8}$ 为防除零小常数， $\alpha$ 为可学习的负半轴斜率（初始化为 0.25 左右）；在训练阶段， $\mathbb{E}[s]$ 和 $\text{Var}[s]$ 直接取当前批次该通道的统计均值与方差，同时用指数移动平均（`EMA`，动量常取 0.99）持续更新全局均值与方差供线上单样本推理时直接读取。`Dice` 相当于轻量版的“无缩放参数 BatchNorm + 平滑 PReLU”，无需强行把隐藏层拉回零均值标准正态分布，而是顺应数据原本的分布中心去移动激活阈值，在稀疏特征主导的 CTR 网络中收敛更快且能稳定带来千分之一的 `AUC` 提升。
@@ -173,7 +173,7 @@ $$
 `DIN` 给出的解法简洁而深刻——**按特征 ID 在全量样本中的出现频次** $n _ j$ **反比动态调节正则强度**，高频特征轻罚放权、低频特征重罚锁死：
 
 $$
-\mathcal{L}_{\text{reg}} = \lambda \sum_{(\mathbf{x}, y) \in \mathcal{B}} \sum_{j=1}^{K} \frac{I(x_j \neq 0)}{n_j} \|\mathbf{w}_j\|_2^2
+\mathcal{L}_{\text{reg}} = \lambda \sum_{(\mathbf{x}, y) \in \mathcal{B}} \sum_{j=1}^{K} \frac{I(x_j \neq 0)}{n_j} \Vert \mathbf{w}_j\Vert _2^2
 $$
 
 其中 $K$ 为特征空间总维度（总商品 ID 数）， $I(x _ j \neq 0)$ 为示性函数（仅当前样本包含特征 $j$ 时才触发计算，复杂度降至毫秒级）， $\mathbf{w} _ j$ 为第 $j$ 个商品 ID 对应的 Embedding 向量， $n _ j$ 为特征 $j$ 的全局累计出现频次。试想：一个出现 $n _ j = 100,000$ 次的爆款商品，单次更新承受的衰减系数只有 $\lambda / 100000$ ，得以自由生长刻画精细偏好；而一个仅出现 $n _ j = 2$ 次的冷门商品，单次受到 $\lambda / 2$ 的重度收缩约束，不会因为偶然一次点击就喧宾夺主。
@@ -226,7 +226,7 @@ $$
 - 将隐状态 $\mathbf{h} _ t^i$ 分别与正、负样本拼入一个轻量判别函数 $\mathcal{F}(\mathbf{h}, \mathbf{e})$ （如双线性内积或两层小 `MLP`）并经 Sigmoid 函数 $\sigma(\cdot)$ 转化为匹配概率，在所有样本 $N$ 与所有时间步上构造二元交叉熵辅助损失：
 
 $$
-\mathcal{L}_{\text{aux}} = -\frac{1}{N(T-1)} \sum_{i=1}^{N} \sum_{t=1}^{T-1} \Big[ \ln \sigma\!\big(\mathcal{F}(\mathbf{h}_t^i, \mathbf{e}_{t+1}^i)\big) + \ln \!\big(1 - \sigma\!\big(\mathcal{F}(\mathbf{h}_t^i, \hat{\mathbf{e}}_{t+1}^i)\big)\big) \Big]
+\mathcal{L}_{\text{aux}} = -\frac{1}{N(T-1)} \sum_{i=1}^{N} \sum_{t=1}^{T-1} \Big[ \ln \sigma\big(\mathcal{F}(\mathbf{h}_t^i, \mathbf{e}_{t+1}^i)\big) + \ln \big(1 - \sigma\big(\mathcal{F}(\mathbf{h}_t^i, \hat{\mathbf{e}}_{t+1}^i)\big)\big) \Big]
 $$
 
 最终模型的联合优化目标为顶层主任务点击损失与辅助损失的加权和（超参数 $\alpha$ 通常取 0.5～1.0 ）：
@@ -257,36 +257,36 @@ $$
 2. **`AGRU`（注意力直接替换更新门）**：干脆扔掉原来的 $d$ 维向量更新门 $\mathbf{u} _ t'$ ，直接用一维标量 $a _ t$ 代替更新门。**缺陷**：原本向量更新门 $\mathbf{u} _ t' \in \mathbb{R}^d$ 的每一维都有独立开关（例如第 1 维负责价格敏感度、第 2 维负责品类偏好，各自更新步调不同），用单一标量 $a _ t$ 一刀切替换，丢失了特征维度间的精细门控差异。
 3. **`AUGRU`（Attention Update Gate GRU，注意力调制更新门 —— `DIEN` 最终方案）**：完美兼顾两者——先按标准 `GRU` 公式算出精细的 $d$ 维更新门 $\mathbf{u} _ t'$ 、重置门 $\mathbf{r} _ t'$ 与候选隐状态 $\tilde{\mathbf{h}} _ t'$ ，再用标量注意力 $a _ t$ 对更新门向量做整体缩放：
 
-$$
+```math
 \begin{aligned}
 \mathbf{u}_t' &= \sigma(\mathbf{W}_u \mathbf{h}_t + \mathbf{U}_u \mathbf{h}_{t-1}' + \mathbf{b}_u), \quad \mathbf{r}_t' = \sigma(\mathbf{W}_r \mathbf{h}_t + \mathbf{U}_r \mathbf{h}_{t-1}' + \mathbf{b}_r) \\
-\tilde{\mathbf{h}}_t' &= \tanh\!\big(\mathbf{W}_h \mathbf{h}_t + \mathbf{r}_t' \odot (\mathbf{U}_h \mathbf{h}_{t-1}') + \mathbf{b}_h\big) \\
+\tilde{\mathbf{h}}_t' &= \tanh\big(\mathbf{W}_h \mathbf{h}_t + \mathbf{r}_t' \odot (\mathbf{U}_h \mathbf{h}_{t-1}') + \mathbf{b}_h\big) \\
 \tilde{\mathbf{u}}_t' &= a_t \cdot \mathbf{u}_t' \\
 \mathbf{h}_t' &= (1 - \tilde{\mathbf{u}}_t') \odot \mathbf{h}_{t-1}' + \tilde{\mathbf{u}}_t' \odot \tilde{\mathbf{h}}_t'
 \end{aligned}
-$$
+```
 
 #### 手算一步 `AUGRU` 防漂移算例：看无关噪声如何被完美旁路
 
 我们用一组二维具体数字手算第 $t=3$ 步（用户突然插播刷了一条“搞笑短视频”），直观对比普通 `GRU` 与 `AUGRU` 的状态保留能力：
-- 设前两步已经积攒出清晰的育儿演化隐状态： $\mathbf{h} _ 2' = [0.80,\; 0.60]$ ；
-- 第 3 步搞笑短视频输入后，算出的当前步候选隐状态方向完全相反： $\tilde{\mathbf{h}} _ 3' = [-0.50,\; -0.40]$ ，原始 `GRU` 更新门向量为 $\mathbf{u} _ 3' = [0.70,\; 0.50]$ ；
+- 设前两步已经积攒出清晰的育儿演化隐状态： $\mathbf{h} _ 2' = [0.80, 0.60]$ ；
+- 第 3 步搞笑短视频输入后，算出的当前步候选隐状态方向完全相反： $\tilde{\mathbf{h}} _ 3' = [-0.50, -0.40]$ ，原始 `GRU` 更新门向量为 $\mathbf{u} _ 3' = [0.70, 0.50]$ ；
 - 当前待预估的候选广告 $A$ 是“儿童点读早教绘本”，它与第 3 步“搞笑短视频”算出的目标注意力得分极低： $a _ 3 = 0.02$ 。
 
 现在分别推演一步状态转移：
 - **若使用普通 `GRU`（无** $a _ 3$ **调制）**：
 
-$$
+```math
 \mathbf{h}_3'^{\text{GRU}} = \begin{bmatrix} 1 - 0.70 \\ 1 - 0.50 \end{bmatrix} \odot \begin{bmatrix} 0.80 \\ 0.60 \end{bmatrix} + \begin{bmatrix} 0.70 \\ 0.50 \end{bmatrix} \odot \begin{bmatrix} -0.50 \\ -0.40 \end{bmatrix} = \begin{bmatrix} 0.24 - 0.35 \\ 0.30 - 0.20 \end{bmatrix} = \begin{bmatrix} \mathbf{-0.11} \\ \mathbf{0.10} \end{bmatrix}
-$$
+```
 
   仅仅一次随手刷搞笑视频的漂移，就把前几个月攒下的育儿隐状态 $[0.80, 0.60]$ 彻底冲毁成了负值 $[-0.11, 0.10]$ ！
 - **若使用 `DIEN` 的 `AUGRU`**：
-  先用 $a _ 3 = 0.02$ 缩放更新门： $\tilde{\mathbf{u}} _ 3' = 0.02 \times [0.70,\; 0.50] = [0.014,\; 0.010]$ 。代入更新公式：
+  先用 $a _ 3 = 0.02$ 缩放更新门： $\tilde{\mathbf{u}} _ 3' = 0.02 \times [0.70, 0.50] = [0.014, 0.010]$ 。代入更新公式：
 
-$$
+```math
 \mathbf{h}_3'^{\text{AUGRU}} = \begin{bmatrix} 0.986 \\ 0.990 \end{bmatrix} \odot \begin{bmatrix} 0.80 \\ 0.60 \end{bmatrix} + \begin{bmatrix} 0.014 \\ 0.010 \end{bmatrix} \odot \begin{bmatrix} -0.50 \\ -0.40 \end{bmatrix} = \begin{bmatrix} 0.7888 - 0.0070 \\ 0.5940 - 0.0040 \end{bmatrix} \approx \begin{bmatrix} \mathbf{0.782} \\ \mathbf{0.590} \end{bmatrix}
-$$
+```
 
 更新门被 $a _ 3 = 0.02$ 瞬间关死，搞笑视频连百分之一的涟漪都没能掀起，育儿兴趣状态 $[0.80, 0.60] \to [0.782, 0.590]$ 几乎毫发无损地透明穿透到了第 4 步，紧接着与高相关的“识字早教卡”（ $a _ 4 = 0.75$ ）汇合完成精准跃升！
 
@@ -379,7 +379,7 @@ $$
   完全抛弃一切神经网络参数与矩阵乘法，直接用最朴素的规则：判定历史商品 $b _ j$ 与候选商品 $A$ 是否属于同一个商品类目 $C(b _ j) = C(A)$ （例如同属叶子类目或二级类目“户外露营装备”）！
 
 $$
-r_j^{\text{hard}} = I\!\big(C(b_j) = C(A)\big)
+r_j^{\text{hard}} = I\big(C(b_j) = C(A)\big)
 $$
 
   在在线工程实现上，团队直接利用离线与实时流计算（Flink），在高性能分布式键值存储中为全网每位用户维护一张**二级结构化行为倒排表（User Behavior Tree, `UBT`）**，其逻辑存储结构形如 `User_ID -> { Category_ID : [Item_1, Item_2, ...] }`。当线上精排收到 300 个候选商品（去重后往往只涉及二三十个不同的类目 ID）时，只需拿 `(User_ID, Category_A)` 去内存表里做一次 $O(1)$ **复杂度的哈希查表**，不到 `2ms` 就能把该用户过去两年在对应类目下点过的几十件商品连根拔起！
@@ -524,14 +524,14 @@ $$
 **严谨数学表达式与机理拆解**：
 1. **自适应正则化（Adaptive Regularization）**：
 
-   $\displaystyle \mathcal{L} _ {\text{reg}} = \lambda \sum _ {(\mathbf{x}, y) \in \mathcal{B}} \sum _ {j=1}^{K} \frac{I(x _ j \neq 0)}{n _ j} \|\mathbf{w} _ j\| _ 2^2$
+   $\displaystyle \mathcal{L} _ {\text{reg}} = \lambda \sum _ {(\mathbf{x}, y) \in \mathcal{B}} \sum _ {j=1}^{K} \frac{I(x _ j \neq 0)}{n _ j} \Vert \mathbf{w} _ j\Vert _ 2^2$
 
    - $I(x _ j \neq 0)$ 保证每步只更新当前 Mini-batch $\mathcal{B}$ 内实际出现的稀疏 ID，避免对十亿级全量 Embedding 表做无效遍历；
    - 分母 $n _ j$ 为特征 $j$ 在全局历史样本中的出现频次：高频商品 $n _ j$ 极大，单步正则惩罚 $\lambda / n _ j$ 极微弱，允许其充分拟合细微偏好；低频长尾商品 $n _ j$ 极小（如 $n _ j = 2$ ），单步承受极强的收缩力拉向零点，防止因一两次偶然正负样本就把权重学偏。
 
 2. **`Dice` 自适应激活函数**：
 
-   $\displaystyle f(s) = p(s) \cdot s + \big(1 - p(s)\big) \cdot \alpha s, \quad p(s) = \frac{1}{1 + \exp\!\left( -\dfrac{s - \mathbb{E}[s]}{\sqrt{\text{Var}[s] + \epsilon}} \right)}$
+   $\displaystyle f(s) = p(s) \cdot s + \big(1 - p(s)\big) \cdot \alpha s, \quad p(s) = \frac{1}{1 + \exp\left( -\dfrac{s - \mathbb{E}[s]}{\sqrt{\text{Var}[s] + \epsilon}} \right)}$
 
    - 相比 `PReLU` 硬性在 $s=0$ 处用阶跃函数切换斜率，`Dice` 利用当前批次该神经元通道的均值 $\mathbb{E}[s]$ 和方差 $\text{Var}[s]$ （线上推理用训练期维护的 `EMA` 滑动均值方差）构建软门控 $p(s) \in (0,1)$ ，不仅使导数处处平滑连续，还能让整流折点自动追踪每一层输入分布的真实中心。
 
@@ -576,7 +576,7 @@ $$
 
    $\displaystyle \mathbf{u} _ t' = \sigma(\mathbf{W} _ u \cdot \mathbf{0} + \mathbf{U} _ u \mathbf{h} _ {t-1}' + \mathbf{b} _ u) = \sigma(\mathbf{U} _ u \mathbf{h} _ {t-1}' + \mathbf{b} _ u) \neq \mathbf{0}$
 
-   $\displaystyle \tilde{\mathbf{h}} _ t' = \tanh\!\big(\mathbf{W} _ h \cdot \mathbf{0} + \mathbf{r} _ t' \odot (\mathbf{U} _ h \mathbf{h} _ {t-1}') + \mathbf{b} _ h\big) \neq \mathbf{0}$
+   $\displaystyle \tilde{\mathbf{h}} _ t' = \tanh\big(\mathbf{W} _ h \cdot \mathbf{0} + \mathbf{r} _ t' \odot (\mathbf{U} _ h \mathbf{h} _ {t-1}') + \mathbf{b} _ h\big) \neq \mathbf{0}$
 
    $\displaystyle \mathbf{h} _ t' = (1 - \mathbf{u} _ t') \odot \mathbf{h} _ {t-1}' + \mathbf{u} _ t' \odot \tilde{\mathbf{h}} _ t'$
 

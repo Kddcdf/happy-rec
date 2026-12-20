@@ -32,7 +32,7 @@
 设输入样本拼接后的稠密特征嵌入向量为 $\mathbf{x} \in \mathbb{R}^d$ ，共享底层网络的参数集合为 $\theta _ s$ 、映射函数为 $f _ {\text{shared}}(\cdot; \theta _ s)$ ，共有 $T$ 个预测任务，第 $t$ 个任务专属顶层塔的参数为 $\theta _ t$ 、映射函数为 $h _ t(\cdot; \theta _ t)$ ，则第 $t$ 个任务的预测输出 $\hat{y} _ t$ 为：
 
 $$
-\mathbf{u} = f_{\text{shared}}(\mathbf{x}; \theta_s), \qquad \hat{y}_t = h_t(\mathbf{u}; \theta_t), \quad t \in \{1, 2, \dots, T\}
+\mathbf{u} = f_{\text{shared}}(\mathbf{x}; \theta_s), \qquad \hat{y}_t = h_t(\mathbf{u}; \theta_t), \quad t \in \lbrace 1, 2, \dots, T\rbrace
 $$
 
 训练时，总损失函数由各任务损失 $\mathcal{L} _ t$ 按权重 $w _ t$ 线性相加构成：
@@ -54,7 +54,7 @@ $$
 考虑两个核心任务 $A$ （如点击率）与任务 $B$ （如完播率），记它们各自对共享参数 $\theta _ s$ 求导得到的梯度向量分别为 $\mathbf{g} _ A = w _ A \nabla _ {\theta _ s} \mathcal{L} _ A$ 与 $\mathbf{g} _ B = w _ B \nabla _ {\theta _ s} \mathcal{L} _ B$ 。假设学习率为极小正数 $\eta > 0$ ，当我们沿着合成负梯度方向更新共享参数 $\theta _ s \leftarrow \theta _ s - \eta (\mathbf{g} _ A + \mathbf{g} _ B)$ 时，对任务 $B$ 的损失函数做一阶泰勒展开，可以得到任务 $B$ 损失的近似变化量 $\Delta \mathcal{L} _ B$ ：
 
 $$
-\Delta \mathcal{L}_B \approx -\frac{\eta}{w_B} \mathbf{g}_B^\top (\mathbf{g}_A + \mathbf{g}_B) = -\frac{\eta}{w_B} \left( \|\mathbf{g}_B\|_2^2 + \mathbf{g}_A \cdot \mathbf{g}_B \right)
+\Delta \mathcal{L}_B \approx -\frac{\eta}{w_B} \mathbf{g}_B^\top (\mathbf{g}_A + \mathbf{g}_B) = -\frac{\eta}{w_B} \left( \Vert \mathbf{g}_B\Vert _2^2 + \mathbf{g}_A \cdot \mathbf{g}_B \right)
 $$
 
 仔细审视括号里的内积项 $\mathbf{g} _ A \cdot \mathbf{g} _ B = \Vert \mathbf{g} _ A\Vert _ 2 \Vert \mathbf{g} _ B\Vert _ 2 \cos \phi$ （其中 $\phi$ 为两任务梯度向量的夹角）：
@@ -98,7 +98,7 @@ $$
 设底层输入的稠密特征拼接向量为 $\mathbf{x} \in \mathbb{R}^d$ ，底层共设置 $K$ 个结构相同但参数独立初始化的专家网络 $\lbrace f _ 1, f _ 2, \dots, f _ K \rbrace$ （每个专家通常是 2～3 层的 `MLP` 网络），第 $k$ 个专家输出的表征向量记为 $\mathbf{e} _ k(\mathbf{x}) \in \mathbb{R}^{d _ e}$ 。对于第 $t \in \lbrace 1, \dots, T \rbrace$ 个预测任务，`MMoE` 的前向计算分为三步：
 
 $$
-\mathbf{e}_k(\mathbf{x}) = f_k(\mathbf{x}), \quad k \in \{1, 2, \dots, K\}
+\mathbf{e}_k(\mathbf{x}) = f_k(\mathbf{x}), \quad k \in \lbrace 1, 2, \dots, K\rbrace
 $$
 
 $$
@@ -150,7 +150,7 @@ $$
 最核心的设计在于**路由候选矩阵的选择性屏蔽**：当计算第 $t$ 个任务的门控融合输出时，它的候选专家池 $\mathbf{S}^t(\mathbf{x}) \in \mathbb{R}^{d _ e \times (M _ t + M _ s)}$ **严格只包含本任务的专属专家与全局共享专家**，把所有其他任务 $r \neq t$ 的专属专家彻底拒之门外！
 
 $$
-\mathbf{S}^t(\mathbf{x}) = \left[ \mathbf{e}_{(t,1)}(\mathbf{x}), \dots, \mathbf{e}_{(t,M_t)}(\mathbf{x}), \; \mathbf{e}_{(s,1)}(\mathbf{x}), \dots, \mathbf{e}_{(s,M_s)}(\mathbf{x}) \right]
+\mathbf{S}^t(\mathbf{x}) = \left[ \mathbf{e}_{(t,1)}(\mathbf{x}), \dots, \mathbf{e}_{(t,M_t)}(\mathbf{x}), \mathbf{e}_{(s,1)}(\mathbf{x}), \dots, \mathbf{e}_{(s,M_s)}(\mathbf{x}) \right]
 $$
 
 $$
@@ -397,15 +397,15 @@ $$
 当检测到任务 $i$ 的梯度 $\mathbf{g} _ i$ 与任务 $j$ 的梯度 $\mathbf{g} _ j$ 内积小于零（ $\mathbf{g} _ i \cdot \mathbf{g} _ j < 0$ ）时，将 $\mathbf{g} _ i$ **投影到** $\mathbf{g} _ j$ **的法平面上**——也就是直接从 $\mathbf{g} _ i$ 中减去它与 $\mathbf{g} _ j$ 迎头相撞的那个反向投影分量：
 
 $$
-\mathbf{g}_i^{\text{PC}} = \mathbf{g}_i - \frac{\mathbf{g}_i \cdot \mathbf{g}_j}{\|\mathbf{g}_j\|_2^2} \mathbf{g}_j \qquad (\text{仅当 } \mathbf{g}_i \cdot \mathbf{g}_j < 0 \text{ 时触发；否则保持 } \mathbf{g}_i \text{ 不变})
+\mathbf{g}_i^{\text{PC}} = \mathbf{g}_i - \frac{\mathbf{g}_i \cdot \mathbf{g}_j}{\Vert \mathbf{g}_j\Vert _2^2} \mathbf{g}_j \qquad (\text{仅当 } \mathbf{g}_i \cdot \mathbf{g}_j < 0 \text{ 时触发；否则保持 } \mathbf{g}_i \text{ 不变})
 $$
 
 你可以拿 10.1.2 节手算过的冲突算例（ $\mathbf{g} _ A = [4.0, -2.0]^\top$ ， $\mathbf{g} _ B = [-1.5, 1.0]^\top$ ， $\mathbf{g} _ A \cdot \mathbf{g} _ B = -8.0 < 0$ ， $\Vert \mathbf{g} _ B\Vert _ 2^2 = 3.25$ ）立刻验算一下：
 - 将强势任务 $A$ 的梯度对任务 $B$ 做正交去冲突投影：
 
-$$
+```math
 \mathbf{g}_A^{\text{PC}} = \begin{bmatrix} 4.0 \\ -2.0 \end{bmatrix} - \frac{-8.0}{3.25} \begin{bmatrix} -1.5 \\ 1.0 \end{bmatrix} \approx \begin{bmatrix} 4.0 \\ -2.0 \end{bmatrix} + 2.4615 \begin{bmatrix} -1.5 \\ 1.0 \end{bmatrix} = \begin{bmatrix} 0.308 \\ 0.462 \end{bmatrix}
-$$
+```
 
 - 检验投影后的内积： $\mathbf{g} _ A^{\text{PC}} \cdot \mathbf{g} _ B = 0.308 \times (-1.5) + 0.462 \times 1.0 = 0$ ！原本把任务 $B$ 往悬崖边硬拽的负面分量被一刀切得干干净净，修正后的更新方向对两个任务都不再构成伤害。
 
@@ -459,12 +459,12 @@ $$
 
 现在我们手算两套不同业务导向的超参配置下，谁能排在第一名胜出曝光：
 
-- **策略一：拉新冲点击导向（设** $\alpha = 1.0, \; \beta = 0.5$ **，侧重前端点击，弱化完播惩罚）**
+- **策略一：拉新冲点击导向（设** $\alpha = 1.0, \beta = 0.5$ **，侧重前端点击，弱化完播惩罚）**
   - 先算 0.5 次幂（开平方）： $0.25^{0.5} = 0.50$ ； $0.81^{0.5} = 0.90$ 。
   - 视频 A 得分： $S _ A = 0.20^{1.0} \times 0.50 \times 1.02 = \mathbf{0.1020}$
   - 视频 B 得分： $S _ B = 0.09^{1.0} \times 0.90 \times 1.20 = \mathbf{0.0972}$
   - **结果判定**： $S _ A (0.1020) > S _ B (0.0972)$ ，**标题党视频 A 胜出排第一**！线上表现必然是前端点击率短期冲高，但人均有效停留时长与点赞互动率双双受损。
-- **策略二：留存与深度消费导向（设** $\alpha = 1.0, \; \beta = 1.5$ **，强化完播质量约束）**
+- **策略二：留存与深度消费导向（设** $\alpha = 1.0, \beta = 1.5$ **，强化完播质量约束）**
   - 先算 1.5 次幂： $0.25^{1.5} = (\sqrt{0.25})^3 = 0.5^3 = 0.125$ ； $0.81^{1.5} = (\sqrt{0.81})^3 = 0.9^3 = 0.729$ 。
   - 视频 A 得分： $S _ A = 0.20^{1.0} \times 0.125 \times 1.02 = \mathbf{0.0255}$
   - 视频 B 得分： $S _ B = 0.09^{1.0} \times 0.729 \times 1.20 = \mathbf{0.0787}$
@@ -478,7 +478,7 @@ $$
 1. **带约束的优化目标建模**：业务要求往往不是无底线地冲某一个指标，而是带硬红线约束的帕累托寻优。设 $\boldsymbol{\psi} = [\alpha, \beta, \gamma, \dots]^\top$ 为待搜融分超参向量，优化目标形式化为：
 
 $$
-\max_{\boldsymbol{\psi}} \; \text{WatchTime}(\boldsymbol{\psi}) \quad \text{s.t.} \quad \Delta \text{CTR}(\boldsymbol{\psi}) \ge -0.5\,\text{pct}, \;\; \Delta \text{AdRevenue}(\boldsymbol{\psi}) \ge 0
+\max_{\boldsymbol{\psi}} \text{ WatchTime}(\boldsymbol{\psi}) \quad \text{s.t.} \quad \Delta \text{CTR}(\boldsymbol{\psi}) \ge -0.5\text{ pct}, \quad \Delta \text{AdRevenue}(\boldsymbol{\psi}) \ge 0
 $$
 
 2. **`CEM`（Cross-Entropy Method，交叉熵进化搜索）与高斯过程贝叶斯优化（`BO`）**：系统在正交实验层划出比如 5% 的探索流量池，将其细分为 20～50 个微小的参数组桶。第 1 轮从高斯先验分布 $\mathcal{N}(\boldsymbol{\mu} _ 0, \boldsymbol{\Sigma} _ 0)$ 中采样 30 组候选超参并发上线测试数小时；收集各桶的真实线上综合奖励得分后，挑选表现最优的前 20% 精英超参样本，用它们重新拟合下一轮的高斯均值 $\boldsymbol{\mu} _ 1$ 与协方差 $\boldsymbol{\Sigma} _ 1$ （或者用高斯过程代理模型结合 `EI` 期望提升采集函数推荐下一批最具潜力的参数点）。通常只需迭代 5～10 轮（一两天内），就能自动收敛到人工调几个月都摸不到的帕累托最优超参组合。更前沿的方案（如个性化融分 `RL-MTF`）甚至进一步用一个小神经网络根据每个用户的实时活跃度与时段动态吐出千人千面的 $(\alpha _ u, \beta _ u)$ ：对刚点进 App 的冷启动犹豫用户适度调高 $\alpha _ u$ 优先保点击开口，对已经连刷半小时的沉浸用户调高 $\beta _ u$ 推送深度长内容提升满意度。
@@ -620,22 +620,22 @@ $$
 
 #### 4. 代入具体小数字手算一遍 EPNet 的跨场景调音过程
 
-假设某款无线降噪耳机经过底层通用 `Embedding` 查表后，得到一个 $D=4$ 维的基础特征向量 $\mathbf{E} = [0.80, \; 0.50, \; 0.90, \; 0.60]^\top$ ，四个维度在语义上分别编码：**[① 外观颜值吸睛度, ② 硬核降噪参数配置, ③ 猎奇跨界新鲜感, ④ 历史性价比口碑]**。
+假设某款无线降噪耳机经过底层通用 `Embedding` 查表后，得到一个 $D=4$ 维的基础特征向量 $\mathbf{E} = [0.80, 0.50, 0.90, 0.60]^\top$ ，四个维度在语义上分别编码：**[① 外观颜值吸睛度, ② 硬核降噪参数配置, ③ 猎奇跨界新鲜感, ④ 历史性价比口碑]**。
 
 现在同一位数码爱好者分别在两个截然不同的场景刷到了这款耳机，看看 `EPNet` 的 `Gate NU`（ $2 \cdot \sigma(\cdot) \in (0, 2)$ ）是如何瞬间切换特征重心的：
 
 - **场景 1：首页信息流（休闲闲逛心智）**
-  场景先验特征 $\mathbf{e} _ {d1}$ 输入 `EPNet Gate NU`，输出门控向量 $\boldsymbol{\delta} _ {\text{feed}} = [1.60, \; 0.50, \; 1.80, \; 0.70]^\top$ （显著放大颜值吸睛度 ① 与猎奇新鲜感 ③，压低枯燥的参数细节 ②）：
+  场景先验特征 $\mathbf{e} _ {d1}$ 输入 `EPNet Gate NU`，输出门控向量 $\boldsymbol{\delta} _ {\text{feed}} = [1.60, 0.50, 1.80, 0.70]^\top$ （显著放大颜值吸睛度 ① 与猎奇新鲜感 ③，压低枯燥的参数细节 ②）：
 
 $$
-\mathbf{O}_{\text{ep}}^{\text{feed}} = \boldsymbol{\delta}_{\text{feed}} \odot \mathbf{E} = [1.60 \times 0.80, \; 0.50 \times 0.50, \; 1.80 \times 0.90, \; 0.70 \times 0.60]^\top = \mathbf{[1.28, \; 0.25, \; 1.62, \; 0.42]^\top}
+\mathbf{O}_{\text{ep}}^{\text{feed}} = \boldsymbol{\delta}_{\text{feed}} \odot \mathbf{E} = [1.60 \times 0.80, 0.50 \times 0.50, 1.80 \times 0.90, 0.70 \times 0.60]^\top = \mathbf{[1.28, 0.25, 1.62, 0.42]^\top}
 $$
 
 - **场景 2：同类耳机商品详情页底部推荐（理性比价决策心智）**
-  场景先验特征 $\mathbf{e} _ {d2}$ 输入同一个 `EPNet Gate NU`，输出门控向量 $\boldsymbol{\delta} _ {\text{detail}} = [0.60, \; 1.90, \; 0.20, \; 1.70]^\top$ （果断抑制猎奇跨界干扰 ③ 到 0.2 倍，全力放大硬核配置 ② 与性价比口碑 ④）：
+  场景先验特征 $\mathbf{e} _ {d2}$ 输入同一个 `EPNet Gate NU`，输出门控向量 $\boldsymbol{\delta} _ {\text{detail}} = [0.60, 1.90, 0.20, 1.70]^\top$ （果断抑制猎奇跨界干扰 ③ 到 0.2 倍，全力放大硬核配置 ② 与性价比口碑 ④）：
 
 $$
-\mathbf{O}_{\text{ep}}^{\text{detail}} = \boldsymbol{\delta}_{\text{detail}} \odot \mathbf{E} = [0.60 \times 0.80, \; 1.90 \times 0.50, \; 0.20 \times 0.90, \; 1.70 \times 0.60]^\top = \mathbf{[0.48, \; 0.95, \; 0.18, \; 1.02]^\top}
+\mathbf{O}_{\text{ep}}^{\text{detail}} = \boldsymbol{\delta}_{\text{detail}} \odot \mathbf{E} = [0.60 \times 0.80, 1.90 \times 0.50, 0.20 \times 0.90, 1.70 \times 0.60]^\top = \mathbf{[0.48, 0.95, 0.18, 1.02]^\top}
 $$
 
 对比 $\mathbf{O} _ {\text{ep}}^{\text{feed}}$ 与 $\mathbf{O} _ {\text{ep}}^{\text{detail}}$ 可以清晰看到：底层占几十 GB 的共享 `Embedding` 表没有复制半份，仅凭一次四维向量的逐元素乘法，商品表征的最高显著维度就从首页的「猎奇颜值（ $1.62, 1.28$ ）」无缝切换成了详情页的「性价比与硬核参数（ $1.02, 0.95$ ）」！在快手主站多场景多目标线上实测中，`PEPNet` 不仅让大场景各互动指标稳步提升，更让冷启动长尾小场景的线上转化指标取得了两位数百分比的跨越式暴涨，而且由于插件式的门控设计完全不挑底座，它可以像乐高积木一样直接插在 `PLE` + `DIN` + `DCNv2` 组成的任何工业精排大模型上即插即用。

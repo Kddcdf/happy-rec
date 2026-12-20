@@ -99,7 +99,7 @@ $$
 2. **离散码本最近邻量化**：系统在同一个 $d$ 维潜在空间中维护一张包含 $K$ 个标准锚点向量的可学习查找表，称为**码本（Codebook）** $\mathcal{E} = \lbrace \mathbf{e} _ 1, \mathbf{e} _ 2, \dots, \mathbf{e} _ K \rbrace$ ，其中总条数 $K$ 即为离散词表大小，每一个向量 $\mathbf{e} _ k \in \mathbb{R}^d$ 称为一个**码字（Codeword）**。量化操作极其直观：拿着连续向量 $\mathbf{z} _ e$ 去码本里逐一比对欧氏距离，找出离它最近的那个码字的整数编号 $k^{\ast}$ ，并用该码字向量 $\mathbf{e} _ {k^{\ast}}$ 直接替换掉 $\mathbf{z} _ e$ ，得到量化后向量 $\mathbf{z} _ q$ （下标 $q$ 代表 Quantized）：
 
 $$
-k^{\ast } = \arg\min_{k \in \{1, 2, \dots, K\}} \|\mathbf{z}_e - \mathbf{e}_k\|_2^2, \qquad \mathbf{z}_q = \mathbf{e}_{k^\ast }
+k^{\ast } = \arg\min_{k \in \lbrace 1, 2, \dots, K\rbrace } \Vert \mathbf{z}_e - \mathbf{e}_k\Vert _2^2, \qquad \mathbf{z}_q = \mathbf{e}_{k^\ast }
 $$
 
    这里的整数索引 $k^{\ast} \in \lbrace 1, 2, \dots, K \rbrace$ 就是这件物品被赋予的离散 Token ID！凡是在语义空间里长得相似的两件商品，它们的连续向量 $\mathbf{z} _ e$ 彼此靠近，自然高概率落入同一个（或相邻的）码字领地。
@@ -113,9 +113,9 @@ $$
 
 假设在一维实数轴上，码本里只有两个固定码字： $e _ 1 = 1.0$ 和 $e _ 2 = 3.0$ 。根据就近归属规则，两者的垂直平分界点恰好位于中点 $z = 2.0$ 处。于是量化输出 $z _ q$ 关于编码器输出 $z _ e$ 的完整函数表达式就是一个**分段常数阶跃函数**：
 
-$$
+```math
 z_q(z_e) = \begin{cases} 1.0, & \text{当 } z_e < 2.0 \text{ 时（一律归入 } e_1 \text{）} \\ 3.0, & \text{当 } z_e > 2.0 \text{ 时（一律归入 } e_2 \text{）} \end{cases}
-$$
+```
 
 现在对这个阶跃函数求一阶导数 $\frac{\mathrm{d} z _ q}{\mathrm{d} z _ e}$ ，看看微积分告诉了我们什么：
 - 当编码器输出在 $z _ e = 1.60$ 附近做微小摆动（比如从 1.60 变成 1.61）时，离它最近的码字雷打不动还是 $e _ 1 = 1.0$ ，输出变化量 $\Delta z _ q = 1.0 - 1.0 = 0$ ，因此**在** $(-\infty, 2.0)$ **开区间内每一处的导数都严格等于 0**！
@@ -127,7 +127,7 @@ $$
 当我们套用反向传播的链式法则计算重构损失 $\mathcal{L} _ {\text{recon}} = \Vert \mathbf{x} - g _ \phi(\mathbf{z} _ q)\Vert _ 2^2$ 对编码器参数 $\theta$ 的梯度时，悲剧当场发生：
 
 $$
-\nabla_\theta \mathcal{L}_{\text{recon}} = \frac{\partial \mathcal{L}_{\text{recon}}}{\partial \mathbf{z}_q} \cdot \underbrace{\frac{\partial \mathbf{z}_q}{\partial \mathbf{z}_e}}_{=\,\mathbf{0}\text{（全零阻断）}} \cdot \frac{\partial \mathbf{z}_e}{\partial \theta} = \mathbf{0}
+\nabla_\theta \mathcal{L}_{\text{recon}} = \frac{\partial \mathcal{L}_{\text{recon}}}{\partial \mathbf{z}_q} \cdot \underbrace{\frac{\partial \mathbf{z}_q}{\partial \mathbf{z}_e}}_{= \mathbf{0}\text{（全零阻断）}} \cdot \frac{\partial \mathbf{z}_e}{\partial \theta} = \mathbf{0}
 $$
 
 你看，解码器那一侧其实是完全可导的——解码器清清楚楚地算出了梯度向量 $\mathbf{g} = \frac{\partial \mathcal{L} _ {\text{recon}}}{\partial \mathbf{z} _ q}$ ，这个向量精确指明了：“要想把原始商品特征还原得更准，送进解码器的向量 $\mathbf{z} _ q$ 应该往西北方向微调 0.05”。然而这股宝贵的纠错信号刚传到量化查表器的门口，就被一堵处处为零的导数高墙彻底截断，编码器 $f _ \theta$ 收到的永远是全零梯度，哪怕训练一万轮，参数 $\theta$ 也纹丝不动！
@@ -173,7 +173,7 @@ $$
 为了彻底堵死这两个漏洞，让编码器与码本双向奔赴、紧密咬合，`VQ-VAE` 在重构损失之外专门引入了由 $\text{sg}[\cdot]$ 算子精准隔离方向的两项辅助距离损失，共同组成经典的**三项协同目标函数**：
 
 $$
-\mathcal{L}_{\text{VQ-VAE}} = \underbrace{\|\mathbf{x} - g_\phi(\mathbf{z}_q^{\text{STE}})\|_2^2}_{\mathcal{L}_{\text{recon}}\text{（重构损失）}} + \underbrace{\|\text{sg}[\mathbf{z}_e] - \mathbf{e}_{k^\ast }\|_2^2}_{\mathcal{L}_{\text{codebook}}\text{（码本对齐损失）}} + \underbrace{\beta \|\mathbf{z}_e - \text{sg}[\mathbf{e}_{k^\ast }]\|_2^2}_{\mathcal{L}_{\text{commit}}\text{（承诺损失）}}
+\mathcal{L}_{\text{VQ-VAE}} = \underbrace{\Vert \mathbf{x} - g_\phi(\mathbf{z}_q^{\text{STE}})\Vert _2^2}_{\mathcal{L}_{\text{recon}}\text{（重构损失）}} + \underbrace{\Vert \text{sg}[\mathbf{z}_e] - \mathbf{e}_{k^\ast }\Vert _2^2}_{\mathcal{L}_{\text{codebook}}\text{（码本对齐损失）}} + \underbrace{\beta \Vert \mathbf{z}_e - \text{sg}[\mathbf{e}_{k^\ast }]\Vert _2^2}_{\mathcal{L}_{\text{commit}}\text{（承诺损失）}}
 $$
 
 公式中每一项与每一个符号的物理职责分工严丝合缝，绝不互相干扰：
@@ -193,24 +193,24 @@ flowchart LR
 ```
 
 为了让你对三股力量的协同拉扯建立实感，我们代入一组极简二维小数字手算一步参数位移：
-- **初始状态**：设某商品经编码器算出连续向量 $\mathbf{z} _ e = (1.20,\; 0.80)$ ，查码本命中最近邻码字 $\mathbf{e} _ {k^{\ast}} = (1.00,\; 0.40)$ 。设当前解码器回传在 $\mathbf{z} _ q$ 处的重构损失梯度为 $\nabla _ {\mathbf{z} _ q} \mathcal{L} _ {\text{recon}} = (-0.30,\; 0.10)$ ，承诺系数 $\beta = 0.25$ ，学习率 $\eta = 0.10$ 。
+- **初始状态**：设某商品经编码器算出连续向量 $\mathbf{z} _ e = (1.20, 0.80)$ ，查码本命中最近邻码字 $\mathbf{e} _ {k^{\ast}} = (1.00, 0.40)$ 。设当前解码器回传在 $\mathbf{z} _ q$ 处的重构损失梯度为 $\nabla _ {\mathbf{z} _ q} \mathcal{L} _ {\text{recon}} = (-0.30, 0.10)$ ，承诺系数 $\beta = 0.25$ ，学习率 $\eta = 0.10$ 。
 - **手算码字** $\mathbf{e} _ {k^{\ast}}$ **的更新**：码字只受 $\mathcal{L} _ {\text{codebook}}$ 驱动，梯度为：
 
 $$
-\nabla_{\mathbf{e}_{k^\ast }} \mathcal{L}_{\text{codebook}} = 2(\mathbf{e}_{k^\ast } - \mathbf{z}_e) = 2 \times (1.00 - 1.20,\; 0.40 - 0.80) = (-0.40,\; -0.80)
+\nabla_{\mathbf{e}_{k^\ast }} \mathcal{L}_{\text{codebook}} = 2(\mathbf{e}_{k^\ast } - \mathbf{z}_e) = 2 \times (1.00 - 1.20, 0.40 - 0.80) = (-0.40, -0.80)
 $$
 
   更新一步后新码字坐标为：
 
 $$
-\mathbf{e}_{k^\ast }^{\text{new}} = (1.00,\; 0.40) - 0.10 \times (-0.40,\; -0.80) = (1.04,\; 0.48)
+\mathbf{e}_{k^\ast }^{\text{new}} = (1.00, 0.40) - 0.10 \times (-0.40, -0.80) = (1.04, 0.48)
 $$
 
   清晰可见，码字从 $(1.00, 0.40)$ 朝着样本 $\mathbf{z} _ e = (1.20, 0.80)$ 稳稳迈进了一步！
 - **手算编码器输出** $\mathbf{z} _ e$ **收到的总梯度**： $\mathbf{z} _ e$ 同时汇总来自 `STE` 直通的重构梯度与来自承诺损失的牵引梯度：
 
 $$
-\nabla_{\mathbf{z}_e} \mathcal{L} = \nabla_{\mathbf{z}_q} \mathcal{L}_{\text{recon}} + 2\beta(\mathbf{z}_e - \mathbf{e}_{k^\ast }) = (-0.30,\; 0.10) + 0.50 \times (0.20,\; 0.40) = (-0.20,\; 0.30)
+\nabla_{\mathbf{z}_e} \mathcal{L} = \nabla_{\mathbf{z}_q} \mathcal{L}_{\text{recon}} + 2\beta(\mathbf{z}_e - \mathbf{e}_{k^\ast }) = (-0.30, 0.10) + 0.50 \times (0.20, 0.40) = (-0.20, 0.30)
 $$
 
   第一项 $(-0.30, 0.10)$ 指导编码器往还原商品特征更准的方向走，第二项 $(+0.10, +0.20)$ 则像一根橡皮筋轻轻拉住 $\mathbf{z} _ e$ 别跑离码字 $(1.00, 0.40)$ 太远。两者合力回传给编码器权重 $\theta$ ，整个离散自编码闭环得以丝滑收敛！
@@ -247,7 +247,7 @@ $$
 下面我们严格写出 $L$ 层 `RQ-VAE` 的数学递推过程。设系统共配置 $L$ 层独立的码本（工业界主流取 $L = 3$ 或 $L = 4$ ），每层码本的容量均为极小的常数 $K$ （例如 $K = 256$ ），记第 $\ell$ 层（ $\ell \in \lbrace 1, 2, \dots, L \rbrace$ ）的专属码本为：
 
 $$
-\mathcal{C}^{(\ell)} = \left\{\mathbf{e}_0^{(\ell)},\; \mathbf{e}_1^{(\ell)},\; \dots,\; \mathbf{e}_{K-1}^{(\ell)}\right\}, \qquad \mathbf{e}_k^{(\ell)} \in \mathbb{R}^d
+\mathcal{C}^{(\ell)} = \left\lbrace \mathbf{e}_0^{(\ell)}, \mathbf{e}_1^{(\ell)}, \dots, \mathbf{e}_{K-1}^{(\ell)}\right\rbrace , \qquad \mathbf{e}_k^{(\ell)} \in \mathbb{R}^d
 $$
 
 对于任意一件物品，经多模态编码器提取出连续语义向量 $\mathbf{z} _ e = f _ \theta(\mathbf{x}) \in \mathbb{R}^d$ 后，令第 0 步的初始待量化残差向量等于编码器输出本身：
@@ -260,7 +260,7 @@ $$
 1. **当层最近邻查找**：在第 $\ell$ 层码本 $\mathcal{C}^{(\ell)}$ 中，寻找与上一层遗留残差 $\mathbf{r} _ {\ell-1}$ 欧氏距离最近的码字索引 $c _ \ell \in \lbrace 0, 1, \dots, K-1 \rbrace$ ：
 
 $$
-c_\ell = \arg\min_{k \in \{0, 1, \dots, K-1\}} \left\|\mathbf{r}_{\ell-1} - \mathbf{e}_k^{(\ell)}\right\|_2^2
+c_\ell = \arg\min_{k \in \lbrace 0, 1, \dots, K-1\rbrace } \left\Vert \mathbf{r}_{\ell-1} - \mathbf{e}_k^{(\ell)}\right\Vert _2^2
 $$
 
 2. **残差扣减与传递**：将当前层选中码字 $\mathbf{e} _ {c _ \ell}^{(\ell)}$ 已经表征出来的语义主干从 $\mathbf{r} _ {\ell-1}$ 中减掉，把尚未被捕获的细粒度偏差定义为新一阶残差 $\mathbf{r} _ \ell$ ，移交给第 $\ell + 1$ 层继续精细雕刻：
@@ -273,7 +273,7 @@ $$
 - **离散侧 —— 物品层次化语义 ID（`Semantic ID`）**：把每一层命中的整数索引按顺序排列成一个定长 $L$ 元组：
 
 $$
-\text{SID}(\mathbf{x}) = (c_1,\; c_2,\; \dots,\; c_L) \in \{0, 1, \dots, K-1\}^L
+\text{SID}(\mathbf{x}) = (c_1, c_2, \dots, c_L) \in \lbrace 0, 1, \dots, K-1\rbrace ^L
 $$
 
 - **连续侧 —— 累加重构量化向量**：将全部 $L$ 层选中的码字向量相加，即得到原始连续向量 $\mathbf{z} _ e$ 的多级叠加近似 $\mathbf{z} _ q$ 。把上面的残差递推式 $\mathbf{e} _ {c _ \ell}^{(\ell)} = \mathbf{r} _ {\ell-1} - \mathbf{r} _ \ell$ 代入求和，中间项首尾相消（裂项相消），立刻可以看出一个极其漂亮的几何恒等关系：
@@ -287,7 +287,7 @@ $$
 在模型训练阶段，解码器 $g _ \phi$ 接收经全局直通梯度估计器包装后的累加向量 $\mathbf{z} _ q^{\text{STE}} = \mathbf{z} _ e + \text{sg}[\mathbf{z} _ q - \mathbf{z} _ e]$ 重构原始输入 $\hat{\mathbf{x}} = g _ \phi(\mathbf{z} _ q^{\text{STE}})$ ；而码本对齐损失与承诺损失则在全部 $L$ 个残差层级上逐级累加，构成 **`RQ-VAE` 完整训练目标函数**：
 
 $$
-\mathcal{L}_{\text{RQ-VAE}} = \|\mathbf{x} - \hat{\mathbf{x}}\|_2^2 + \sum_{\ell=1}^{L} \left( \left\|\text{sg}[\mathbf{r}_{\ell-1}] - \mathbf{e}_{c_\ell}^{(\ell)}\right\|_2^2 + \beta \left\|\mathbf{r}_{\ell-1} - \text{sg}\big[\mathbf{e}_{c_\ell}^{(\ell)}\big]\right\|_2^2 \right)
+\mathcal{L}_{\text{RQ-VAE}} = \Vert \mathbf{x} - \hat{\mathbf{x}}\Vert _2^2 + \sum_{\ell=1}^{L} \left( \left\Vert \text{sg}[\mathbf{r}_{\ell-1}] - \mathbf{e}_{c_\ell}^{(\ell)}\right\Vert _2^2 + \beta \left\Vert \mathbf{r}_{\ell-1} - \text{sg}\big[\mathbf{e}_{c_\ell}^{(\ell)}\big]\right\Vert _2^2 \right)
 $$
 
 ### 19.3.2 组合爆炸的容量账本与前缀语义树破冰奇迹
@@ -316,27 +316,27 @@ $$
 
 > [!WARNING]
 > **工程防呆红线：不同层级的码字编号绝对不能共用同一个词嵌入（Token Offset 隔离）！**
-> 初学者复现 `TIGER` 代码时最常踩的一个隐蔽 Bug 是：第 1 层码字取值是 `0~255`，第 2 层码字取值也是 `0~255`，于是直接把元组 `(12, 12, 09, 12)` 喂进一个大小为 256 的共享 `nn.Embedding(256, d)`！请切记：第 1 层的 `12` 来自码本 $\mathcal{C}^{(1)}$ （代表宏观大类“运动服饰”），而第 2 层的 `12` 来自残差码本 $\mathcal{C}^{(2)}$ （代表某一特定残差偏移方向），两者在物理空间与语义粒度上毫无关系！工程实现时，**必须按层级加上独立的词表偏移量（Offset）**：将第 $\ell$ 层（ $\ell \in \lbrace 1, \dots, L \rbrace$ ）选中的原始码字 $c _ \ell \in [0, K-1]$ 映射为全局唯一词表 ID $\text{Token} _ \ell = (\ell - 1) \times K + c _ \ell$ （从而构成总大小 $L \times K = 1024$ 的互不重叠词表），并且在自回归解码第 $\ell$ 步时通过掩码严格限制模型只能在 $[(\ell-1)K,\; \ell K - 1]$ 的合法子区间内采样，杜绝生成跨层错位非法 ID。
+> 初学者复现 `TIGER` 代码时最常踩的一个隐蔽 Bug 是：第 1 层码字取值是 `0~255`，第 2 层码字取值也是 `0~255`，于是直接把元组 `(12, 12, 09, 12)` 喂进一个大小为 256 的共享 `nn.Embedding(256, d)`！请切记：第 1 层的 `12` 来自码本 $\mathcal{C}^{(1)}$ （代表宏观大类“运动服饰”），而第 2 层的 `12` 来自残差码本 $\mathcal{C}^{(2)}$ （代表某一特定残差偏移方向），两者在物理空间与语义粒度上毫无关系！工程实现时，**必须按层级加上独立的词表偏移量（Offset）**：将第 $\ell$ 层（ $\ell \in \lbrace 1, \dots, L \rbrace$ ）选中的原始码字 $c _ \ell \in [0, K-1]$ 映射为全局唯一词表 ID $\text{Token} _ \ell = (\ell - 1) \times K + c _ \ell$ （从而构成总大小 $L \times K = 1024$ 的互不重叠词表），并且在自回归解码第 $\ell$ 步时通过掩码严格限制模型只能在 $[(\ell-1)K, \ell K - 1]$ 的合法子区间内采样，杜绝生成跨层错位非法 ID。
 
 ### 19.3.3 二维向量 2 层残差量化完整手算算例
 
 为了让你把 `RQ-VAE` 的残差剥离与误差衰减机制刻进直觉，我们构造一个全部由清爽小数字组成的二维平面算例，一步不跳地手算完整个编码与重构全过程。
 
 **算例设定**：
-设编码器为某款“红轴无线机械键盘”提取出的二维连续语义向量为 $\mathbf{z} _ e = (3.30,\; 2.60)$ 。系统配置 $L = 2$ 层残差码本，每层包含 $K = 3$ 个二维码字（下标从 0 到 2）：
+设编码器为某款“红轴无线机械键盘”提取出的二维连续语义向量为 $\mathbf{z} _ e = (3.30, 2.60)$ 。系统配置 $L = 2$ 层残差码本，每层包含 $K = 3$ 个二维码字（下标从 0 到 2）：
 - **第 1 层粗粒度码本** $\mathcal{C}^{(1)}$ （模长较大，负责划分宏观大类）：
-  - $\mathbf{e} _ 0^{(1)} = (-2.00,\; 1.00)$ （代表服饰鞋包簇）
-  - $\mathbf{e} _ 1^{(1)} = (3.00,\; 2.00)$ （代表数码外设簇）
-  - $\mathbf{e} _ 2^{(1)} = (0.50,\; -3.00)$ （代表生鲜食品簇）
+  - $\mathbf{e} _ 0^{(1)} = (-2.00, 1.00)$ （代表服饰鞋包簇）
+  - $\mathbf{e} _ 1^{(1)} = (3.00, 2.00)$ （代表数码外设簇）
+  - $\mathbf{e} _ 2^{(1)} = (0.50, -3.00)$ （代表生鲜食品簇）
 - **第 2 层细粒度残差码本** $\mathcal{C}^{(2)}$ （模长较小，负责刻画簇内局部偏移）：
-  - $\mathbf{e} _ 0^{(2)} = (-0.40,\; 0.20)$
-  - $\mathbf{e} _ 1^{(2)} = (0.50,\; -0.30)$
-  - $\mathbf{e} _ 2^{(2)} = (0.25,\; 0.50)$
+  - $\mathbf{e} _ 0^{(2)} = (-0.40, 0.20)$
+  - $\mathbf{e} _ 1^{(2)} = (0.50, -0.30)$
+  - $\mathbf{e} _ 2^{(2)} = (0.25, 0.50)$
 
 现在开始逐步手算量化流水线：
 
 1. **第 1 层量化与一阶残差剥离**：
-   令初始输入 $\mathbf{r} _ 0 = \mathbf{z} _ e = (3.30,\; 2.60)$ ，分别计算它到 $\mathcal{C}^{(1)}$ 中三个码字的欧氏距离平方 $\Vert \mathbf{r} _ 0 - \mathbf{e} _ k^{(1)}\Vert _ 2^2$ ：
+   令初始输入 $\mathbf{r} _ 0 = \mathbf{z} _ e = (3.30, 2.60)$ ，分别计算它到 $\mathcal{C}^{(1)}$ 中三个码字的欧氏距离平方 $\Vert \mathbf{r} _ 0 - \mathbf{e} _ k^{(1)}\Vert _ 2^2$ ：
    - 到 $\mathbf{e} _ 0^{(1)}$ 的距离平方： $(3.30 - (-2.00))^2 + (2.60 - 1.00)^2 = 5.30^2 + 1.60^2 = 28.09 + 2.56 = 30.65$
    - 到 $\mathbf{e} _ 1^{(1)}$ 的距离平方： $(3.30 - 3.00)^2 + (2.60 - 2.00)^2 = 0.30^2 + 0.60^2 = 0.09 + 0.36 = \mathbf{0.45}$
    - 到 $\mathbf{e} _ 2^{(1)}$ 的距离平方： $(3.30 - 0.50)^2 + (2.60 - (-3.00))^2 = 2.80^2 + 5.60^2 = 7.84 + 31.36 = 39.20$
@@ -345,11 +345,11 @@ $$
    而在 `RQ-VAE` 中，我们立刻剥离掉 $\mathbf{e} _ 1^{(1)}$ ，算出尚未被解释的一阶残差向量 $\mathbf{r} _ 1$ ：
 
 $$
-\mathbf{r}_1 = \mathbf{r}_0 - \mathbf{e}_1^{(1)} = (3.30 - 3.00,\; 2.60 - 2.00) = (0.30,\; 0.60)
+\mathbf{r}_1 = \mathbf{r}_0 - \mathbf{e}_1^{(1)} = (3.30 - 3.00, 2.60 - 2.00) = (0.30, 0.60)
 $$
 
 2. **第 2 层残差量化与二阶残差计算**：
-   拿着大幅缩水后的残差向量 $\mathbf{r} _ 1 = (0.30,\; 0.60)$ ，继续去第 2 层码本 $\mathcal{C}^{(2)}$ 中逐一比对欧氏距离平方 $\Vert \mathbf{r} _ 1 - \mathbf{e} _ k^{(2)}\Vert _ 2^2$ ：
+   拿着大幅缩水后的残差向量 $\mathbf{r} _ 1 = (0.30, 0.60)$ ，继续去第 2 层码本 $\mathcal{C}^{(2)}$ 中逐一比对欧氏距离平方 $\Vert \mathbf{r} _ 1 - \mathbf{e} _ k^{(2)}\Vert _ 2^2$ ：
    - 到 $\mathbf{e} _ 0^{(2)}$ 的距离平方： $(0.30 - (-0.40))^2 + (0.60 - 0.20)^2 = 0.70^2 + 0.40^2 = 0.49 + 0.16 = 0.65$
    - 到 $\mathbf{e} _ 1^{(2)}$ 的距离平方： $(0.30 - 0.50)^2 + (0.60 - (-0.30))^2 = (-0.20)^2 + 0.90^2 = 0.04 + 0.81 = 0.85$
    - 到 $\mathbf{e} _ 2^{(2)}$ 的距离平方： $(0.30 - 0.25)^2 + (0.60 - 0.50)^2 = 0.05^2 + 0.10^2 = 0.0025 + 0.0100 = \mathbf{0.0125}$
@@ -357,15 +357,15 @@ $$
    最小距离命中第 2 层码字 $c _ 2 = 2$ ！剥离后剩余的末级残差 $\mathbf{r} _ 2$ 为：
 
 $$
-\mathbf{r}_2 = \mathbf{r}_1 - \mathbf{e}_2^{(2)} = (0.30 - 0.25,\; 0.60 - 0.50) = (0.05,\; 0.10)
+\mathbf{r}_2 = \mathbf{r}_1 - \mathbf{e}_2^{(2)} = (0.30 - 0.25, 0.60 - 0.50) = (0.05, 0.10)
 $$
 
 3. **汇总输出与误差对比验算**：
-   - 该商品最终获得的层次化语义 ID 为二元组： $\text{SID} = (1,\; 2)$ ；
+   - 该商品最终获得的层次化语义 ID 为二元组： $\text{SID} = (1, 2)$ ；
    - 送入解码器的累加重构向量为两层命中码字之和：
 
 $$
-\mathbf{z}_q = \mathbf{e}_1^{(1)} + \mathbf{e}_2^{(2)} = (3.00 + 0.25,\; 2.00 + 0.50) = (3.25,\; 2.50)
+\mathbf{z}_q = \mathbf{e}_1^{(1)} + \mathbf{e}_2^{(2)} = (3.00 + 0.25, 2.00 + 0.50) = (3.25, 2.50)
 $$
 
    - 核验总量化误差平方： $\Vert \mathbf{z} _ e - \mathbf{z} _ q\Vert _ 2^2 = (3.30 - 3.25)^2 + (2.60 - 2.50)^2 = 0.05^2 + 0.10^2 = \mathbf{0.0125}$ （恰好严格等于 $\Vert \mathbf{r} _ 2\Vert _ 2^2$ ）。仅仅多串联了一层微型码本，量化误差就从单层时的 0.45 断崖式下降至 0.0125，**误差消减幅度高达** $\frac{0.45 - 0.0125}{0.45} \approx \mathbf{97.22}$% ！
@@ -398,7 +398,7 @@ $$
 工业上通常计算信息论中的**码本困惑度**（Codebook Perplexity）来实时监控坍缩程度。设一个大批次内第 $k$ 个码字被选中的经验频率为 $p _ k = \frac{n _ k}{\sum _ {j=1}^K n _ j}$ ，定义码本利用分布的香农熵与困惑度为：
 
 $$
-H(\mathcal{C}) = -\sum_{k=1}^{K} p_k \ln p_k, \qquad \text{Perplexity}(\mathcal{C}) = \exp\big(H(\mathcal{C})\big) \in [1,\; K]
+H(\mathcal{C}) = -\sum_{k=1}^{K} p_k \ln p_k, \qquad \text{Perplexity}(\mathcal{C}) = \exp\big(H(\mathcal{C})\big) \in [1, K]
 $$
 
 当 $K = 256$ 个码字被绝对均匀地充分利用（每个码字命中率皆为 $\frac{1}{256}$ ）时，困惑度达到理论满分 256；一旦发生码本坍缩，困惑度往往在几百步内就断崖式暴跌至 10～20 ，原本 $256^4 \approx 42.9$ 亿 的宏大表征空间瞬间萎缩成 $15^4 \approx 5$ 万，整个离散分词系统宣告瘫痪。
@@ -435,7 +435,7 @@ $$
   给定一批 $B$ 个商品的末层残差向量与 $K$ 个码字之间的欧氏距离平方代价矩阵 $\mathbf{D} \in \mathbb{R}^{B \times K}$ （其中 $D _ {i,k} = \Vert \mathbf{r} _ i - \mathbf{e} _ k\Vert _ 2^2$ ），我们将硬查表松弛为一个带熵正则的**最优传输线性规划问题**，寻找软分配概率矩阵 $\mathbf{Q} \in \mathbb{R} _ +^{B \times K}$ ：
 
 $$
-\min_{\mathbf{Q} \ge 0} \sum_{i=1}^{B} \sum_{k=1}^{K} Q_{i,k} D_{i,k} + \varepsilon \sum_{i=1}^{B} \sum_{k=1}^{K} Q_{i,k} \ln Q_{i,k} \quad \text{s.t.} \quad \mathbf{Q}\mathbf{1}_K = \mathbf{1}_B,\;\; \mathbf{Q}^\top \mathbf{1}_B = \frac{B}{K}\mathbf{1}_K
+\min_{\mathbf{Q} \ge 0} \sum_{i=1}^{B} \sum_{k=1}^{K} Q_{i,k} D_{i,k} + \varepsilon \sum_{i=1}^{B} \sum_{k=1}^{K} Q_{i,k} \ln Q_{i,k} \quad \text{s.t.} \quad \mathbf{Q}\mathbf{1}_K = \mathbf{1}_B, \quad \mathbf{Q}^\top \mathbf{1}_B = \frac{B}{K}\mathbf{1}_K
 $$
 
   约束条件 $\mathbf{Q}\mathbf{1} _ K = \mathbf{1} _ B$ 保证每件商品的总分配概率为 1，而列和约束 $\mathbf{Q}^\top \mathbf{1} _ B = \frac{B}{K}\mathbf{1} _ K$ 则铁面无私地规定**每个码字必须均匀接纳恰好** $\frac{B}{K}$ **件商品**！借助经典的 **`Sinkhorn-Knopp` 矩阵缩放算法**，只需初始化核矩阵 $\mathbf{M} = \exp(-\mathbf{D}/\varepsilon)$ ，然后在 GPU 上交替执行短短 3～5 轮“行除行和、列除列和”的纯矩阵向量乘法，就能在数毫秒内求出最优均衡分配 $\mathbf{Q}^{\ast}$ ，把扎堆在热门中心边缘的商品温和地推向紧邻的空闲码字。在快手 `OneRec` 与阿里 `OneSearch` 的亿级生产库上，结合均衡聚类（`Balanced RQ-KMeans`）与末层残差乘积量化（`RQ-OPQ`），无需依赖大范围无意义递增后缀即可将全库碰撞率压降至极低水平。
@@ -453,7 +453,7 @@ $$
 在离线训练 `RQ-VAE` 分词器时，除了输入物品的多模态图文特征 $\mathbf{x} _ {\text{content}}$ ，我们同时从线上成熟的双塔召回或精排模型中导出已在百亿交互日志上充分收敛的**协同过滤表征向量** $\mathbf{z} _ {\text{cf}} \in \mathbb{R}^d$ 作为监督导师信号。在优化标准 `RQ-VAE` 内容重构与残差承诺损失的同时，强制要求累加量化向量 $\mathbf{z} _ q$ 通过 **`InfoNCE` 协同对比对齐损失**向协同空间看齐：
 
 $$
-\mathcal{L}_{\text{CF-align}} = -\ln \frac{\exp\big(\cos(\mathbf{z}_q,\; \mathbf{z}_{\text{cf}}^+) / \tau\big)}{\exp\big(\cos(\mathbf{z}_q,\; \mathbf{z}_{\text{cf}}^+) / \tau\big) + \sum_{j=1}^{M} \exp\big(\cos(\mathbf{z}_q,\; \mathbf{z}_{\text{cf}}^{(j)-}) / \tau\big)}
+\mathcal{L}_{\text{CF-align}} = -\ln \frac{\exp\big(\cos(\mathbf{z}_q, \mathbf{z}_{\text{cf}}^+) / \tau\big)}{\exp\big(\cos(\mathbf{z}_q, \mathbf{z}_{\text{cf}}^+) / \tau\big) + \sum_{j=1}^{M} \exp\big(\cos(\mathbf{z}_q, \mathbf{z}_{\text{cf}}^{(j)-}) / \tau\big)}
 $$
 
 式中的物理机制一目了然： $\mathbf{z} _ {\text{cf}}^+$ 是当前物品（或其高频共现协同正例物品）的成熟协同向量， $\lbrace \mathbf{z} _ {\text{cf}}^{(j)-} \rbrace _ {j=1}^M$ 为批内随机采样的负例物品协同向量， $\tau$ 为温度超参数（常取 0.07～0.1 ）。总训练目标升级为 $\mathcal{L} _ {\text{total}} = \mathcal{L} _ {\text{RQ-VAE}} + \lambda \mathcal{L} _ {\text{CF-align}}$ 。
@@ -516,7 +516,7 @@ flowchart TD
    - **访存侧开销极大且无缓存局部性**：每条样本需根据上百个离散特征 ID 在 399.9 GB 稀疏大表中执行跳跃式 `Gather` 查表。由于哈希地址随机散布，GPU 片上 L2 Cache 几乎全部未命中（Cache Miss），每次查表都触发整条缓存行（Cache Line，如 128 Bytes）的 HBM 显存突发读取，瞬间把 3.2 TB/s 带宽占满。
    - **计算侧极薄且跨候选难复用**：查出的向量送入仅 100 MB 的浅层 `MLP` 对单个 `(u, i)` 独立前向，算术强度通常仅有 $10 \sim 13\text{ FLOPs/Byte}$ 。代入屋顶线公式， $\text{MFU} \le \frac{12.5}{312.5} = \mathbf{4.0}$% ，96% 的矩阵算力在空转等待内存搬数据。
 3. **为什么扩表 5 倍到 2 TB 绝不会涌现 Scaling Law**：
-   LLM 的 Scaling Law 建立在**稠密参数量与单 Token 激活计算量（`FLOPs`）同步线性增长**（如 $\text{FLOPs} \approx 6 N _ {\text{dense}} D$ ）的物理前提下；而在 `DLRM` 中，稀疏表从 400 GB 扩到 2 TB 只是减少了哈希冲突或容纳了更多长尾 ID，对于单次前向推理而言，查出的依然是固定数量特征槽位的向量，顶层 `MLP` 的推理深度、非线性交互阶数与单样本 `FLOPs` 零增长！只有像生成式推荐那样用紧凑语义码本砍掉百 GB 稀疏表，把 $95\,\text{pct}+$ 参数预算投入可跨序列高密度复用的深层自注意力矩阵乘中，将算术强度拉升至数百 $\text{FLOPs/Byte}$ ，才能真正兑现算力扩展幂律。
+   LLM 的 Scaling Law 建立在**稠密参数量与单 Token 激活计算量（`FLOPs`）同步线性增长**（如 $\text{FLOPs} \approx 6 N _ {\text{dense}} D$ ）的物理前提下；而在 `DLRM` 中，稀疏表从 400 GB 扩到 2 TB 只是减少了哈希冲突或容纳了更多长尾 ID，对于单次前向推理而言，查出的依然是固定数量特征槽位的向量，顶层 `MLP` 的推理深度、非线性交互阶数与单样本 `FLOPs` 零增长！只有像生成式推荐那样用紧凑语义码本砍掉百 GB 稀疏表，把 $95\text{ pct}+$ 参数预算投入可跨序列高密度复用的深层自注意力矩阵乘中，将算术强度拉升至数百 $\text{FLOPs/Byte}$ ，才能真正兑现算力扩展幂律。
 
 </details>
 
@@ -534,11 +534,11 @@ flowchart TD
 **标准公式默写**：
 - **`STE` 前向离散、反向直通统一表达式**：
 
-$\displaystyle \mathbf{z} _ q^{\text{STE}} = \mathbf{z} _ e + \text{sg}\big[\mathbf{e} _ {k^\ast } - \mathbf{z} _ e\big], \qquad k^{\ast } = \arg\min _ {k \in \lbrace 1,\dots,K\rbrace } \|\mathbf{z} _ e - \mathbf{e} _ k\| _ 2^2$
+$\displaystyle \mathbf{z} _ q^{\text{STE}} = \mathbf{z} _ e + \text{sg}\big[\mathbf{e} _ {k^\ast } - \mathbf{z} _ e\big], \qquad k^{\ast } = \arg\min _ {k \in \lbrace 1,\dots,K\rbrace } \Vert \mathbf{z} _ e - \mathbf{e} _ k\Vert _ 2^2$
 
 - **`VQ-VAE` 三项完整损失函数**：
 
-$\displaystyle \mathcal{L} _ {\text{VQ-VAE}} = \underbrace{\|\mathbf{x} - g _ \phi(\mathbf{z} _ q^{\text{STE}})\| _ 2^2} _ {\mathcal{L} _ {\text{recon}}} + \underbrace{\|\text{sg}[\mathbf{z} _ e] - \mathbf{e} _ {k^\ast }\| _ 2^2} _ {\mathcal{L} _ {\text{codebook}}} + \underbrace{\beta \|\mathbf{z} _ e - \text{sg}[\mathbf{e} _ {k^\ast }]\| _ 2^2} _ {\mathcal{L} _ {\text{commit}}}$
+$\displaystyle \mathcal{L} _ {\text{VQ-VAE}} = \underbrace{\Vert \mathbf{x} - g _ \phi(\mathbf{z} _ q^{\text{STE}})\Vert _ 2^2} _ {\mathcal{L} _ {\text{recon}}} + \underbrace{\Vert \text{sg}[\mathbf{z} _ e] - \mathbf{e} _ {k^\ast }\Vert _ 2^2} _ {\mathcal{L} _ {\text{codebook}}} + \underbrace{\beta \Vert \mathbf{z} _ e - \text{sg}[\mathbf{e} _ {k^\ast }]\Vert _ 2^2} _ {\mathcal{L} _ {\text{commit}}}$
 
 **三连追问逐一击破**：
 1. **为什么** $\arg\min$ **截断梯度**：量化映射 $Q(\mathbf{z} _ e) = \mathbf{e} _ {k^{\ast}}$ 将连续空间 $\mathbb{R}^d$ 划分为 $K$ 个沃罗诺伊多面体胞腔（Voronoi Cells），属于**分段常数阶跃函数**。在每个胞腔内部， $\mathbf{z} _ e$ 的无穷小扰动不会改变最近邻归属， $\mathbf{z} _ q$ 恒为常向量，故雅可比矩阵 $\frac{\partial \mathbf{z} _ q}{\partial \mathbf{z} _ e} \equiv \mathbf{0}$ ；而在两个胞腔的中垂超平面边界上函数发生非连续跳变，导数不存在。由链式法则知重构误差传向编码器参数 $\theta$ 的梯度处处为零。
@@ -550,9 +550,9 @@ $\displaystyle \mathcal{L} _ {\text{VQ-VAE}} = \underbrace{\|\mathbf{x} - g _ \p
 ---
 
 ### 第 3 题：【笔试手算真题：二维向量 2 层 RQ-VAE 残差量化与误差消减核算】
-**笔试计算题**：某视频经多模态编码器输出二维连续向量 $\mathbf{z} _ e = (-1.80,\; 2.40)$ 。现使用 $L = 2$ 层、`K = 3` 的残差向量量化器（`RQ-VAE`）对其编码，已知两层固定码本坐标如下：
-- 第 1 层码本 $\mathcal{C}^{(1)}$ ： $\mathbf{e} _ 0^{(1)} = (2.00,\; 1.50)$ ， $\mathbf{e} _ 1^{(1)} = (-2.00,\; 2.00)$ ， $\mathbf{e} _ 2^{(1)} = (-0.50,\; -2.00)$ ；
-- 第 2 层码本 $\mathcal{C}^{(2)}$ ： $\mathbf{e} _ 0^{(2)} = (-0.30,\; 0.20)$ ， $\mathbf{e} _ 1^{(2)} = (0.25,\; 0.35)$ ， $\mathbf{e} _ 2^{(2)} = (0.10,\; -0.40)$ 。
+**笔试计算题**：某视频经多模态编码器输出二维连续向量 $\mathbf{z} _ e = (-1.80, 2.40)$ 。现使用 $L = 2$ 层、`K = 3` 的残差向量量化器（`RQ-VAE`）对其编码，已知两层固定码本坐标如下：
+- 第 1 层码本 $\mathcal{C}^{(1)}$ ： $\mathbf{e} _ 0^{(1)} = (2.00, 1.50)$ ， $\mathbf{e} _ 1^{(1)} = (-2.00, 2.00)$ ， $\mathbf{e} _ 2^{(1)} = (-0.50, -2.00)$ ；
+- 第 2 层码本 $\mathcal{C}^{(2)}$ ： $\mathbf{e} _ 0^{(2)} = (-0.30, 0.20)$ ， $\mathbf{e} _ 1^{(2)} = (0.25, 0.35)$ ， $\mathbf{e} _ 2^{(2)} = (0.10, -0.40)$ 。
 
 请写出完整计算步骤并求出：(1) 该视频生成的层次化语义 ID $(c _ 1, c _ 2)$ ；(2) 一阶残差 $\mathbf{r} _ 1$ 与二阶残差 $\mathbf{r} _ 2$ ；(3) 最终累加重构向量 $\mathbf{z} _ q$ ；(4) 相比只做第 1 层单步量化，双层残差量化将欧氏距离平方误差降低了百分之多少？
 
@@ -561,7 +561,7 @@ $\displaystyle \mathcal{L} _ {\text{VQ-VAE}} = \underbrace{\|\mathbf{x} - g _ \p
 
 **分步严谨手算过程**：
 1. **第 1 层最近邻量化与一阶残差** $\mathbf{r} _ 1$ ：
-   初始残差 $\mathbf{r} _ 0 = \mathbf{z} _ e = (-1.80,\; 2.40)$ 。计算到 $\mathcal{C}^{(1)}$ 各码字的欧氏距离平方：
+   初始残差 $\mathbf{r} _ 0 = \mathbf{z} _ e = (-1.80, 2.40)$ 。计算到 $\mathcal{C}^{(1)}$ 各码字的欧氏距离平方：
    - $\Vert \mathbf{r} _ 0 - \mathbf{e} _ 0^{(1)}\Vert _ 2^2 = (-1.80 - 2.00)^2 + (2.40 - 1.50)^2 = (-3.80)^2 + 0.90^2 = 14.44 + 0.81 = 15.25$
    - $\Vert \mathbf{r} _ 0 - \mathbf{e} _ 1^{(1)}\Vert _ 2^2 = (-1.80 - (-2.00))^2 + (2.40 - 2.00)^2 = 0.20^2 + 0.40^2 = 0.04 + 0.16 = \mathbf{0.20}$
    - $\Vert \mathbf{r} _ 0 - \mathbf{e} _ 2^{(1)}\Vert _ 2^2 = (-1.80 - (-0.50))^2 + (2.40 - (-2.00))^2 = (-1.30)^2 + 4.40^2 = 1.69 + 19.36 = 21.05$
@@ -569,10 +569,10 @@ $\displaystyle \mathcal{L} _ {\text{VQ-VAE}} = \underbrace{\|\mathbf{x} - g _ \p
    距离最小者为 $\mathbf{e} _ 1^{(1)}$ ，故 $c _ 1 = 1$ ，单层量化误差平方为 $E _ 1 = \mathbf{0.20}$ 。
    扣减得一阶残差：
 
-   $\displaystyle \mathbf{r} _ 1 = \mathbf{r} _ 0 - \mathbf{e} _ 1^{(1)} = (-1.80 - (-2.00),\; 2.40 - 2.00) = \mathbf{(0.20,\; 0.40)}$
+   $\displaystyle \mathbf{r} _ 1 = \mathbf{r} _ 0 - \mathbf{e} _ 1^{(1)} = (-1.80 - (-2.00), 2.40 - 2.00) = \mathbf{(0.20, 0.40)}$
 
 2. **第 2 层最近邻量化与二阶残差** $\mathbf{r} _ 2$ ：
-   计算 $\mathbf{r} _ 1 = (0.20,\; 0.40)$ 到 $\mathcal{C}^{(2)}$ 各码字的欧氏距离平方：
+   计算 $\mathbf{r} _ 1 = (0.20, 0.40)$ 到 $\mathcal{C}^{(2)}$ 各码字的欧氏距离平方：
    - $\Vert \mathbf{r} _ 1 - \mathbf{e} _ 0^{(2)}\Vert _ 2^2 = (0.20 - (-0.30))^2 + (0.40 - 0.20)^2 = 0.50^2 + 0.20^2 = 0.25 + 0.04 = 0.29$
    - $\Vert \mathbf{r} _ 1 - \mathbf{e} _ 1^{(2)}\Vert _ 2^2 = (0.20 - 0.25)^2 + (0.40 - 0.35)^2 = (-0.05)^2 + 0.05^2 = 0.0025 + 0.0025 = \mathbf{0.0050}$
    - $\Vert \mathbf{r} _ 1 - \mathbf{e} _ 2^{(2)}\Vert _ 2^2 = (0.20 - 0.10)^2 + (0.40 - (-0.40))^2 = 0.10^2 + 0.80^2 = 0.01 + 0.64 = 0.65$
@@ -580,13 +580,13 @@ $\displaystyle \mathcal{L} _ {\text{VQ-VAE}} = \underbrace{\|\mathbf{x} - g _ \p
    距离最小者为 $\mathbf{e} _ 1^{(2)}$ ，故 $c _ 2 = 1$ 。
    扣减得二阶残差：
 
-   $\displaystyle \mathbf{r} _ 2 = \mathbf{r} _ 1 - \mathbf{e} _ 1^{(2)} = (0.20 - 0.25,\; 0.40 - 0.35) = \mathbf{(-0.05,\; 0.05)}$
+   $\displaystyle \mathbf{r} _ 2 = \mathbf{r} _ 1 - \mathbf{e} _ 1^{(2)} = (0.20 - 0.25, 0.40 - 0.35) = \mathbf{(-0.05, 0.05)}$
 
 3. **汇总最终结果与误差降幅**：
-   - 生成的层次化语义 ID 为： $\text{SID} = (1,\; 1)$ ；
-   - 最终累加重构向量为： $\mathbf{z} _ q = \mathbf{e} _ 1^{(1)} + \mathbf{e} _ 1^{(2)} = (-2.00 + 0.25,\; 2.00 + 0.35) = \mathbf{(-1.75,\; 2.35)}$ ；
+   - 生成的层次化语义 ID 为： $\text{SID} = (1, 1)$ ；
+   - 最终累加重构向量为： $\mathbf{z} _ q = \mathbf{e} _ 1^{(1)} + \mathbf{e} _ 1^{(2)} = (-2.00 + 0.25, 2.00 + 0.35) = \mathbf{(-1.75, 2.35)}$ ；
    - 双层总量化距离平方误差为： $E _ 2 = \Vert \mathbf{z} _ e - \mathbf{z} _ q\Vert _ 2^2 = \Vert \mathbf{r} _ 2\Vert _ 2^2 = (-0.05)^2 + 0.05^2 = \mathbf{0.0050}$ ；
-   - 误差降低百分比为： $\frac{E _ 1 - E _ 2}{E _ 1} = \frac{0.20 - 0.0050}{0.20} \times 100\,\text{pct} = \mathbf{97.5}$% 。
+   - 误差降低百分比为： $\frac{E _ 1 - E _ 2}{E _ 1} = \frac{0.20 - 0.0050}{0.20} \times 100\text{ pct} = \mathbf{97.5}$% 。
 
 </details>
 

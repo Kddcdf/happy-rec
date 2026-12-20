@@ -56,13 +56,13 @@ sequenceDiagram
 在双塔塔顶，工业实现通常还会对两侧输出向量强制执行 **L2 归一化**：
 
 $$
-\hat{\mathbf{u}} = \frac{\mathbf{u}}{\|\mathbf{u}\|_2}, \quad \hat{\mathbf{v}}_i = \frac{\mathbf{v}_i}{\|\mathbf{v}_i\|_2}
+\hat{\mathbf{u}} = \frac{\mathbf{u}}{\Vert \mathbf{u}\Vert _2}, \quad \hat{\mathbf{v}}_i = \frac{\mathbf{v}_i}{\Vert \mathbf{v}_i\Vert _2}
 $$
 
 这一操作的核心目的是**统一离线训练度量与线上检索度量**。原始向量内积不满足三角不等式，若某热门物品学出极大的模长 $\Vert \mathbf{v}\Vert _ 2 = 50$ ，无论用户向量指向何方都会被该热门物品霸榜，且会破坏依赖几何三角不等式剪枝的图索引结构。将两侧向量都投影到半径为 1 的单位超球面上之后，欧氏距离的平方与归一化内积（余弦相似度）呈现严格的线性单调反比关系：
 
 $$
-\|\hat{\mathbf{u}} - \hat{\mathbf{v}}_i\|_2^2 = \|\hat{\mathbf{u}}\|_2^2 + \|\hat{\mathbf{v}}_i\|_2^2 - 2\langle \hat{\mathbf{u}}, \hat{\mathbf{v}}_i \rangle = 2 - 2\langle \hat{\mathbf{u}}, \hat{\mathbf{v}}_i \rangle
+\Vert \hat{\mathbf{u}} - \hat{\mathbf{v}}_i\Vert _2^2 = \Vert \hat{\mathbf{u}}\Vert _2^2 + \Vert \hat{\mathbf{v}}_i\Vert _2^2 - 2\langle \hat{\mathbf{u}}, \hat{\mathbf{v}}_i \rangle = 2 - 2\langle \hat{\mathbf{u}}, \hat{\mathbf{v}}_i \rangle
 $$
 
 代入小数字验证：设 $\hat{\mathbf{u}} = (1, 0)$ ，物品 A 为 $\hat{\mathbf{v}} _ A = (0.8, 0.6)$ ，物品 B 为 $\hat{\mathbf{v}} _ B = (0.6, 0.8)$ 。按余弦内积算， $0.8 > 0.6$ （A 更优）；按欧氏距离平方算， $\Vert \hat{\mathbf{u}} - \hat{\mathbf{v}} _ A\Vert _ 2^2 = 2 - 1.6 = 0.4 < 0.8$ （同样 A 更近）。这意味着离线最大化余弦相似度训出的向量，直接送入按欧氏距离建库的 `ANN` 引擎检索，Top- $K$ 排序结果完全一致。
@@ -143,13 +143,13 @@ YouTubeDNN 真正决定线上增益的精髓，在于以下四项经过严苛线
 为此，Google 在 RecSys 2019 论文中提出了经典的 **LogQ 采样概率纠偏公式**。记温度缩放后的原始内积为 $s(u, i) = \langle \mathbf{u}, \mathbf{v} _ i \rangle / \tau$ ，理想的全库 Softmax 概率为：
 
 $$
-P(i \mid u) = \frac{\exp(s(u, i))}{\exp(s(u, i)) + \sum_{j \in \mathcal{V} \setminus \{i\}} \exp(s(u, j))}
+P(i \mid u) = \frac{\exp(s(u, i))}{\exp(s(u, i)) + \sum_{j \in \mathcal{V} \setminus \lbrace i\rbrace } \exp(s(u, j))}
 $$
 
 下面我们借助**重要性采样**推导如何用批内 $M = B - 1$ 个负样本 $\mathcal{S} _ {\text{neg}} = \lbrace j _ 1, \dots, j _ M \rbrace$ 无偏估计分母中的全库负样本求和项 $Z _ {\text{neg}}(u)$ 。在全库求和的每一项中乘上单次采样分布 $p(j)$ 再除以 $p(j)$ ，将其改写为关于分布 $p$ 的数学期望，并用当前批次 $M$ 个采样点的蒙特卡洛均值近似：
 
 $$
-Z_{\text{neg}}(u) = \sum_{j \in \mathcal{V} \setminus \{i\}} p(j) \cdot \frac{\exp(s(u, j))}{p(j)} = \mathbb{E}_{j \sim p}\left[ \frac{\exp(s(u, j))}{p(j)} \right] \approx \frac{1}{M} \sum_{m=1}^{M} \frac{\exp(s(u, j_m))}{p(j_m)} = \sum_{m=1}^{M} \frac{\exp(s(u, j_m))}{M \cdot p(j_m)}
+Z_{\text{neg}}(u) = \sum_{j \in \mathcal{V} \setminus \lbrace i\rbrace } p(j) \cdot \frac{\exp(s(u, j))}{p(j)} = \mathbb{E}_{j \sim p}\left[ \frac{\exp(s(u, j))}{p(j)} \right] \approx \frac{1}{M} \sum_{m=1}^{M} \frac{\exp(s(u, j_m))}{p(j_m)} = \sum_{m=1}^{M} \frac{\exp(s(u, j_m))}{M \cdot p(j_m)}
 $$
 
 令 $Q(j) \triangleq M \cdot p(j)$ 。当 $p(j) \ll 1$ 时，由 $1 - (1 - p(j))^M \approx M \cdot p(j)$ 可知， $Q(j)$ 的物理含义恰好是**物品** $j$ **在当前 Batch 负样本集中被采样命中的概率（或期望频次）**。将分母 $Q(j _ m)$ 移入指数内部：
@@ -163,7 +163,7 @@ $$
 在实际训练代码中，为了保证分子分母尺度对称，标准做法是对**正样本** $i$ **与批内所有负样本** $j \in \mathcal{S} _ {\text{neg}}$ **统一减去各自的** $\ln Q(\cdot)$ ：
 
 $$
-s^{\text{corr}}(u, k) = \frac{\langle \mathbf{u}, \mathbf{v}_k \rangle}{\tau} - \ln Q(k), \quad \forall k \in \{i\} \cup \mathcal{S}_{\text{neg}}
+s^{\text{corr}}(u, k) = \frac{\langle \mathbf{u}, \mathbf{v}_k \rangle}{\tau} - \ln Q(k), \quad \forall k \in \lbrace i\rbrace \cup \mathcal{S}_{\text{neg}}
 $$
 
 我们可以从**最优解不动点**直接验证这一做法的无偏性：在给定采样候选集内，物品 $k$ 作为正样本出现的真实后验权重正比于 $P _ {\text{true}}(k \mid u)$ ，作为负样本混入的权重正比于 $Q(k)$ 。当交叉熵损失训练至全局最优时，送入 Softmax 的修正打分 $s^{\text{corr}}(u, k)$ 精确收敛于两者的对数几率比（相差仅与用户相关的常数 $C _ u$ ）：
@@ -276,7 +276,7 @@ $$
 2. **加权聚合与 `Squash` 非线性压缩**：按权重聚合变换后的行为向量，并将模长压缩至 $[0, 1)$ 区间（方向编码兴趣语义，模长代表该兴趣显著程度）：
 
 $$
-\mathbf{z}_j = \sum_{i \in \mathcal{I}_u} w_{ij} \mathbf{S} \mathbf{e}_i, \quad \mathbf{u}_j = \text{Squash}(\mathbf{z}_j) = \frac{\|\mathbf{z}_j\|_2^2}{1 + \|\mathbf{z}_j\|_2^2} \frac{\mathbf{z}_j}{\|\mathbf{z}_j\|_2}
+\mathbf{z}_j = \sum_{i \in \mathcal{I}_u} w_{ij} \mathbf{S} \mathbf{e}_i, \quad \mathbf{u}_j = \text{Squash}(\mathbf{z}_j) = \frac{\Vert \mathbf{z}_j\Vert _2^2}{1 + \Vert \mathbf{z}_j\Vert _2^2} \frac{\mathbf{z}_j}{\Vert \mathbf{z}_j\Vert _2}
 $$
 
 3. **一致性更新路由先验**：利用新胶囊与各行为的一致性内积强化同类归属（ $b _ {ij} \leftarrow b _ {ij} + \mathbf{u} _ j^\top \mathbf{S} \mathbf{e} _ i$ ）。经 3 轮迭代，显卡与键盘自动聚入胶囊 $\mathbf{u} _ 1$ ，绘本与餐椅自动聚入胶囊 $\mathbf{u} _ 2$ 。

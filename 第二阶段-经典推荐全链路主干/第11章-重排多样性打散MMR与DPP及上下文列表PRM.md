@@ -143,7 +143,7 @@ $$
    已选集合为空，无多样性惩罚项，直接选取精排分最高的物品：
 
 $$
-i^{\ast } = \arg\max_{i \in \{i_1, i_2, i_3, i_4\}} (0.6 \times r_i) = i_1 \quad (r_1 = 0.90)
+i^{\ast } = \arg\max_{i \in \lbrace i_1, i_2, i_3, i_4\rbrace } (0.6 \times r_i) = i_1 \quad (r_1 = 0.90)
 $$
 
    此时已选有序列表更新为 $\mathcal{S} = [i _ 1]$ ，剩余待选集为 $\lbrace i _ 2, i _ 3, i _ 4 \rbrace$ 。
@@ -171,12 +171,12 @@ $$
 
 用一个三维向量空间里的极简几何反例，就能一眼看穿 `MMR` 的视野盲区：
 假设三维正交基 $\mathbf{e} _ 1, \mathbf{e} _ 2, \mathbf{e} _ 3$ 分别代表科幻、动作与悬疑纪录三个独立内容维度。当前已选列表里已经有了两部电影 $\mathcal{S} = \lbrace a, b \rbrace$ ，其中 $a$ 是纯科幻片 $\mathbf{v} _ a = [1, 0, 0]^\top$ ， $b$ 是纯动作片 $\mathbf{v} _ b = [0, 1, 0]^\top$ （两者完全正交， $\text{sim}(a, b) = 0$ ）。现在有两个精排质量分完全相同的待选电影 $c$ 和 $d$ 争夺第 3 个坑位：
-- **候选** $c$ **（科幻动作合拍片）**：它的特征向量恰好落在 $a$ 与 $b$ 张成的平面角平分线上，即 $\mathbf{v} _ c = \big[\frac{\sqrt{2}}{2}, \; \frac{\sqrt{2}}{2}, \; 0\big]^\top$ 。从集合信息量来看， $c$ 的所有元素都已经由已选的 $\lbrace a, b \rbrace$ 线性组合 100% 覆盖了（三个向量共面线性相关，没有开拓任何新兴趣维度）；
-- **候选** $d$ **（带科幻元素的悬疑纪录片）**：它的特征向量为 $\mathbf{v} _ d = \big[\frac{\sqrt{2}}{2}, \; 0, \; \frac{\sqrt{2}}{2}\big]^\top$ ，虽然和科幻片 $a$ 有一半重叠，但它有高达 $\frac{\sqrt{2}}{2}$ 的分量垂直伸向了全新的第三维悬疑纪录空间！
+- **候选** $c$ **（科幻动作合拍片）**：它的特征向量恰好落在 $a$ 与 $b$ 张成的平面角平分线上，即 $\mathbf{v} _ c = \big[\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}, 0\big]^\top$ 。从集合信息量来看， $c$ 的所有元素都已经由已选的 $\lbrace a, b \rbrace$ 线性组合 100% 覆盖了（三个向量共面线性相关，没有开拓任何新兴趣维度）；
+- **候选** $d$ **（带科幻元素的悬疑纪录片）**：它的特征向量为 $\mathbf{v} _ d = \big[\frac{\sqrt{2}}{2}, 0, \frac{\sqrt{2}}{2}\big]^\top$ ，虽然和科幻片 $a$ 有一半重叠，但它有高达 $\frac{\sqrt{2}}{2}$ 的分量垂直伸向了全新的第三维悬疑纪录空间！
 
 现在看 `MMR` 会如何给 $c$ 和 $d$ 计算多样性惩罚：
-- 候选 $c$ 的最大相似度： $\max\big(\mathbf{v} _ c^\top \mathbf{v} _ a, \; \mathbf{v} _ c^\top \mathbf{v} _ b\big) = \max(0.707, \; 0.707) = \mathbf{0.707}$ ；
-- 候选 $d$ 的最大相似度： $\max\big(\mathbf{v} _ d^\top \mathbf{v} _ a, \; \mathbf{v} _ d^\top \mathbf{v} _ b\big) = \max(0.707, \; 0.000) = \mathbf{0.707}$ ！
+- 候选 $c$ 的最大相似度： $\max\big(\mathbf{v} _ c^\top \mathbf{v} _ a, \mathbf{v} _ c^\top \mathbf{v} _ b\big) = \max(0.707, 0.707) = \mathbf{0.707}$ ；
+- 候选 $d$ 的最大相似度： $\max\big(\mathbf{v} _ d^\top \mathbf{v} _ a, \mathbf{v} _ d^\top \mathbf{v} _ b\big) = \max(0.707, 0.000) = \mathbf{0.707}$ ！
 
 荒诞的结果出现了：**在 `MMR` 眼里，完全共面冗余、零信息增量的** $c$ **与开拓了全新第三维兴趣空间的** $d$ **竟然毫无区别！** 因为 $\max$ 只盯着相似度最高的那一个邻居（0.707），把第二个邻居贡献的另一半重叠（ $c$ 与 $b$ 的 0.707）直接丢弃无视了。如果我们把 $\max$ 硬改成求和或求均值 $\frac{1}{|\mathcal{S}|}\sum _ {j \in \mathcal{S}} \text{sim}(i, j)$ 呢？那又会掉进另一个坑里：一旦列表里选了 4 个完全异质的商品，第 5 个商品哪怕和第 1 个商品是 100% 一模一样的复制品，它的平均相似度也会被另外 3 个正交商品稀释到 $1.0 / 4 = 0.25$ 而蒙混过关！
 
@@ -216,7 +216,7 @@ $$
 在 `DPP` 模型中，从候选池 $\mathcal{R}$ 中选中任意长度为 $K$ 的物品子集 $\mathcal{S} \subseteq \mathcal{R}$ 作为曝光列表的概率，正比于核矩阵 $\mathbf{L}$ 在子集 $\mathcal{S}$ 对应行与列上切出的 $K \times K$ 主子矩阵 $\mathbf{L} _ {\mathcal{S}}$ 的**行列式**：
 
 $$
-P(\mathcal{S}) \propto \det(\mathbf{L}_{\mathcal{S}}), \qquad \mathcal{S}^{\ast } = \arg\max_{\mathcal{S} \subseteq \mathcal{R}, \; |\mathcal{S}| = K} \det(\mathbf{L}_{\mathcal{S}})
+P(\mathcal{S}) \propto \det(\mathbf{L}_{\mathcal{S}}), \qquad \mathcal{S}^{\ast } = \arg\max_{\mathcal{S} \subseteq \mathcal{R}, |\mathcal{S}| = K} \det(\mathbf{L}_{\mathcal{S}})
 $$
 
 #### 2. 几何直觉破译：为什么核矩阵行列式等于平行多面体体积的平方？
@@ -226,7 +226,7 @@ $$
 让我们调动线性代数中最核心的几何性质：设子集 $\mathcal{S} = \lbrace i _ 1, \dots, i _ K \rbrace$ 对应的 $K$ 个列向量构成子矩阵 $\mathbf{B} _ {\mathcal{S}} = [\mathbf{b} _ {i _ 1}, \dots, \mathbf{b} _ {i _ K}] \in \mathbb{R}^{D \times K}$ ，显然 $\mathbf{L} _ {\mathcal{S}} = \mathbf{B} _ {\mathcal{S}}^\top \mathbf{B} _ {\mathcal{S}}$ 。由线性代数柯西—比内定理（当空间维数 $D = K$ 时即为大家耳熟能详的 $\det(\mathbf{B}^\top \mathbf{B}) = \det(\mathbf{B}^\top)\det(\mathbf{B}) = (\det \mathbf{B})^2$ ，其中 $|\det \mathbf{B}|$ 正是列向量组张成平行多面体的有向体积），**格拉姆子矩阵的行列式严格等于这** $K$ **个质量加权向量** $\lbrace r _ i \mathbf{v} _ i \rbrace _ {i \in \mathcal{S}}$ **在高维空间中所张成的** $K$ **维平行多面体体积的平方**：
 
 $$
-\det(\mathbf{L}_{\mathcal{S}}) = \det\big(\mathbf{B}_{\mathcal{S}}^\top \mathbf{B}_{\mathcal{S}}\big) = \text{Vol}^2\Big( \big\{ r_i \mathbf{v}_i \big\}_{i \in \mathcal{S}} \Big)
+\det(\mathbf{L}_{\mathcal{S}}) = \det\big(\mathbf{B}_{\mathcal{S}}^\top \mathbf{B}_{\mathcal{S}}\big) = \text{Vol}^2\Big( \big\lbrace r_i \mathbf{v}_i \big\rbrace _{i \in \mathcal{S}} \Big)
 $$
 
 对照图 11-1 的左右两幅几何图像，一切数学奥秘豁然开朗——想让一组向量在空间中撑出的平行多面体体积尽可能庞大，物理上必须同时满足两条铁律：
@@ -260,34 +260,34 @@ $$
 - 若按精排原序选同质组合 $\mathcal{S} _ A = \lbrace 1, 2 \rbrace$ ：
   $L _ {11} = 0.90^2 = 0.8100$ ， $L _ {22} = 0.85^2 = 0.7225$ ，交叉项 $L _ {12} = L _ {21} = 0.90 \times 0.85 \times 0.95 = 0.72675$ ：
 
-$$
-\det\big(\mathbf{L}_{\{1, 2\}}\big) = \det \begin{bmatrix} 0.8100 & 0.72675 \\ 0.72675 & 0.7225 \end{bmatrix} = 0.8100 \times 0.7225 - 0.72675^2 = 0.585225 - 0.528166 \approx \mathbf{0.0571}
-$$
+```math
+\det\big(\mathbf{L}_{\lbrace 1, 2\rbrace }\big) = \det \begin{bmatrix} 0.8100 & 0.72675 \\ 0.72675 & 0.7225 \end{bmatrix} = 0.8100 \times 0.7225 - 0.72675^2 = 0.585225 - 0.528166 \approx \mathbf{0.0571}
+```
 
   （用平面几何平行四边形面积平方公式 $A^2 = r _ 1^2 r _ 2^2 \sin^2\theta _ {12} = r _ 1^2 r _ 2^2 (1 - S _ {12}^2) = 0.585225 \times (1 - 0.9025) = \mathbf{0.0571}$ 核验，分毫不差！）
 
 - 若选异质互补组合 $\mathcal{S} _ B = \lbrace 1, 3 \rbrace$ ：
   $L _ {11} = 0.8100$ ， $L _ {33} = 0.75^2 = 0.5625$ ，交叉项 $L _ {13} = L _ {31} = 0.90 \times 0.75 \times 0.10 = 0.0675$ ：
 
-$$
-\det\big(\mathbf{L}_{\{1, 3\}}\big) = \det \begin{bmatrix} 0.8100 & 0.0675 \\ 0.0675 & 0.5625 \end{bmatrix} = 0.8100 \times 0.5625 - 0.0675^2 = 0.455625 - 0.004556 \approx \mathbf{0.4511}
-$$
+```math
+\det\big(\mathbf{L}_{\lbrace 1, 3\rbrace }\big) = \det \begin{bmatrix} 0.8100 & 0.0675 \\ 0.0675 & 0.5625 \end{bmatrix} = 0.8100 \times 0.5625 - 0.0675^2 = 0.455625 - 0.004556 \approx \mathbf{0.4511}
+```
 
 对比一目了然：尽管音箱的单品分（0.75）比银色同款耳机（0.85）低了一截，但正交组合 $\lbrace 1, 3 \rbrace$ 的空间体积平方（**0.4511**）竟是同质组合 $\lbrace 1, 2 \rbrace$ （**0.0571**）的 **近 8 倍**！
 
 **第二步：在线算力瓶颈与 Hulu Cholesky 增量分解加速原理**：
 从 $N$ 个候选中精确找出行列式最大的 $K$ 元子集是一个 **NP-Hard** 组合难题。所幸对数行列式函数 $f(\mathcal{S}) = \ln \det(\mathbf{L} _ {\mathcal{S}})$ 具备优良的**次模性（Submodularity，即边际收益随集合扩大单调递减）**，每一步挑选令对数行列式边际增量 $\ln \det(\mathbf{L} _ {\mathcal{Y} _ g \cup \lbrace i \rbrace}) - \ln \det(\mathbf{L} _ {\mathcal{Y} _ g})$ 最大的候选入列，就能取得极高质量的近似最优解。
 
-然而，若在第 $k$ 步对剩余 $(N - k)$ 个候选逐一从头做高斯消元算 $(k+1) \times (k+1)$ 矩阵行列式（单次 $\mathcal{O}(k^3)$ ），选满 $K$ 个物品的总复杂度高达 $\mathcal{O}(N K^4)$ ，线上耗时远超 `5ms` 预算。Hulu 团队巧妙利用半正定矩阵的 **Cholesky 下三角分解** 破除了这一算力枷锁：假设当前已选集合 $\mathcal{Y} _ g$ 的核子矩阵已分解为 $\mathbf{L} _ {\mathcal{Y} _ g} = \mathbf{V}\mathbf{V}^\top$ （ $\mathbf{V}$ 为可逆下三角矩阵），当试探加入新候选 $i$ 时，增广核矩阵的 Cholesky 分解无需重算 $\mathbf{V}$ ，只需在底部追加一行 $[\mathbf{c} _ i, \; d _ i]$ ：
+然而，若在第 $k$ 步对剩余 $(N - k)$ 个候选逐一从头做高斯消元算 $(k+1) \times (k+1)$ 矩阵行列式（单次 $\mathcal{O}(k^3)$ ），选满 $K$ 个物品的总复杂度高达 $\mathcal{O}(N K^4)$ ，线上耗时远超 `5ms` 预算。Hulu 团队巧妙利用半正定矩阵的 **Cholesky 下三角分解** 破除了这一算力枷锁：假设当前已选集合 $\mathcal{Y} _ g$ 的核子矩阵已分解为 $\mathbf{L} _ {\mathcal{Y} _ g} = \mathbf{V}\mathbf{V}^\top$ （ $\mathbf{V}$ 为可逆下三角矩阵），当试探加入新候选 $i$ 时，增广核矩阵的 Cholesky 分解无需重算 $\mathbf{V}$ ，只需在底部追加一行 $[\mathbf{c} _ i, d _ i]$ ：
 
-$$
-\mathbf{L}_{\mathcal{Y}_g \cup \{i\}} = \begin{bmatrix} \mathbf{L}_{\mathcal{Y}_g} & \mathbf{L}_{\mathcal{Y}_g, i} \\ \mathbf{L}_{i, \mathcal{Y}_g} & \mathbf{L}_{ii} \end{bmatrix} = \begin{bmatrix} \mathbf{V} & \mathbf{0} \\ \mathbf{c}_i & d_i \end{bmatrix} \begin{bmatrix} \mathbf{V} & \mathbf{0} \\ \mathbf{c}_i & d_i \end{bmatrix}^\top = \begin{bmatrix} \mathbf{V}\mathbf{V}^\top & \mathbf{V}\mathbf{c}_i^\top \\ \mathbf{c}_i\mathbf{V}^\top & \|\mathbf{c}_i\|_2^2 + d_i^2 \end{bmatrix}
-$$
+```math
+\mathbf{L}_{\mathcal{Y}_g \cup \lbrace i\rbrace } = \begin{bmatrix} \mathbf{L}_{\mathcal{Y}_g} & \mathbf{L}_{\mathcal{Y}_g, i} \\ \mathbf{L}_{i, \mathcal{Y}_g} & \mathbf{L}_{ii} \end{bmatrix} = \begin{bmatrix} \mathbf{V} & \mathbf{0} \\ \mathbf{c}_i & d_i \end{bmatrix} \begin{bmatrix} \mathbf{V} & \mathbf{0} \\ \mathbf{c}_i & d_i \end{bmatrix}^\top = \begin{bmatrix} \mathbf{V}\mathbf{V}^\top & \mathbf{V}\mathbf{c}_i^\top \\ \mathbf{c}_i\mathbf{V}^\top & \Vert \mathbf{c}_i\Vert _2^2 + d_i^2 \end{bmatrix}
+```
 
 由于分块下三角矩阵的行列式等于对角块行列式之积，两边取行列式立得：
 
 $$
-\det\big(\mathbf{L}_{\mathcal{Y}_g \cup \{i\}}\big) = \big(\det(\mathbf{V}) \cdot d_i\big)^2 = \det\big(\mathbf{L}_{\mathcal{Y}_g}\big) \cdot d_i^2 \implies \ln \det\big(\mathbf{L}_{\mathcal{Y}_g \cup \{i\}}\big) - \ln \det\big(\mathbf{L}_{\mathcal{Y}_g}\big) = \ln(d_i^2)
+\det\big(\mathbf{L}_{\mathcal{Y}_g \cup \lbrace i\rbrace }\big) = \big(\det(\mathbf{V}) \cdot d_i\big)^2 = \det\big(\mathbf{L}_{\mathcal{Y}_g}\big) \cdot d_i^2 \implies \ln \det\big(\mathbf{L}_{\mathcal{Y}_g \cup \lbrace i\rbrace }\big) - \ln \det\big(\mathbf{L}_{\mathcal{Y}_g}\big) = \ln(d_i^2)
 $$
 
 看！复杂的矩阵行列式差值直接坍缩成了一个标量 $\ln(d _ i^2)$ ！它的物理意义极其直白： $\mathbf{c} _ i$ 是候选向量 $\mathbf{b} _ i$ 在已选子空间上的投影坐标，而 $d _ i^2 = \mathbf{L} _ {ii} - \Vert \mathbf{c} _ i\Vert _ 2^2$ **恰好就是** $\mathbf{b} _ i$ **扣除已选子空间投影后，垂直伸向全新维度的正交残余垂高的平方**（高维体积平方 $=$ 底体积平方 $\det(\mathbf{L} _ {\mathcal{Y} _ g}) \times$ 新垂高平方 $d _ i^2$ ）！
@@ -295,11 +295,11 @@ $$
 更妙的是，每当本轮选定 $d _ {j^{\ast}}^2$ 最大的胜出物品 $j^{\ast}$ 加入 $\mathcal{Y} _ g$ 后，其余所有未选候选 $i$ 的投影分量与残余垂高平方只需一行 $\mathcal{O}(k)$ 标量运算即可原地增量递推：
 
 $$
-e_i = \frac{\mathbf{L}_{j^{\ast }, i} - \langle \mathbf{c}_{j^\ast }, \mathbf{c}_i \rangle}{d_{j^\ast }}, \qquad \mathbf{c}_i \leftarrow [\mathbf{c}_i, \; e_i], \qquad d_i^2 \leftarrow d_i^2 - e_i^2
+e_i = \frac{\mathbf{L}_{j^{\ast }, i} - \langle \mathbf{c}_{j^\ast }, \mathbf{c}_i \rangle}{d_{j^\ast }}, \qquad \mathbf{c}_i \leftarrow [\mathbf{c}_i, e_i], \qquad d_i^2 \leftarrow d_i^2 - e_i^2
 $$
 
 我们拿上面 $\lbrace 1, 2, 3 \rbrace$ 的数字立刻验算一步：
-- 初始化时 $\mathbf{c} _ i$ 为空， $d _ 1^2 = 0.8100, \; d _ 2^2 = 0.7225, \; d _ 3^2 = 0.5625$ ，直接挑出最大者 $j^{\ast} = 1$ （开方得 $d _ 1 = 0.90$ ）；
+- 初始化时 $\mathbf{c} _ i$ 为空， $d _ 1^2 = 0.8100, d _ 2^2 = 0.7225, d _ 3^2 = 0.5625$ ，直接挑出最大者 $j^{\ast} = 1$ （开方得 $d _ 1 = 0.90$ ）；
 - 原地更新候选 2： $e _ 2 = L _ {12} / d _ 1 = 0.72675 / 0.90 = 0.8075$ ，残余垂高平方 $d _ 2^2 \leftarrow 0.7225 - 0.8075^2 = \mathbf{0.07044}$ （注意 $d _ 1^2 \times d _ 2^2 = 0.81 \times 0.07044 = \mathbf{0.0571}$ ，与二阶行列式分毫不差！）；
 - 原地更新候选 3： $e _ 3 = L _ {13} / d _ 1 = 0.0675 / 0.90 = 0.0750$ ，残余垂高平方 $d _ 3^2 \leftarrow 0.5625 - 0.0750^2 = \mathbf{0.55688}$ （同样 $0.81 \times 0.55688 = \mathbf{0.4511}$ ！）；
 - 第 2 轮直接比较 $d _ 3^2(0.5569) > d _ 2^2(0.0704)$ ，零行列式开销瞬间锁定候选 3！
@@ -341,7 +341,7 @@ $$
 对于精排送来的初始有序列表 $\mathcal{S} = [i _ 1, i _ 2, \dots, i _ N]$ 中的第 $j$ 个候选商品（ $j \in \lbrace 1, \dots, N \rbrace$ ），`PRM` 的输入层将其初始表示构造为三项核心信息的融合：
 
 $$
-\mathbf{e}_j^{(0)} = \mathbf{W}^E \big[ \mathbf{x}_j \;\|\; \mathbf{pv}_j \big] + \mathbf{b}^E + \mathbf{pe}_j, \qquad \mathbf{E}^{(0)} = \big[ \mathbf{e}_1^{(0)}, \mathbf{e}_2^{(0)}, \dots, \mathbf{e}_N^{(0)} \big]^\top \in \mathbb{R}^{N \times d_{\text{model}}}
+\mathbf{e}_j^{(0)} = \mathbf{W}^E \big[ \mathbf{x}_j \text{ } \Vert \text{ } \mathbf{pv}_j \big] + \mathbf{b}^E + \mathbf{pe}_j, \qquad \mathbf{E}^{(0)} = \big[ \mathbf{e}_1^{(0)}, \mathbf{e}_2^{(0)}, \dots, \mathbf{e}_N^{(0)} \big]^\top \in \mathbb{R}^{N \times d_{\text{model}}}
 $$
 
 这里的每一块积木都精准对应着一个不可替代的物理职能：
@@ -359,7 +359,7 @@ $$
 $$
 
 $$
-\text{head}_h = \text{Attention}\big(\mathbf{E}\mathbf{W}_h^Q, \; \mathbf{E}\mathbf{W}_h^K, \; \mathbf{E}\mathbf{W}_h^V\big), \qquad \text{MultiHead}(\mathbf{E}) = \text{Concat}(\text{head}_1, \dots, \text{head}_H)\mathbf{W}^O
+\text{head}_h = \text{Attention}\big(\mathbf{E}\mathbf{W}_h^Q, \mathbf{E}\mathbf{W}_h^K, \mathbf{E}\mathbf{W}_h^V\big), \qquad \text{MultiHead}(\mathbf{E}) = \text{Concat}(\text{head}_1, \dots, \text{head}_H)\mathbf{W}^O
 $$
 
 每层多头自注意力输出后，依次经过残差连接、层归一化（`LayerNorm`）以及两层逐位置前馈网络 $\text{FFN}(\mathbf{z}) = \max(0, \mathbf{z}\mathbf{W} _ 1 + \mathbf{b} _ 1)\mathbf{W} _ 2 + \mathbf{b} _ 2$ ，最终在第 $N _ x$ 层顶部输出融合了整页 30 个商品全局上下文环境的高阶表征 $\mathbf{F}^{(N _ x)} = [\mathbf{f} _ 1, \mathbf{f} _ 2, \dots, \mathbf{f} _ N]^\top$ 。
@@ -385,7 +385,7 @@ $$
 - 排在第 3 位的 ¥2999 性价比机 $i _ 3$ 同时接收到来自 $i _ 1, i _ 2$ 两台八千元高价机的锚点衬托增益 $\Delta s _ 3 = +0.32$ ，重排 Logit 跃升至 $s _ 3 = 1.60 + 0.32 = \mathbf{1.92}$ ；
 - 榜首 $i _ 1$ 在首名位置编码 $\mathbf{pe} _ 1$ 的加持下稳坐钓鱼台，仅受轻微注意力分流 $\Delta s _ 1 = -0.02$ ，得 $s _ 1 = \mathbf{1.98}$ 。
 
-送入列表级 Softmax 归一化： $\exp(1.98) \approx 7.24, \; \exp(1.05) \approx 2.86, \; \exp(1.92) \approx 6.82$ （分母总和 16.92），最终输出重排分布 $\hat{\mathbf{p}} = [\mathbf{0.428}, \; \mathbf{0.169}, \; \mathbf{0.403}]$ 。按 $\hat{p} _ j$ 降序取前 2 名曝光，原本同款刷屏的 $[i _ 1, i _ 2]$ 在 **`2 ~ 3ms`** 的一次矩阵前向推理中，便被精准重排为高端锚点与高性价比爆款同台辉映的 $[i _ 1, i _ 3]$ ！
+送入列表级 Softmax 归一化： $\exp(1.98) \approx 7.24, \exp(1.05) \approx 2.86, \exp(1.92) \approx 6.82$ （分母总和 16.92），最终输出重排分布 $\hat{\mathbf{p}} = [\mathbf{0.428}, \mathbf{0.169}, \mathbf{0.403}]$ 。按 $\hat{p} _ j$ 降序取前 2 名曝光，原本同款刷屏的 $[i _ 1, i _ 2]$ 在 **`2 ~ 3ms`** 的一次矩阵前向推理中，便被精准重排为高端锚点与高性价比爆款同台辉映的 $[i _ 1, i _ 3]$ ！
 
 ### 11.3.2 破局重排顺序悖论：列表生成与评估闭环（`PRS` / `PIER` / `Seq2Slate`）
 
@@ -439,7 +439,7 @@ $$
    - 评估器在真实曝光序列上下文下，同时聚合前向（上方已滑过商品的铺垫与价格锚点）与后向（同屏下方可见商品的对比分流）交互信息，逐坑位精准预估该特定排列下的条件点击率、停留时长与转化价值 $\hat{p} _ k(\pi^{(m)} \mid u)$ ，汇总计算整页总期望收益（List Reward）并挑出冠军排列 $\pi^{\ast}$ ：
 
 $$
-\text{LR}\big(\pi^{(m)}\big) = \sum_{k=1}^{K} w_k \cdot \hat{p}_k\big(\pi^{(m)} \mid u\big), \qquad \pi^{\ast } = \arg\max_{m \in \{1, 2, \dots, M\}} \text{LR}\big(\pi^{(m)}\big)
+\text{LR}\big(\pi^{(m)}\big) = \sum_{k=1}^{K} w_k \cdot \hat{p}_k\big(\pi^{(m)} \mid u\big), \qquad \pi^{\ast } = \arg\max_{m \in \lbrace 1, 2, \dots, M\rbrace } \text{LR}\big(\pi^{(m)}\big)
 $$
 
    从在线算力账本看：把 $M = 20$ 条长度仅为 $K = 10$ 的短序列拼成一个 `[Batch = 20, SeqLen = 10, Dim = 128]` 的紧凑张量，在现代 GPU 或多核 CPU 上做一次并行前向传播仅需 **`2 ~ 3ms`**！至此，工业重排系统在不突破 `5 ~ 10ms` 延迟红线的前提下，真正完成了从单点打分到全排列组合生成与真实列表价值评估的闭环跨越。
@@ -479,14 +479,14 @@ $$
 
 ### 第 1 题：【笔试手算与工程排障】手算 `MMR` 贪心重排 Top-3 序列，并剖析线上量纲失配事故
 
-设有 4 个待重排的短视频候选 $\lbrace v _ 1, v _ 2, v _ 3, v _ 4 \rbrace$ ，已完成归一化的精排质量分分别为 $r _ 1 = 0.80, \; r _ 2 = 0.75, \; r _ 3 = 0.70, \; r _ 4 = 0.65$ 。候选两两之间的内容余弦相似度满足： $\text{sim}(1,2) = 0.80, \; \text{sim}(1,3) = 0.40, \; \text{sim}(1,4) = 0.10, \; \text{sim}(2,3) = 0.50, \; \text{sim}(2,4) = 0.20, \; \text{sim}(3,4) = 0.60$ 。
+设有 4 个待重排的短视频候选 $\lbrace v _ 1, v _ 2, v _ 3, v _ 4 \rbrace$ ，已完成归一化的精排质量分分别为 $r _ 1 = 0.80, r _ 2 = 0.75, r _ 3 = 0.70, r _ 4 = 0.65$ 。候选两两之间的内容余弦相似度满足： $\text{sim}(1,2) = 0.80, \text{ sim}(1,3) = 0.40, \text{ sim}(1,4) = 0.10, \text{ sim}(2,3) = 0.50, \text{ sim}(2,4) = 0.20, \text{ sim}(3,4) = 0.60$ 。
 1. 取权衡系数 $\lambda = 0.5$ ，请逐步手算 `MMR` 贪心选出的 **Top-3** 有序列表；
 2. **面试官工程追问**：某实习生上线 `MMR`（ $\lambda = 0.5$ ）时，直接把精排输出的原始预估点击率 `pCTR`（范围约 0.01～0.08 ）作为 $r _ i$ ，把双塔物品向量的余弦相似度（范围约 0.40～0.90 ）作为 $\text{sim}(i, j)$ 代入公式，上线后第 2～10 位的点击率暴跌了 `-25%`！请解释事故原因并给出稳健的工程修复方案。
 
 <details>
 <summary>💡 点击展开详细解析与面试得分要点</summary>
 
-**第一问：完整手算推导（** $\lambda = 0.5, \; 1 - \lambda = 0.5$ ）
+**第一问：完整手算推导（** $\lambda = 0.5, 1 - \lambda = 0.5$ ）
 
 1. **第 1 轮（初始已选集** $\mathcal{S} = \emptyset$ ）：
    无惩罚项，直接选取精排分最高的候选 $v _ 1$ （ $r _ 1 = 0.80$ ），更新 $\mathcal{S} = [v _ 1]$ ，剩余候选为 $\lbrace v _ 2, v _ 3, v _ 4 \rbrace$ 。
@@ -517,9 +517,9 @@ $$
 ### 第 2 题：【笔试手算与几何证明】手算 2 × 2 与共面 3 × 3 `DPP` 核矩阵行列式，并用几何体积解释其相对 `MMR` 的升维优势
 
 在二维语义平面 $\mathbb{R}^2$ 中有 3 个候选商品：
-- 商品 $A$ ：精排质量分 $r _ A = 1.0$ ，单位语义向量 $\mathbf{v} _ A = [1.0, \; 0.0]^\top$ ；
-- 商品 $B$ ：精排质量分 $r _ B = 0.8$ ，单位语义向量 $\mathbf{v} _ B = [0.8, \; 0.6]^\top$ （注： $0.8^2 + 0.6^2 = 1$ ）；
-- 商品 $C$ ：精排质量分 $r _ C = 0.8$ ，单位语义向量 $\mathbf{v} _ C = [0.0, \; 1.0]^\top$ 。
+- 商品 $A$ ：精排质量分 $r _ A = 1.0$ ，单位语义向量 $\mathbf{v} _ A = [1.0, 0.0]^\top$ ；
+- 商品 $B$ ：精排质量分 $r _ B = 0.8$ ，单位语义向量 $\mathbf{v} _ B = [0.8, 0.6]^\top$ （注： $0.8^2 + 0.6^2 = 1$ ）；
+- 商品 $C$ ：精排质量分 $r _ C = 0.8$ ，单位语义向量 $\mathbf{v} _ C = [0.0, 1.0]^\top$ 。
 
 请完成以下推导与计算：
 1. 分别写出子集 $\lbrace A, B \rbrace$ 与 $\lbrace A, C \rbrace$ 对应的 $2 \times 2$ `DPP` 核子矩阵 $\mathbf{L} _ {\lbrace A,B \rbrace}$ 、 $\mathbf{L} _ {\lbrace A,C \rbrace}$ 并手算其行列式，同时用平面几何平行四边形面积公式验证计算结果；
@@ -536,13 +536,13 @@ $$
    - $L _ {AA} = r _ A^2 = 1.00$ ， $L _ {BB} = r _ B^2 = 0.64$ ， $L _ {AB} = L _ {BA} = 1.0 \times 0.8 \times 0.8 = 0.64$ ；
    - 核子矩阵与行列式为：
 
-$\displaystyle L _ {AA} = 1.00,\; L _ {BB} = 0.64,\; L _ {AB} = 0.64 \implies \det\big(\mathbf{L} _ {\lbrace A,B \rbrace}\big) = 1.00 \times 0.64 - 0.64^2 = 0.64 - 0.4096 = \mathbf{0.2304}$
+$\displaystyle L _ {AA} = 1.00, L _ {BB} = 0.64, L _ {AB} = 0.64 \implies \det\big(\mathbf{L} _ {\lbrace A,B \rbrace}\big) = 1.00 \times 0.64 - 0.64^2 = 0.64 - 0.4096 = \mathbf{0.2304}$
 
-   - **几何面积验证**：质量加权向量分别为 $\mathbf{b} _ A = [1.0, \; 0.0]^\top$ （底边长 1.0）与 $\mathbf{b} _ B = 0.8 \times [0.8, \; 0.6]^\top = [0.64, \; 0.48]^\top$ （相对于水平底边的垂直高恰好是纵坐标 $h = 0.48$ ！）。因此两者张成的平行四边形面积 $\text{Area} = \text{底} \times \text{高} = 1.0 \times 0.48 = 0.48$ ，面积的平方 $\text{Area}^2 = 0.48^2 = \mathbf{0.2304}$ ，与行列式毫厘不差！
+   - **几何面积验证**：质量加权向量分别为 $\mathbf{b} _ A = [1.0, 0.0]^\top$ （底边长 1.0）与 $\mathbf{b} _ B = 0.8 \times [0.8, 0.6]^\top = [0.64, 0.48]^\top$ （相对于水平底边的垂直高恰好是纵坐标 $h = 0.48$ ！）。因此两者张成的平行四边形面积 $\text{Area} = \text{底} \times \text{高} = 1.0 \times 0.48 = 0.48$ ，面积的平方 $\text{Area}^2 = 0.48^2 = \mathbf{0.2304}$ ，与行列式毫厘不差！
 
 2. **对正交子集** $\lbrace A, C \rbrace$ ：
    - 余弦相似度 $S _ {AC} = \mathbf{v} _ A^\top \mathbf{v} _ C = 0$ ；
-   - $\mathbf{L} _ {\lbrace A,C \rbrace} = \mathrm{diag}(1.00,\; 0.64) \implies \det\big(\mathbf{L} _ {\lbrace A,C \rbrace}\big) = 1.00 \times 0.64 - 0 = \mathbf{0.6400}$ （对应宽 1.0、高 0.8 的标准矩形面积平方 $0.8^2 = 0.6400 > 0.2304$ ，正交子集 $\lbrace A, C \rbrace$ 显著胜出）。
+   - $\mathbf{L} _ {\lbrace A,C \rbrace} = \mathrm{diag}(1.00, 0.64) \implies \det\big(\mathbf{L} _ {\lbrace A,C \rbrace}\big) = 1.00 \times 0.64 - 0 = \mathbf{0.6400}$ （对应宽 1.0、高 0.8 的标准矩形面积平方 $0.8^2 = 0.6400 > 0.2304$ ，正交子集 $\lbrace A, C \rbrace$ 显著胜出）。
 
 **第二问：三维视角看二维共面子集** $\lbrace A, B, C \rbrace$ **的行列式与高阶冗余捕获**
 - **几何体积秒断结果**： $\mathbf{b} _ A, \mathbf{b} _ B, \mathbf{b} _ C$ 全部位于同一个二维平面 $\mathbb{R}^2$ 内（三个二维向量必然线性相关共面！），它们在三维空间中张成的三维平行六面体沿第三维的高度为 0，**三维体积严格为 0**，因此无需展开即可断言 $\det(\mathbf{L} _ {\lbrace A,B,C \rbrace}) = \mathbf{0}$ ！
