@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520">
+  <defs>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Light Card Background (GitHub Light/Dark Mode Safe) -->
+  <rect x="2" y="2" width="936" height="516" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Top Header Banner -->
+  <rect x="22" y="18" width="896" height="58" rx="12" fill="#1E3A8A"/>
+  <text x="470" y="43" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全局 AUC 的辛普森悖论 vs 工业界黄金标准 GAUC</text>
+  <text x="470" y="64" text-anchor="middle" fill="#BFDBFE" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">模型在每位用户手机屏幕上全都排反了（真实体验 0 分），为何全站样本混排后 Global AUC 却高达 0.75？</text>
+
+  <!-- ==================== LEFT PANEL: Single-User GAUC View ==================== -->
+  <rect x="22" y="90" width="438" height="364" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+  <rect x="22" y="90" width="438" height="38" rx="10" fill="#EFF6FF"/>
+  <line x1="22" y1="128" x2="460" y2="128" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="241" y="114" text-anchor="middle" fill="#1E3A8A" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">视角一：单用户屏幕内部排序（GAUC 局部真相）</text>
+
+  <!-- User A Card -->
+  <rect x="38" y="140" width="406" height="122" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="52" y="161" fill="#1E3A8A" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户甲（宽容活跃型 · 刷 7 点 6，基准预估分整体偏高）</text>
+
+  <rect x="52" y="172" width="246" height="34" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="62" y="194" fill="#BE123C" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Top 1：未点击负样本 ×1  (打分 0.90)</text>
+
+  <rect x="52" y="214" width="246" height="34" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="62" y="236" fill="#0F766E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Top 2~7：点击正样本 ×6  (打分 0.80)</text>
+
+  <rect x="308" y="172" width="124" height="76" rx="8" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="370" y="195" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">正 0.80 &lt; 负 0.90</text>
+  <text x="370" y="216" text-anchor="middle" fill="#9F1239" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">内部 6 对全部排反</text>
+  <text x="370" y="238" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">AUC_甲 = 0.00</text>
+
+  <!-- User B Card -->
+  <rect x="38" y="274" width="406" height="122" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="52" y="295" fill="#334155" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户乙（挑剔低频型 · 刷 8 点 1，基准预估分整体偏低）</text>
+
+  <rect x="52" y="306" width="246" height="34" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="62" y="328" fill="#BE123C" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Top 1~7：未点击负样本 ×7 (打分 0.20)</text>
+
+  <rect x="52" y="348" width="246" height="34" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="62" y="370" fill="#0F766E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Top 8：点击正样本 ×1    (打分 0.10)</text>
+
+  <rect x="308" y="306" width="124" height="76" rx="8" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="370" y="329" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">正 0.10 &lt; 负 0.20</text>
+  <text x="370" y="350" text-anchor="middle" fill="#9F1239" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">内部 7 对全部排反</text>
+  <text x="370" y="372" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">AUC_乙 = 0.00</text>
+
+  <!-- Left Summary Bar -->
+  <rect x="38" y="406" width="406" height="36" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.4"/>
+  <text x="241" y="429" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">分组加权 GAUC = (7×0.00 + 8×0.00) / 15 = 0.00（真实零分）</text>
+
+  <!-- ==================== RIGHT PANEL: Global Pooled AUC View ==================== -->
+  <rect x="480" y="90" width="438" height="364" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <rect x="480" y="90" width="438" height="38" rx="10" fill="#FFFBEB"/>
+  <line x1="480" y1="128" x2="918" y2="128" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="699" y="114" text-anchor="middle" fill="#B45309" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">视角二：全站 15 条样本混排（Global AUC 虚假高分）</text>
+
+  <!-- Pooled Ranking Axis Box -->
+  <rect x="496" y="140" width="406" height="122" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="510" y="159" fill="#334155" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全站按预估分升序排座次（总正样本 M=7，总负样本 N=8）：</text>
+
+  <!-- Cross-user winning arc & badge -->
+  <path d="M 749 195 Q 700 168 653 195" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <rect x="622" y="164" width="156" height="19" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="700" y="177" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">跨人碾压：6×7 = 42 对判赢</text>
+
+  <!-- 4 Sorted Blocks -->
+  <rect x="508" y="198" width="90" height="54" rx="7" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+  <text x="553" y="215" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">0.10 (y=1)</text>
+  <text x="553" y="231" text-anchor="middle" fill="#0F766E" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">乙正 ×1</text>
+  <text x="553" y="246" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">rank = 1</text>
+
+  <rect x="606" y="198" width="90" height="54" rx="7" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="651" y="215" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">0.20 (y=0)</text>
+  <text x="651" y="231" text-anchor="middle" fill="#B45309" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">乙负 ×7</text>
+  <text x="651" y="246" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">rank = 2~8</text>
+
+  <rect x="704" y="198" width="90" height="54" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+  <text x="749" y="215" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">0.80 (y=1)</text>
+  <text x="749" y="231" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">甲正 ×6</text>
+  <text x="749" y="246" text-anchor="middle" fill="#78350F" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">rank = 9~14</text>
+
+  <rect x="802" y="198" width="90" height="54" rx="7" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="847" y="215" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">0.90 (y=0)</text>
+  <text x="847" y="231" text-anchor="middle" fill="#334155" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">甲负 ×1</text>
+  <text x="847" y="246" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">rank = 15</text>
+
+  <!-- 56 Pairs Ledger Box -->
+  <rect x="496" y="274" width="406" height="122" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="510" y="294" fill="#334155" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全站 M×N = 7×8 = 56 组正负配对胜负明细：</text>
+
+  <text x="512" y="314" fill="#475569" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 甲内部配对：甲正(0.80) vs 甲负(0.90)  →  6×1 = 6 对</text>
+  <text x="886" y="314" text-anchor="end" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">赢 0 对</text>
+
+  <text x="512" y="334" fill="#475569" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 乙内部配对：乙正(0.10) vs 乙负(0.20)  →  1×7 = 7 对</text>
+  <text x="886" y="334" text-anchor="end" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">赢 0 对</text>
+
+  <text x="512" y="354" fill="#475569" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 跨用户配对：乙正(0.10) vs 甲负(0.90)  →  1×1 = 1 对</text>
+  <text x="886" y="354" text-anchor="end" fill="#64748B" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">赢 0 对</text>
+
+  <rect x="506" y="363" width="386" height="24" rx="5" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+  <text x="512" y="379" fill="#92400E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 跨用户水分：甲正(0.80) vs 乙负(0.20)  →  6×7 = 42 对</text>
+  <text x="886" y="379" text-anchor="end" fill="#B45309" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">狂赢 42 对！</text>
+
+  <!-- Right Summary Bar -->
+  <rect x="496" y="406" width="406" height="36" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="699" y="429" text-anchor="middle" fill="#B45309" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全局混排 Global AUC = 42 / 56 = 0.75（跨人水分假象）</text>
+
+  <!-- Bottom Core Insight Footer -->
+  <rect x="22" y="466" width="896" height="38" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="470" y="490" text-anchor="middle" fill="#1E3A8A" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心铁律：用户甲的候选物品绝不会出现在用户乙的手机屏幕上！精排评估必须用按 user_id / session_id 分组的 GAUC 剥离跨人偏置。</text>
+</svg>

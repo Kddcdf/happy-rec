@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 不透明浅色圆角底板（兼容 GitHub 暗色/浅色主题） -->
+  <rect width="960" height="580" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 2. 顶部主副标题 -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F172A">工业级四条日志流实时拼接与 t₀ 特征快照防穿越流水线</text>
+    <text x="480" y="55" text-anchor="middle" font-size="12" fill="#475569">以全局复合主键 (request_id, item_id) 串联请求生命周期，死守「t₀ 打分瞬间落盘特征」与「客户端真实曝光过滤」两大红线</text>
+
+    <!-- ================= 上半区：正确工业实时流拼接路径 ================= -->
+    <rect x="24" y="72" width="912" height="338" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <rect x="40" y="84" width="308" height="24" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+    <text x="194" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">✓ 工业界标准实时流式拼接路径（零时间穿越）</text>
+
+    <!-- 卡片 1：t0 服务端下发与特征快照 -->
+    <rect x="40" y="120" width="202" height="124" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="141" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">① t₀ = 10:00:00 · 服务端下发</text>
+    <line x1="50" y1="147" x2="232" y2="147" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="52" y="165" font-size="11.5" fill="#334155">• 精排打分并下发 10 条候选物料</text>
+    <rect x="48" y="174" width="186" height="62" rx="6" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.2"/>
+    <text x="141" y="191" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F766E">★ 立即落盘特征快照 X(t₀)</text>
+    <text x="141" y="209" text-anchor="middle" font-size="10.5" fill="#0F766E">锁死打分瞬间的统计率与序列</text>
+    <text x="141" y="226" text-anchor="middle" font-size="10.5" fill="#0F766E">物理隔绝未来穿越，保离在线一致</text>
+
+    <!-- 时间推进箭头 1->2 -->
+    <line x1="242" y1="182" x2="262" y2="182" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+
+    <!-- 卡片 2：t1 客户端真实曝光 -->
+    <rect x="266" y="120" width="202" height="124" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="367" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">② t₁ = 10:00:03 · 客户端曝光</text>
+    <line x1="276" y1="147" x2="458" y2="147" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="276" y="165" font-size="11.5" font-weight="bold" fill="#0F766E">✓ 前 3 条入屏 (面积≥50%, ≥1s)</text>
+    <text x="286" y="182" font-size="11" fill="#334155">触发客户端有效曝光上报</text>
+    <rect x="274" y="190" width="186" height="46" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="367" y="207" text-anchor="middle" font-size="11" font-weight="bold" fill="#B45309">✕ 第 4~10 条预加载未滑入屏幕</text>
+    <text x="367" y="225" text-anchor="middle" font-size="10.5" fill="#B45309">直接丢弃！严禁混入充当假负样本</text>
+
+    <!-- 时间推进箭头 2->3 -->
+    <line x1="468" y1="182" x2="488" y2="182" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+
+    <!-- 卡片 3：t2 客户端浅层互动 -->
+    <rect x="492" y="120" width="202" height="124" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="593" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">③ t₂ = 10:00:12 · 互动反馈流</text>
+    <line x1="502" y1="147" x2="684" y2="147" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="503" y="166" font-size="11.5" fill="#334155">• 正向反馈：点击、有效播放、</text>
+    <text x="514" y="184" font-size="11.5" fill="#334155">点赞、收藏、详情停留 ≥ 5s</text>
+    <text x="503" y="205" font-size="11.5" fill="#B45309">• 噪声清洗：剔除 &lt;3s 误触秒退</text>
+    <text x="503" y="225" font-size="11.5" fill="#334155">• 负向反馈：长按点「不感兴趣」</text>
+
+    <!-- 时间推进箭头 3->4 -->
+    <line x1="694" y1="182" x2="714" y2="182" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+
+    <!-- 卡片 4：t3 深层商业转化 -->
+    <rect x="718" y="120" width="202" height="124" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="819" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">④ t₃ = 数小时~7天 · 深层转化</text>
+    <line x1="728" y1="147" x2="910" y2="147" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="729" y="166" font-size="11.5" fill="#334155">• 电商下单支付、App 激活首充</text>
+    <text x="729" y="186" font-size="11.5" fill="#334155">• 广告主服务端异步 Postback</text>
+    <text x="729" y="207" font-size="11" font-weight="bold" fill="#B45309">⚠ 跨天长尾延迟反馈 (Delayed)</text>
+    <text x="729" y="225" font-size="10.5" fill="#475569">需 24h~7d 长窗口或迟到正例补发</text>
+
+    <!-- 四条日志流汇入 Flink 归因引擎的连线 -->
+    <path d="M 141 244 L 141 274" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-teal)"/>
+    <text x="148" y="264" font-size="10.5" font-weight="bold" fill="#0F766E">快照 X(t₀)</text>
+
+    <path d="M 367 244 L 367 274" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-teal)"/>
+    <text x="374" y="264" font-size="10.5" font-weight="bold" fill="#0F766E">前3条有效曝光</text>
+
+    <path d="M 593 244 L 540 274" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-teal)"/>
+    <text x="582" y="263" font-size="10.5" font-weight="bold" fill="#0F766E">点击流</text>
+
+    <path d="M 819 244 L 819 260 L 615 260 L 615 274" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-teal)"/>
+    <text x="720" y="256" font-size="10.5" font-weight="bold" fill="#0F766E">延迟转化回传</text>
+
+    <!-- Flink 实时流式归因窗口框 -->
+    <rect x="40" y="278" width="600" height="116" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+    <text x="340" y="299" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F766E">Apache Flink 实时流式归因窗口（按 request_id + item_id 状态缓存对齐）</text>
+
+    <rect x="54" y="309" width="278" height="74" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+    <text x="193" y="328" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F766E">曝光准入与快照绑定</text>
+    <text x="66" y="348" font-size="11" fill="#334155">1. 以客户端真实曝光为准入触发器</text>
+    <text x="66" y="368" font-size="11" fill="#334155">2. 关联并冻结 t₀ 时刻特征快照 X(t₀)</text>
+
+    <rect x="348" y="309" width="278" height="74" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+    <text x="487" y="328" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F766E">归因窗口闭合与标签判定</text>
+    <text x="360" y="348" font-size="11" fill="#334155">• 点击窗口 (15~30m) 拼中点击 → y = 1</text>
+    <text x="360" y="368" font-size="11" fill="#334155">• 窗口超时未点击 (Above-Click) → y = 0</text>
+
+    <!-- Flink 指向最终无穿越样本 -->
+    <line x1="640" y1="336" x2="670" y2="336" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+    <!-- 最终合格训练样本输出框 -->
+    <rect x="674" y="278" width="246" height="116" rx="10" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"/>
+    <text x="797" y="300" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">无穿越标准训练样本流</text>
+    <rect x="690" y="311" width="214" height="34" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+    <text x="797" y="333" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0F172A">( X(t₀),  y_ctr,  y_cvr )</text>
+    <text x="797" y="364" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E">✓ 特征严格锁定在 t₀ 历史切口</text>
+    <text x="797" y="382" text-anchor="middle" font-size="11" fill="#334155">✓ 直通在线增量训练 &amp; 离线数仓</text>
+
+    <!-- ================= 下半区：错误的事后回查穿越路径对比 ================= -->
+    <rect x="24" y="424" width="912" height="138" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+    <rect x="40" y="435" width="368" height="24" rx="6" fill="#FFE4E6" stroke="#FB7185" stroke-width="1"/>
+    <text x="224" y="451" text-anchor="middle" font-size="12" font-weight="bold" fill="#BE123C">✕ 致命反面路径：t₀ 不落盘特征，T+1 事后离线查库回填（时间穿越）</text>
+
+    <!-- 错误步骤 1 -->
+    <rect x="40" y="469" width="252" height="78" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.3"/>
+    <text x="166" y="490" text-anchor="middle" font-size="12" font-weight="bold" fill="#BE123C">① 10:00 请求时仅落盘主键 ID</text>
+    <text x="166" y="510" text-anchor="middle" font-size="11" fill="#334155">只记录 (user_id, item_id, y = 1)</text>
+    <text x="166" y="529" text-anchor="middle" font-size="11" fill="#64748B">为省存储放弃记录 10:00 原始特征</text>
+
+    <line x1="292" y1="508" x2="322" y2="508" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+    <!-- 错误步骤 2 -->
+    <rect x="326" y="469" width="282" height="78" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.3"/>
+    <text x="467" y="490" text-anchor="middle" font-size="12" font-weight="bold" fill="#BE123C">② 次日凌晨回查特征表 X(T+1)</text>
+    <text x="467" y="510" text-anchor="middle" font-size="11" fill="#334155">查出的「近24h CTR / 最近点击序列」</text>
+    <text x="467" y="529" text-anchor="middle" font-size="11" font-weight="bold" fill="#BE123C">已偷看 10:00~24:00 未来结果与本次点击！</text>
+
+    <line x1="608" y1="508" x2="638" y2="508" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+    <!-- 错误后果 3 -->
+    <rect x="642" y="469" width="278" height="78" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+    <text x="781" y="490" text-anchor="middle" font-size="12" font-weight="bold" fill="#9F1239">③ 灾难后果：特征泄露与线上崩盘</text>
+    <text x="781" y="510" text-anchor="middle" font-size="11" fill="#881337">• 离线评估作弊，测试集 AUC 虚飙至 0.90+</text>
+    <text x="781" y="529" text-anchor="middle" font-size="11" fill="#881337">• 推上线面对真实 t₀ 特征，点击率断崖暴跌</text>
+  </g>
+</svg>

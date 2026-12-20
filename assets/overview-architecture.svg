@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Background (Light/Dark Mode Safe) -->
+  <rect x="2" y="2" width="956" height="456" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="20" width="912" height="64" rx="12" fill="#1E3A8A"/>
+  <text x="480" y="48" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">happy-rec · 搜索、计算广告与推荐系统全栈知识图谱（30 章全景架构）</text>
+  <text x="480" y="71" text-anchor="middle" fill="#BFDBFE" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">从零基础底层直觉、经典工业四级漏斗、搜广商业博弈，一路贯通大模型时代的生成式搜广推与算法实习实战</text>
+
+  <!-- Stage 1 -->
+  <rect x="24" y="106" width="168" height="258" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8"/>
+  <rect x="24" y="106" width="168" height="38" rx="12" fill="#2563EB"/>
+  <text x="108" y="130" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第一阶段 · 认知底座</text>
+  <text x="108" y="164" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第 01 ~ 03 章</text>
+  <line x1="40" y1="174" x2="176" y2="174" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="38" y="198" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 人货场与双范式演进</text>
+  <text x="38" y="222" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 百毫秒四级级联漏斗</text>
+  <text x="38" y="246" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 流式日志与特征快照</text>
+  <text x="38" y="270" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• Embedding 与负采样回校</text>
+  <text x="38" y="294" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• NDCG / AUC / GAUC</text>
+  <text x="38" y="318" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 正交分层 A/B 与排障</text>
+  <rect x="40" y="334" width="136" height="20" rx="6" fill="#DBEAFE"/>
+  <text x="108" y="348" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">建立全局尺子与食材观</text>
+
+  <line x1="192" y1="235" x2="208" y2="235" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Stage 2 -->
+  <rect x="210" y="106" width="174" height="258" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.8"/>
+  <rect x="210" y="106" width="174" height="38" rx="12" fill="#0F766E"/>
+  <text x="297" y="130" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第二阶段 · 推荐主干</text>
+  <text x="297" y="164" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第 04 ~ 13 章</text>
+  <line x1="226" y1="174" x2="368" y2="174" stroke="#99F6E4" stroke-width="1"/>
+  <text x="224" y="198" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• CF / Swing / 矩阵分解</text>
+  <text x="224" y="220" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• Item2Vec / Airbnb / EGES</text>
+  <text x="224" y="242" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 双塔 / LogQ / ANN / 多兴趣</text>
+  <text x="224" y="264" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 粗排 COLD 与排序蒸馏</text>
+  <text x="224" y="286" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 精排交叉/长序列/多目标</text>
+  <text x="224" y="308" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 重排 DPP/PRM 与冷启去偏</text>
+  <rect x="226" y="334" width="142" height="20" rx="6" fill="#CCFBF1"/>
+  <text x="297" y="348" text-anchor="middle" fill="#115E59" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">含经典奠基论文精读营</text>
+
+  <line x1="384" y1="235" x2="400" y2="235" stroke="#0F766E" stroke-width="2" marker-end="url(#arrowTeal)"/>
+
+  <!-- Stage 3 -->
+  <rect x="402" y="106" width="168" height="258" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.8"/>
+  <rect x="402" y="106" width="168" height="38" rx="12" fill="#B45309"/>
+  <text x="486" y="130" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第三阶段 · 搜索广告</text>
+  <text x="486" y="164" text-anchor="middle" fill="#B45309" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第 14 ~ 18 章</text>
+  <line x1="418" y1="174" x2="554" y2="174" stroke="#FDE68A" stroke-width="1"/>
+  <text x="416" y="198" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• Query 改写纠错与意图</text>
+  <text x="416" y="222" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 倒排索引与 BM25 推导</text>
+  <text x="416" y="246" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 相关性分档与搜推联动</text>
+  <text x="416" y="270" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• oCPM 校准与延迟反馈</text>
+  <text x="416" y="294" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• GSP / VCG 竞价博弈</text>
+  <text x="416" y="318" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 预算 Pacing 与混排</text>
+  <rect x="418" y="334" width="136" height="20" rx="6" fill="#FEF3C7"/>
+  <text x="486" y="348" text-anchor="middle" fill="#92400E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">含搜广经典论文与总表</text>
+
+  <line x1="570" y1="235" x2="586" y2="235" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Stage 4 -->
+  <rect x="588" y="106" width="174" height="258" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.8"/>
+  <rect x="588" y="106" width="174" height="38" rx="12" fill="#BE123C"/>
+  <text x="675" y="130" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第四阶段 · 生成前沿</text>
+  <text x="675" y="164" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第 19 ~ 25 章</text>
+  <line x1="604" y1="174" x2="746" y2="174" stroke="#FECDD3" stroke-width="1"/>
+  <text x="602" y="198" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• DLRM 算力墙与 MFU 瓶颈</text>
+  <text x="602" y="220" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• VQ-VAE / RQ-VAE 语义 ID</text>
+  <text x="602" y="242" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• Meta HSTU 与 Scaling Law</text>
+  <text x="602" y="264" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• MTGR / RankMixer 统一架构</text>
+  <text x="602" y="286" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 快手 OneRec 与生成式搜广</text>
+  <text x="602" y="308" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 推理推荐与在线服务架构</text>
+  <rect x="604" y="334" width="142" height="20" rx="6" fill="#FFE4E6"/>
+  <text x="675" y="348" text-anchor="middle" fill="#9F1239" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">含 TIGER/HSTU/OneRec</text>
+
+  <line x1="762" y1="235" x2="778" y2="235" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Stage 5 -->
+  <rect x="780" y="106" width="156" height="258" rx="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.8"/>
+  <rect x="780" y="106" width="156" height="38" rx="12" fill="#334155"/>
+  <text x="858" y="130" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第五阶段 · 实战收官</text>
+  <text x="858" y="164" text-anchor="middle" fill="#334155" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第 26 ~ 30 章</text>
+  <line x1="796" y1="174" x2="920" y2="174" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="794" y="198" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 全知识树对比总串讲</text>
+  <text x="794" y="222" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 开放式系统设计母题</text>
+  <text x="794" y="246" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 线上暴跌排障实战</text>
+  <text x="794" y="270" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 模拟笔试与追问面试</text>
+  <text x="794" y="294" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 三十道深水区陷阱辨析</text>
+  <text x="794" y="318" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 实习项目与简历指南</text>
+  <rect x="796" y="334" width="124" height="20" rx="6" fill="#E2E8F0"/>
+  <text x="858" y="348" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">直通算法实习笔面试</text>
+
+  <!-- Bottom Feature Strip -->
+  <rect x="24" y="384" width="912" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="480" y="407" text-anchor="middle" fill="#1E3A8A" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">讲义编写标准：痛点切入 → 通俗直觉拆解 → 严密数学推导与逐符号释义 → 手算小数字算例 → 高清 SVG 图解 → 折叠式笔面试题库</text>
+  <text x="480" y="427" text-anchor="middle" fill="#64748B" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">零计算机背景友好 · 兼顾工业级工程细节与 2024–2026 生成式搜广推前沿架构 · GitHub 亮色与暗色主题双适配</text>
+</svg>

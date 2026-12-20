@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr-funnel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- 浅色圆角底板（兼容暗色模式） -->
+  <rect x="0" y="0" width="980" height="560" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主副标题 -->
+  <text x="490" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">工业级推荐系统百毫秒（100ms）四级级联漏斗全景横截面架构</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">分级淘汰换取算力平衡：候选量级从 10⁸ 逐层收敛至 10 条曝光，单候选可用算力与特征交叉深度呈指数级跃升</text>
+
+  <!-- ==================== 顶部 100ms 延迟预算进度条 ==================== -->
+  <rect x="24" y="68" width="932" height="38" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="38" y="91" font-size="12" font-weight="700" fill="#1E293B">100ms 延迟预算分配：</text>
+
+  <!-- 20ms 召回 -->
+  <rect x="176" y="75" width="152" height="24" rx="4" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1"/>
+  <text x="252" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">① 多路召回 20ms</text>
+
+  <!-- 15ms 粗排 -->
+  <rect x="334" y="75" width="118" height="24" rx="4" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1"/>
+  <text x="393" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="#0369A1">② 粗排 15ms</text>
+
+  <!-- 45ms 精排 -->
+  <rect x="458" y="75" width="312" height="24" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="614" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">③ 深度精排（重装特征与序列交叉主战场） 45ms</text>
+
+  <!-- 10ms 重排与混排 -->
+  <rect x="776" y="75" width="88" height="24" rx="4" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1"/>
+  <text x="820" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">④ 重排 10ms</text>
+
+  <!-- 10ms 网络通信与序列化 -->
+  <rect x="870" y="75" width="76" height="24" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="908" y="91" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">通信 10ms</text>
+
+  <!-- ==================== 中部横截面渐缩漏斗管道 ==================== -->
+  <!-- 相邻层级间的收敛流道多边形 -->
+  <polygon points="158,128 196,144 196,312 158,328" fill="#DBEAFE" opacity="0.55"/>
+  <polygon points="364,146 402,162 402,294 364,310" fill="#BAE6FD" opacity="0.55"/>
+  <polygon points="562,164 600,176 600,280 562,292" fill="#FDE68A" opacity="0.55"/>
+  <polygon points="772,178 810,188 810,268 772,278" fill="#99F6E4" opacity="0.6"/>
+
+  <!-- 节点 0：全量候选库 (y: 124..332, h=208) -->
+  <rect x="24" y="124" width="134" height="208" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="91" y="154" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E293B">全量候选库</text>
+  <text x="91" y="192" text-anchor="middle" font-size="25" font-weight="800" fill="#0F172A">10⁸</text>
+  <text x="91" y="214" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">亿级在库物料</text>
+  <line x1="40" y1="232" x2="142" y2="232" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="91" y="254" text-anchor="middle" font-size="11" fill="#475569">视频 / 商品 / 图文</text>
+  <text x="91" y="274" text-anchor="middle" font-size="11" fill="#475569">离线构建倒排表</text>
+  <text x="91" y="294" text-anchor="middle" font-size="11" fill="#475569">与 ANN 向量索引</text>
+
+  <line x1="162" y1="228" x2="192" y2="228" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-funnel)"/>
+
+  <!-- 节点 1：① 多路召回 (y: 142..314, h=172) -->
+  <rect x="196" y="142" width="168" height="172" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="242" y="151" width="76" height="20" rx="10" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/>
+  <text x="280" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">耗时 20ms</text>
+  <text x="280" y="190" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1E3A8A">① 多路召回</text>
+  <text x="280" y="218" text-anchor="middle" font-size="18" font-weight="800" fill="#1D4ED8">10⁸ → 10³</text>
+  <text x="280" y="237" text-anchor="middle" font-size="11" font-weight="600" fill="#3B82F6">筛出千级候选（~10³~10⁴）</text>
+  <line x1="212" y1="250" x2="348" y2="250" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="280" y="270" text-anchor="middle" font-size="11" fill="#334155">多路并发 · 极速海选</text>
+  <text x="280" y="290" text-anchor="middle" font-size="11" font-weight="600" fill="#1E3A8A">前置布隆过滤器曝光去重</text>
+
+  <line x1="368" y1="228" x2="398" y2="228" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-funnel)"/>
+
+  <!-- 节点 2：② 粗排 (y: 160..296, h=136) -->
+  <rect x="402" y="160" width="160" height="136" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.6"/>
+  <rect x="444" y="168" width="76" height="20" rx="10" fill="#E0F2FE" stroke="#38BDF8" stroke-width="0.9"/>
+  <text x="482" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369A1">耗时 15ms</text>
+  <text x="482" y="206" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0369A1">② 粗排层</text>
+  <text x="482" y="233" text-anchor="middle" font-size="18" font-weight="800" fill="#0284C7">10³ → 10²</text>
+  <text x="482" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">收敛至百级候选（~100~500）</text>
+  <text x="482" y="276" text-anchor="middle" font-size="11" fill="#334155">算力缓冲阀 · 统一各路量纲</text>
+
+  <line x1="566" y1="228" x2="596" y2="228" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-funnel)"/>
+
+  <!-- 节点 3：③ 精排 (y: 174..282, h=108) -->
+  <rect x="600" y="174" width="172" height="108" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <rect x="648" y="181" width="76" height="20" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
+  <text x="686" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">耗时 45ms</text>
+  <text x="686" y="218" text-anchor="middle" font-size="14.5" font-weight="700" fill="#B45309">③ 深度精排</text>
+  <text x="686" y="244" text-anchor="middle" font-size="18" font-weight="800" fill="#B45309">10² → 30</text>
+  <text x="686" y="266" text-anchor="middle" font-size="11" font-weight="600" fill="#92400E">全量特征交叉与多目标融分</text>
+
+  <line x1="776" y1="228" x2="806" y2="228" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-funnel)"/>
+
+  <!-- 节点 4：④ 重排与混排 (y: 186..270, h=84) -->
+  <rect x="810" y="186" width="146" height="84" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+  <rect x="845" y="192" width="76" height="19" rx="9.5" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="0.9"/>
+  <text x="883" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">耗时 10ms</text>
+  <text x="883" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">④ 重排与混排</text>
+  <text x="883" y="249" text-anchor="middle" font-size="17" font-weight="800" fill="#0F766E">30 → Top 10</text>
+  <text x="883" y="264" text-anchor="middle" font-size="10.5" font-weight="600" fill="#115E59">打散 · 广告穿插曝光</text>
+
+  <!-- 垂直对应引导虚线 -->
+  <line x1="280" y1="314" x2="280" y2="346" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="482" y1="296" x2="482" y2="346" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="686" y1="282" x2="686" y2="346" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="883" y1="270" x2="883" y2="346" stroke="#2DD4BF" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- ==================== 下半部分：各层算法、特征与算力特征对照矩阵 ==================== -->
+  <!-- 左列维度表头 -->
+  <rect x="24" y="346" width="134" height="192" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="24" y="346" width="134" height="30" rx="8" fill="#E2E8F0"/>
+  <text x="91" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">核心架构维度</text>
+  <text x="91" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">代表算法模型</text>
+  <line x1="36" y1="432" x2="146" y2="432" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="91" y="463" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">算力与特征特点</text>
+  <line x1="36" y1="490" x2="146" y2="490" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="91" y="518" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">首要设计准则</text>
+
+  <!-- 召回层明细卡 -->
+  <rect x="196" y="346" width="168" height="192" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <rect x="196" y="346" width="168" height="30" rx="8" fill="#EFF6FF"/>
+  <text x="280" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">召回层技术配置</text>
+  <text x="280" y="396" text-anchor="middle" font-size="11" fill="#1E293B">ItemCF / Swing / 热门路</text>
+  <text x="280" y="415" text-anchor="middle" font-size="11" font-weight="600" fill="#1E3A8A">双塔模型 + ANN 向量检索</text>
+  <line x1="210" y1="432" x2="350" y2="432" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="280" y="454" text-anchor="middle" font-size="10.8" fill="#334155">用户塔与物品塔严格解耦</text>
+  <text x="280" y="473" text-anchor="middle" font-size="10.8" fill="#334155">物品向量离线建库，亚线性检索</text>
+  <line x1="210" y1="490" x2="350" y2="490" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="280" y="516" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">高查全覆盖（防漏优质长尾）</text>
+
+  <!-- 粗排层明细卡 -->
+  <rect x="402" y="346" width="160" height="192" rx="8" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.2"/>
+  <rect x="402" y="346" width="160" height="30" rx="8" fill="#F0F9FF"/>
+  <text x="482" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#0369A1">粗排层技术配置</text>
+  <text x="482" y="396" text-anchor="middle" font-size="11" fill="#1E293B">缓存双塔 / 三塔结构</text>
+  <text x="482" y="415" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">COLD 轻量交叉 + 知识蒸馏</text>
+  <line x1="416" y1="432" x2="548" y2="432" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="482" y="454" text-anchor="middle" font-size="10.8" fill="#334155">精选 20~40 维高价值特征</text>
+  <text x="482" y="473" text-anchor="middle" font-size="10.8" fill="#334155">算力开销仅为精排 5%~10%</text>
+  <line x1="416" y1="490" x2="548" y2="490" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="482" y="516" text-anchor="middle" font-size="11" font-weight="700" fill="#0284C7">排序分布向精排高度对齐</text>
+
+  <!-- 精排层明细卡 -->
+  <rect x="600" y="346" width="172" height="192" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+  <rect x="600" y="346" width="172" height="30" rx="8" fill="#FFFBEB"/>
+  <text x="686" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">精排层技术配置</text>
+  <text x="686" y="396" text-anchor="middle" font-size="11" fill="#1E293B">DeepFM / DCNv2 交叉</text>
+  <text x="686" y="415" text-anchor="middle" font-size="11" font-weight="600" fill="#B45309">DIN / SIM 序列 + PLE 多目标</text>
+  <line x1="614" y1="432" x2="758" y2="432" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="686" y="454" text-anchor="middle" font-size="10.8" fill="#334155">数百维全量实时特征高阶交叉</text>
+  <text x="686" y="473" text-anchor="middle" font-size="10.8" fill="#334155">消耗全链路 60%+ GPU 算力</text>
+  <line x1="614" y1="490" x2="758" y2="490" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="686" y="516" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">单候选多目标预估极致精度</text>
+
+  <!-- 重排与混排层明细卡 -->
+  <rect x="810" y="346" width="146" height="192" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3"/>
+  <rect x="810" y="346" width="146" height="30" rx="8" fill="#F0FDFA"/>
+  <text x="883" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">重排混排配置</text>
+  <text x="883" y="396" text-anchor="middle" font-size="11" fill="#1E293B">MMR / DPP 多样性打散</text>
+  <text x="883" y="415" text-anchor="middle" font-size="11" font-weight="600" fill="#0F766E">PRM 列表级 + 动态混排</text>
+  <line x1="822" y1="432" x2="944" y2="432" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="883" y="454" text-anchor="middle" font-size="10.8" fill="#334155">建模同屏物品间比价与替代</text>
+  <text x="883" y="473" text-anchor="middle" font-size="10.8" fill="#334155">融合自然流、广告与扶持卡</text>
+  <line x1="822" y1="490" x2="944" y2="490" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="883" y="516" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">整页体验与商业生态最优</text>
+</svg>

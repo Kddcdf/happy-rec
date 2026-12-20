@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" width="960" height="610">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 不透明浅色圆角底板（兼容 GitHub 暗色/浅色主题） -->
+  <rect width="960" height="610" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- 顶部主标题 -->
+    <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F172A">离散 ID 的 O(1) Embedding 查表等价性原理与负采样预估概率贝叶斯回校</text>
+
+    <!-- ================= 上半部分：O(1) Embedding 查表可视化 ================= -->
+    <rect x="24" y="46" width="912" height="248" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <rect x="40" y="57" width="446" height="24" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+    <text x="263" y="73" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">上半部分：亿级稀疏 One-Hot 矩阵乘法 ≡ 按索引 O(1) 查表抽出一行稠密向量</text>
+
+    <!-- 左列：原始 ID 与索引映射 -->
+    <rect x="40" y="92" width="214" height="188" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="147" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">① 高基数离散 ID 映射</text>
+
+    <rect x="54" y="121" width="186" height="28" rx="6" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.2"/>
+    <text x="147" y="139" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">item_id = "sku_89757"</text>
+
+    <line x1="147" y1="149" x2="147" y2="162" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+
+    <rect x="54" y="165" width="186" height="48" rx="6" fill="#F0FDFA" stroke="#2DD4BF" stroke-width="1.2"/>
+    <text x="147" y="183" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E">词表映射 / Hash(id) mod B</text>
+    <text x="147" y="202" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">行索引 idx = 2</text>
+
+    <rect x="54" y="221" width="186" height="50" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+    <text x="147" y="238" text-anchor="middle" font-size="10.5" fill="#B45309">数学视角：xᵀ = [0, 0, 1, 0, ...]</text>
+    <text x="147" y="256" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#B45309">工程实现：免造零向量，O(1) 寻址</text>
+
+    <!-- 指向矩阵第 2 行的寻址箭头 -->
+    <path d="M 254 189 L 288 189" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <text x="271" y="181" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0F766E">idx=2</text>
+
+    <!-- 中列：Embedding 权重矩阵 W -->
+    <rect x="292" y="92" width="348" height="188" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="466" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">② Embedding 矩阵 W ∈ ℝ^(B × d)（示意 d = 4）</text>
+
+    <!-- Row 0 -->
+    <text x="304" y="139" font-size="11" fill="#94A3B8">Row 0 (×0)</text>
+    <rect x="382" y="123" width="244" height="23" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="504" y="139" text-anchor="middle" font-size="11.5" fill="#94A3B8">[  0.15,   -0.40,    0.72,    0.08 ]</text>
+
+    <!-- Row 1 -->
+    <text x="304" y="165" font-size="11" fill="#94A3B8">Row 1 (×0)</text>
+    <rect x="382" y="149" width="244" height="23" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="504" y="165" text-anchor="middle" font-size="11.5" fill="#94A3B8">[ -0.31,    0.88,    0.05,   -0.19 ]</text>
+
+    <!-- Row 2 (Selected Highlight!) -->
+    <text x="302" y="194" font-size="11.5" font-weight="bold" fill="#0F766E">Row 2 (×1 ★)</text>
+    <rect x="382" y="176" width="244" height="27" rx="5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+    <text x="504" y="194" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">[  0.24,   -0.51,    0.83,    0.12 ]</text>
+
+    <!-- Row 3 -->
+    <text x="304" y="222" font-size="11" fill="#94A3B8">Row 3 (×0)</text>
+    <rect x="382" y="207" width="244" height="23" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="504" y="223" text-anchor="middle" font-size="11.5" fill="#94A3B8">[  0.60,    0.12,   -0.29,    0.44 ]</text>
+
+    <!-- Ellipsis & Row B-1 -->
+    <text x="504" y="242" text-anchor="middle" font-size="11" fill="#94A3B8">⋮</text>
+    <text x="302" y="264" font-size="10.5" fill="#94A3B8">Row B-1 (×0)</text>
+    <rect x="382" y="248" width="244" height="23" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="504" y="264" text-anchor="middle" font-size="11.5" fill="#94A3B8">[ -0.09,    0.37,   -0.65,    0.21 ]</text>
+
+    <!-- 抽出箭头 -->
+    <line x1="626" y1="189" x2="672" y2="189" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+    <text x="650" y="179" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0F766E">O(1) 抽出</text>
+
+    <!-- 右列：输出稠密向量与工程优势 -->
+    <rect x="676" y="92" width="244" height="188" rx="8" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.5"/>
+    <text x="798" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F766E">③ 稠密语义向量 e₂ = W[2, :]</text>
+
+    <rect x="690" y="122" width="216" height="32" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+    <text x="798" y="143" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">[ 0.24, -0.51, 0.83, 0.12 ]</text>
+
+    <text x="690" y="175" font-size="11" font-weight="bold" fill="#0F766E">✓ 前向 O(1) 指针偏移，零乘零开销</text>
+    <text x="690" y="196" font-size="11" font-weight="bold" fill="#0F766E">✓ 反向仅第 2 行非零梯度稀疏回传</text>
+    <text x="690" y="217" font-size="11" fill="#334155">• 协同相似物品向量内积自动聚拢</text>
+    <text x="690" y="238" font-size="11" fill="#334155">• 双哈希查表相加大幅压低碰撞率</text>
+    <text x="690" y="259" font-size="10.5" fill="#475569">• 低频 ID 过滤归入 &lt;UNK&gt; 防过拟合</text>
+
+    <!-- ================= 下半部分：负采样虚高曲线与贝叶斯概率回校 ================= -->
+    <rect x="24" y="308" width="912" height="284" rx="12" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.5"/>
+    <rect x="40" y="319" width="496" height="24" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+    <text x="288" y="335" text-anchor="middle" font-size="12" font-weight="bold" fill="#BE123C">下半部分：负采样 (保留率 r = 0.1) 引发的预估分严重虚高与概率回校还原曲线</text>
+
+    <!-- 左侧坐标系网格与曲线 (原点 X0=106, Y0=545; X1=526 -> p=20%; Y1=370 -> Prob=75%) -->
+    <!-- 水平虚线网格 -->
+    <line x1="106" y1="510" x2="526" y2="510" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="106" y1="475" x2="526" y2="475" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="106" y1="440" x2="526" y2="440" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="106" y1="405" x2="526" y2="405" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="106" y1="370" x2="526" y2="370" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- 垂直虚线网格 (p=2%, 5%, 10%, 15%, 20%) -->
+    <line x1="148" y1="370" x2="148" y2="545" stroke="#FECDD3" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <line x1="211" y1="370" x2="211" y2="545" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="316" y1="370" x2="316" y2="545" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="421" y1="370" x2="421" y2="545" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="526" y1="370" x2="526" y2="545" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- 坐标轴主线 -->
+    <line x1="106" y1="545" x2="542" y2="545" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-axis)"/>
+    <line x1="106" y1="545" x2="106" y2="358" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-axis)"/>
+
+    <!-- Y 轴刻度标签 -->
+    <text x="98" y="549" text-anchor="end" font-size="10.5" fill="#475569">0%</text>
+    <text x="98" y="514" text-anchor="end" font-size="10.5" fill="#475569">15%</text>
+    <text x="98" y="479" text-anchor="end" font-size="10.5" fill="#475569">30%</text>
+    <text x="98" y="444" text-anchor="end" font-size="10.5" fill="#475569">45%</text>
+    <text x="98" y="409" text-anchor="end" font-size="10.5" fill="#475569">60%</text>
+    <text x="98" y="374" text-anchor="end" font-size="10.5" fill="#475569">75%</text>
+    <text x="52" y="456" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155" transform="rotate(-90, 52, 456)">模型输出概率值</text>
+
+    <!-- X 轴刻度标签 -->
+    <text x="106" y="561" text-anchor="middle" font-size="10.5" fill="#475569">0%</text>
+    <text x="148" y="561" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#BE123C">2%</text>
+    <text x="211" y="561" text-anchor="middle" font-size="10.5" fill="#475569">5%</text>
+    <text x="316" y="561" text-anchor="middle" font-size="10.5" fill="#475569">10%</text>
+    <text x="421" y="561" text-anchor="middle" font-size="10.5" fill="#475569">15%</text>
+    <text x="526" y="561" text-anchor="middle" font-size="10.5" fill="#475569">20%</text>
+    <text x="322" y="580" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">线上真实点击率 p (搜广推常见区间 0% ~ 20%)</text>
+
+    <!-- 曲线 1：负采样 r=0.1 未回校虚高曲线 p' = p / (p + 0.1*(1-p)) -->
+    <path d="M 106.0 545.0 L 127.0 523.6 L 148.0 505.5 L 169.0 489.9 L 190.0 476.4 L 211.0 464.5 L 232.0 454.1 L 274.0 436.5 L 316.0 422.2 L 358.0 410.4 L 421.0 396.1 L 484.0 384.7 L 526.0 378.3"
+          fill="none" stroke="#E11D48" stroke-width="2.6"/>
+
+    <!-- 曲线 2：经贝叶斯回校后还原的真实概率基准线 y = p -->
+    <path d="M 106.0 545.0 L 148.0 540.3 L 316.0 521.7 L 526.0 498.3"
+          fill="none" stroke="#0D9488" stroke-width="2.6"/>
+
+    <!-- 曲线图例标签 -->
+    <text x="355" y="383" font-size="11.5" font-weight="bold" fill="#BE123C">未回校虚高输出 p' (r = 0.1)</text>
+    <text x="372" y="534" font-size="11.5" font-weight="bold" fill="#0F766E">回校后真实概率 p (校准还原)</text>
+
+    <!-- p = 2% 处的关键校准向下箭头与数据点 -->
+    <line x1="148" y1="509" x2="148" y2="535" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <circle cx="148" cy="505.5" r="4.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.2"/>
+    <circle cx="148" cy="540.3" r="4.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.2"/>
+    <rect x="155" y="489" width="112" height="20" rx="4" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+    <text x="211" y="503" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#BE123C">虚高 p' = 16.95%</text>
+    <text x="206" y="538" font-size="10.5" font-weight="bold" fill="#0F766E">→ 还原 p = 2.00%</text>
+
+    <!-- p = 10% 处的辅助校准向下箭头与数据点 -->
+    <line x1="316" y1="427" x2="316" y2="515" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arr-teal)"/>
+    <circle cx="316" cy="422.2" r="4" fill="#E11D48" stroke="#FFFFFF" stroke-width="1"/>
+    <circle cx="316" cy="521.7" r="4" fill="#0D9488" stroke="#FFFFFF" stroke-width="1"/>
+    <text x="323" y="445" font-size="10.5" font-weight="bold" fill="#BE123C">52.63% → 压回 10.0%</text>
+
+    <!-- 右侧：回校公式与算例对照卡片 -->
+    <rect x="564" y="352" width="356" height="226" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+
+    <rect x="578" y="364" width="328" height="54" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="742" y="383" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">负采样预测概率回校黄金公式</text>
+    <text x="742" y="407" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0F172A">p = p' / ( p' + (1 - p') / r )</text>
+
+    <rect x="578" y="427" width="328" height="88" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="590" y="446" font-size="11.5" font-weight="bold" fill="#B45309">★ 手算验证（真实 CTR = 2%，负采样率 r = 0.1）：</text>
+    <text x="590" y="466" font-size="11" fill="#334155">• 训练集 200 正 : 980 负 → 模型输出 p' = 16.95%</text>
+    <text x="590" y="485" font-size="11" font-weight="bold" fill="#BE123C">• 未回校直接算广告 eCPM 将虚高 8.47 倍导致血亏</text>
+    <text x="590" y="504" font-size="11" font-weight="bold" fill="#0F766E">• 回校：0.1695 / (0.1695 + 0.8305 / 0.1) = 2.00%</text>
+
+    <rect x="578" y="523" width="328" height="44" rx="6" fill="#F0FDFA" stroke="#2DD4BF" stroke-width="1.2"/>
+    <text x="590" y="541" font-size="11" font-weight="bold" fill="#0F766E">✓ Logit 层极简实现：z = z' + ln(r)，零推理损耗</text>
+    <text x="590" y="559" font-size="11" fill="#334155">✓ 严格保序变换：AUC 不变，PCOC 精准回归 1.0</text>
+  </g>
+</svg>
