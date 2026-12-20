@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+  <!-- 浅色圆角底板 -->
+  <rect width="960" height="580" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 总标题 -->
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">推荐系统工业去偏架构对比：华为 PAL 位置去偏 vs MACR 反事实流行度去偏</text>
+
+  <!-- ==================== 左半区：华为 PAL 位置去偏 ==================== -->
+  <rect x="24" y="56" width="452" height="500" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="42" y="83" font-size="14" font-weight="700" fill="#1E3A8A">一、华为 PAL：训练期双模块相乘，推理期摘除位置塔</text>
+
+  <rect x="42" y="96" width="416" height="32" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="250" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">P(Click=1 | x, pos) = P(Seen=1 | pos) × P(Click=1 | x, Seen=1)</text>
+
+  <!-- 顶层左：线上推理直出框 -->
+  <rect x="42" y="148" width="174" height="88" rx="8" fill="#F0FDFA" stroke="#14B8A6" stroke-width="2"/>
+  <text x="129" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">线上推理期 (Serving)</text>
+  <text x="129" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">仅用 p_rel 排序打分</text>
+  <text x="129" y="208" text-anchor="middle" font-size="11" fill="#334155">彻底摘掉右侧位置模块</text>
+  <text x="129" y="225" text-anchor="middle" font-size="10.5" fill="#64748B">根除底层特征交叉纠缠</text>
+
+  <!-- 顶层右：离线训练损失框 -->
+  <rect x="230" y="148" width="228" height="74" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <text x="344" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">离线训练期 (Training)</text>
+  <text x="344" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">联合点击率 p̂ = p_rel × p_seen</text>
+  <text x="344" y="209" text-anchor="middle" font-size="11" fill="#475569">对齐历史日志点击标签 y 算交叉熵</text>
+
+  <!-- 中间乘法节点 -->
+  <circle cx="312" cy="278" r="19" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="312" y="285" text-anchor="middle" font-size="20" font-weight="700" fill="#1E3A8A">×</text>
+  <line x1="312" y1="259" x2="312" y2="225" stroke="#1E3A8A" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- 右侧线上废弃标识 -->
+  <rect x="344" y="264" width="114" height="28" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="401" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">线上推理摘除 ✕</text>
+
+  <!-- 中下层：左塔（真实内容偏好模块） -->
+  <rect x="42" y="340" width="190" height="76" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.6"/>
+  <text x="137" y="363" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">真实偏好主塔 (DeepFM/DIN)</text>
+  <text x="137" y="383" text-anchor="middle" font-size="11" fill="#334155">建模被看见前提下的真实兴趣</text>
+  <text x="137" y="402" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">p_rel = P(Click=1 | x, Seen=1)</text>
+
+  <!-- 左塔向上两条连线：左去推理，右去训练乘法 -->
+  <line x1="112" y1="340" x2="112" y2="240" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <text x="98" y="294" text-anchor="end" font-size="11" font-weight="700" fill="#0F766E">直出排序</text>
+  <line x1="184" y1="340" x2="294" y2="287" stroke="#1E3A8A" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="224" y="307" font-size="11" font-weight="600" fill="#1E3A8A">p_rel</text>
+
+  <!-- 中下层：右塔（位置曝光概率模块） -->
+  <rect x="266" y="340" width="192" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="362" y="363" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">位置曝光倾向塔 (轻量 MLP)</text>
+  <text x="362" y="383" text-anchor="middle" font-size="11" fill="#334155">吸收UI排位与滚屏衰减红利</text>
+  <text x="362" y="402" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">p_seen = P(Seen=1 | pos)</text>
+
+  <!-- 右塔连向乘法节点 -->
+  <line x1="346" y1="340" x2="322" y2="297" stroke="#B45309" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <text x="352" y="322" font-size="11" font-weight="600" fill="#B45309">p_seen</text>
+
+  <!-- 底层输入：左特征 x，右位置特征 pos -->
+  <rect x="42" y="452" width="190" height="50" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <text x="137" y="473" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">用户 / 物品 / 场景特征 x</text>
+  <text x="137" y="492" text-anchor="middle" font-size="11" font-weight="600" fill="#BE123C">(严禁混入 position 特征!)</text>
+  <line x1="137" y1="452" x2="137" y2="420" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <rect x="266" y="452" width="192" height="50" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="362" y="473" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">展示位置上下文 pos</text>
+  <text x="362" y="492" text-anchor="middle" font-size="11" fill="#78350F">(排位序号 / 设备屏幕屏次)</text>
+  <line x1="362" y1="452" x2="362" y2="420" stroke="#B45309" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- 左区底部总结条 -->
+  <rect x="42" y="516" width="416" height="28" rx="6" fill="#F1F5F9"/>
+  <text x="250" y="534" text-anchor="middle" font-size="11.5" fill="#334155">价值：免随机打乱实验（零业务折损），从结构上隔绝位置偏差污染主塔</text>
+
+  <!-- ==================== 右半区：MACR 反事实流行度去偏 ==================== -->
+  <rect x="488" y="56" width="448" height="500" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="506" y="83" font-size="14" font-weight="700" fill="#0F766E">二、MACR 因果推理：剥离热门直通捷径的反事实去偏</text>
+
+  <rect x="506" y="96" width="412" height="32" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="712" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">反事实排序分：Score_cf = ŷ_total − c · σ(ŷ_I)   (减去纯流行度虚高项)</text>
+
+  <!-- 右上卡片：因果图拆解 -->
+  <rect x="506" y="142" width="412" height="186" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="522" y="164" font-size="12.5" font-weight="700" fill="#334155">1. 结构因果图（SCM）：有害热门捷径 vs 良性兴趣匹配</text>
+
+  <!-- 因果节点 I (物品) -->
+  <rect x="522" y="190" width="122" height="46" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="583" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">物品节点 I</text>
+  <text x="583" y="227" text-anchor="middle" font-size="10.5" fill="#78350F">(携带历史热度先验)</text>
+
+  <!-- 因果节点 U (用户) -->
+  <rect x="522" y="262" width="122" height="46" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="583" y="282" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">用户节点 U</text>
+  <text x="583" y="299" text-anchor="middle" font-size="10.5" fill="#1E40AF">(携带点击活跃倾向)</text>
+
+  <!-- 因果节点 M (匹配) -->
+  <rect x="680" y="226" width="114" height="48" rx="8" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.6"/>
+  <text x="737" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">兴趣匹配 M</text>
+  <text x="737" y="264" text-anchor="middle" font-size="10.5" fill="#0F766E">(真实个性化契合)</text>
+
+  <!-- 因果节点 Y (点击得分) -->
+  <rect x="832" y="219" width="70" height="62" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <text x="867" y="247" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">点击 Y</text>
+  <text x="867" y="265" text-anchor="middle" font-size="10.5" fill="#475569">预估总分</text>
+
+  <!-- 顶部有害流行度捷径 I -> Y -->
+  <path d="M 644 198 Q 748 172 829 228" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text x="744" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">有害捷径 I → Y：无视用户盲推热门 (推理期减去!)</text>
+
+  <!-- 中间良性匹配路径 I->M, U->M, M->Y -->
+  <line x1="644" y1="220" x2="677" y2="240" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="644" y1="278" x2="677" y2="260" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="794" y1="250" x2="828" y2="250" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+
+  <!-- 底部用户先验路径 U -> Y -->
+  <path d="M 644 296 Q 748 320 829 272" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arr-slate)"/>
+  <text x="744" y="319" text-anchor="middle" font-size="10.5" fill="#64748B">用户活跃先验 U → Y（同一用户请求内为常数，不改变候选排序）</text>
+
+  <!-- 右下卡片：两阶段训练与反事实推理 -->
+  <rect x="506" y="340" width="412" height="164" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="522" y="362" font-size="12.5" font-weight="700" fill="#334155">2. 训练期多分支顺应有偏日志 vs 推理期反事实干预纠偏</text>
+
+  <!-- 左子卡：训练期 -->
+  <rect x="520" y="374" width="184" height="118" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="612" y="394" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">离线训练：三路相乘学准表征</text>
+  <text x="532" y="414" font-size="11" fill="#334155">• 匹配主路：输出 ŷ_M (U, I)</text>
+  <text x="532" y="432" font-size="11" fill="#B45309">• 物品支路：单学热度 ŷ_I (仅 I)</text>
+  <text x="532" y="450" font-size="11" fill="#475569">• 用户支路：单学活跃 ŷ_U (仅 U)</text>
+  <rect x="530" y="460" width="164" height="24" rx="5" fill="#EFF6FF"/>
+  <text x="612" y="476" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">ŷ = ŷ_M · σ(ŷ_I) · σ(ŷ_U)</text>
+
+  <!-- 箭头 -->
+  <line x1="704" y1="433" x2="722" y2="433" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- 右子卡：推理期 -->
+  <rect x="726" y="374" width="178" height="118" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="815" y="394" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">线上推理：反事实减法剥离</text>
+  <text x="738" y="414" font-size="11" fill="#334155">反事实追问：若抹去热门光环</text>
+  <text x="738" y="432" font-size="11" fill="#334155">仅凭个性化内容还值得推吗？</text>
+  <text x="738" y="450" font-size="11" fill="#475569">超参 c 灵活控制扶持长尾力度</text>
+  <rect x="736" y="460" width="158" height="24" rx="5" fill="#CCFBF1"/>
+  <text x="815" y="476" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">Score = ŷ − c · σ(ŷ_I)</text>
+
+  <!-- 右区底部总结条 -->
+  <rect x="506" y="516" width="412" height="28" rx="6" fill="#F1F5F9"/>
+  <text x="712" y="534" text-anchor="middle" font-size="11.5" fill="#334155">价值：模型无关（即插即用于双塔/精排），有效打破马太效应扶持优质长尾</text>
+</svg>

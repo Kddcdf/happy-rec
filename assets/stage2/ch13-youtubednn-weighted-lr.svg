@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 556" width="1040" height="556" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-teal2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- 浅色圆角底板（兼容 GitHub 暗色模式） -->
+  <rect x="0" y="0" width="1040" height="556" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主副标题 -->
+  <text x="520" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">YouTubeDNN 精排神来之笔：加权逻辑回归（Weighted LR）对齐期望观看时长</text>
+  <text x="520" y="54" text-anchor="middle" font-size="12" fill="#475569">避开高方差长尾 MSE 回归：训练期正样本按观看时长 Tᵢ 加权、负样本权重为 1，推理期取指数赔率 e^(wᵀx+b) 精确逼近期望观看时长 E[T|x]</text>
+
+  <!-- ==================== 上半部分：训练 → 推导 → 推理 三步闭环 ==================== -->
+
+  <!-- 模块 1：训练期非对称加权交叉熵 (x: 24..324, w=300) -->
+  <rect x="24" y="72" width="300" height="256" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="38" y="84" width="272" height="24" rx="6" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1"/>
+  <text x="174" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">① 训练期：非对称样本加权交叉熵</text>
+
+  <!-- 正样本子卡 -->
+  <rect x="38" y="118" width="272" height="82" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="50" y="138" font-size="11" font-weight="700" fill="#0F766E">点击正样本 (yᵢ = 1，曝光 N 次中占 K 次)</text>
+  <text x="50" y="158" font-size="10.5" font-weight="700" fill="#0F172A">• 样本权重：wᵢ = Tᵢ （真实观看秒数）</text>
+  <text x="50" y="177" font-size="10.5" fill="#334155">• 损失贡献：- ∑ Tₖ · ln σ(z)</text>
+  <text x="50" y="193" font-size="9.8" fill="#0F766E">  (物理意义：看 200s 等效于 200 次单位正投票)</text>
+
+  <!-- 负样本子卡 -->
+  <rect x="38" y="210" width="272" height="72" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="50" y="230" font-size="11" font-weight="700" fill="#334155">曝光未点击负样本 (yᵢ = 0，共 N - K 次)</text>
+  <text x="50" y="250" font-size="10.5" font-weight="700" fill="#0F172A">• 样本权重：wᵢ = 1 （固定基准权重）</text>
+  <text x="50" y="269" font-size="10.5" fill="#334155">• 损失贡献：- (N - K) · 1 · ln(1 - σ(z))</text>
+
+  <text x="174" y="308" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A8A">优势：分类交叉熵天然抗极值，梯度有界不爆炸</text>
+
+  <!-- 箭头 1 → 2 -->
+  <line x1="326" y1="200" x2="348" y2="200" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- 模块 2：最优赔率数学桥梁 (x: 352..710, w=358) -->
+  <rect x="352" y="72" width="358" height="256" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <rect x="366" y="84" width="330" height="24" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="531" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">② 数学桥梁：最优赔率（Odds）严格等价推导</text>
+
+  <rect x="366" y="118" width="330" height="164" rx="7" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="378" y="138" font-size="10.5" font-weight="600" fill="#475569">Step 1：对线性输出 z = wᵀx + b 求导令 ∂L/∂z = 0</text>
+  <text x="392" y="158" font-size="11.5" font-weight="700" fill="#0F172A">σ(z*) = (∑ Tₖ) / (N - K + ∑ Tₖ)</text>
+
+  <line x1="378" y1="170" x2="684" y2="170" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="378" y="189" font-size="10.5" font-weight="600" fill="#475569">Step 2：计算发生赔率 Odds = σ(z*) / (1 - σ(z*))</text>
+  <text x="392" y="210" font-size="11.5" font-weight="700" fill="#1E3A8A">e^(z*) = (∑ Tₖ) / (N - K) = E[T | x] / (1 - p)</text>
+
+  <line x1="378" y1="222" x2="684" y2="222" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="378" y="241" font-size="10.5" font-weight="600" fill="#475569">Step 3：真实点击率 p = K/N 远小于 1，故 1 - p ≈ 1</text>
+  <rect x="378" y="250" width="306" height="24" rx="5" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1"/>
+  <text x="531" y="266" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F766E">e^(wᵀx + b) ≈ p · E[T | Click, x] = E[T | x]</text>
+
+  <text x="531" y="308" text-anchor="middle" font-size="10" font-weight="600" fill="#B45309">边界提醒：若 p 较高（如 p ≥ 0.3），分母 1-p 会非线性放大高热品</text>
+
+  <!-- 箭头 2 → 3 -->
+  <line x1="712" y1="200" x2="734" y2="200" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- 模块 3：线上推理期 (x: 738..1016, w=278) -->
+  <rect x="738" y="72" width="278" height="256" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+  <rect x="752" y="84" width="250" height="24" rx="6" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1"/>
+  <text x="877" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">③ 线上推理期：弃 Sigmoid 取指数</text>
+
+  <!-- 推理框图 -->
+  <rect x="772" y="120" width="210" height="36" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="877" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">深度精排 DNN 顶层线性输出</text>
+  <text x="877" y="150" text-anchor="middle" font-size="10.5" fill="#475569">Logit: z = wᵀx + b</text>
+
+  <line x1="877" y1="158" x2="877" y2="180" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-teal2)"/>
+  <text x="888" y="173" font-size="10" font-weight="700" fill="#BE123C">禁算 Sigmoid!</text>
+
+  <rect x="758" y="184" width="238" height="74" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="877" y="206" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F766E">Score = exp(wᵀx + b)</text>
+  <text x="877" y="226" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">物理量纲：单次曝光期望观看秒数</text>
+  <text x="877" y="245" text-anchor="middle" font-size="10" fill="#1E293B">天然融合「点击意愿 × 完播沉浸深度」</text>
+
+  <rect x="752" y="268" width="250" height="46" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="877" y="286" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">线上零开销技巧：</text>
+  <text x="877" y="303" text-anchor="middle" font-size="9.8" fill="#475569">单模型排先后名次时，按 z 与按 e^z 排序严格同序</text>
+
+  <!-- ==================== 下半部分：标题党 vs 深度优质视频 实战算例 PK ==================== -->
+  <rect x="24" y="344" width="992" height="194" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="520" y="369" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0F172A">直观手算对决（均曝光 N = 100 次）：传统 CTR 预估排序 vs YouTubeDNN 加权逻辑回归赔率排序</text>
+
+  <!-- 左卡：标题党视频甲 (x: 40..490, w=450) -->
+  <rect x="40" y="384" width="450" height="138" rx="8" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="54" y="407" font-size="12.5" font-weight="800" fill="#BE123C">视频甲：夸张封面标题党（诱骗点击，3 秒即划走）</text>
+  <text x="54" y="427" font-size="10.5" fill="#475569">日志：曝光 N = 100 次 ｜ 点击 K = 10 次 ｜ 每次看 3s（总时长 ∑T = 30s）</text>
+  <line x1="54" y1="437" x2="476" y2="437" stroke="#FECDD3" stroke-width="1"/>
+  <text x="54" y="458" font-size="11" font-weight="700" fill="#881337">• 传统 CTR 排序分：p = 10 / 100 = 10.0%  → 错误夺得第一名！</text>
+  <text x="54" y="482" font-size="11" font-weight="700" fill="#0F172A">• 加权 LR 赔率输出：e^(z*) = 30 / (100 - 10) = 0.333 秒</text>
+  <text x="54" y="504" font-size="10" fill="#BE123C">  (真实期望时长 E[T] = 0.30s，标题党被瞬间打回原形并淘汰)</text>
+
+  <!-- 中间 VS 徽章 -->
+  <circle cx="520" cy="453" r="19" fill="#1E293B"/>
+  <text x="520" y="458" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">VS</text>
+
+  <!-- 右卡：深度优质视频乙 (x: 550..1000, w=450) -->
+  <rect x="550" y="384" width="450" height="138" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="564" y="407" font-size="12.5" font-weight="800" fill="#0F766E">视频乙：硬核深度科普（克制封面，低点击高沉浸）</text>
+  <text x="564" y="427" font-size="10.5" fill="#475569">日志：曝光 N = 100 次 ｜ 点击 K = 3 次 ｜ 每次看 200s（总时长 ∑T = 600s）</text>
+  <line x1="564" y1="437" x2="986" y2="437" stroke="#99F6E4" stroke-width="1"/>
+  <text x="564" y="458" font-size="11" font-weight="600" fill="#475569">• 传统 CTR 排序分：p = 3 / 100 = 3.0%    → 不及甲的三分之一，遭埋没</text>
+  <text x="564" y="482" font-size="11" font-weight="800" fill="#0F766E">• 加权 LR 赔率输出：e^(z*) = 600 / (100 - 3) = 6.186 秒 → 压倒性胜出！</text>
+  <text x="564" y="504" font-size="10" fill="#0F766E">  (真实期望时长 E[T] = 6.00s，排序分达到标题党甲的 18.6 倍！)</text>
+</svg>

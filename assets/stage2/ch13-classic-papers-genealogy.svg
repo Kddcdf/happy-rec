@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 568" width="1060" height="568" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- 浅色圆角底板（兼容 GitHub 暗色模式） -->
+  <rect x="0" y="0" width="1060" height="568" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主副标题 -->
+  <text x="530" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#0F172A">2016–2023 判别式工业推荐经典论文技术演进谱系图</text>
+  <text x="530" y="55" text-anchor="middle" font-size="12" fill="#475569">每一篇里程碑论文均直击前代线上核心瓶颈：双阶段漏斗与价值对齐 → 候选局部激活 → 参数与样本双空间多任务 → 万级序列与算力协同</text>
+
+  <!-- ==================== 顶部四阶段时间轴导航栏 ==================== -->
+  <rect x="24" y="70" width="232" height="32" rx="6" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="140" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">① 2016 · 深度漏斗与时长奠基</text>
+
+  <rect x="276" y="70" width="242" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="397" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">② 2018 · 局部激活与稀疏正则</text>
+
+  <rect x="538" y="70" width="262" height="32" rx="6" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1.2"/>
+  <text x="669" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">③ 2018–2022 · 多任务双空间解耦</text>
+
+  <rect x="820" y="70" width="216" height="32" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="928" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">④ 2020–2023 · 万级序列与算力</text>
+
+  <!-- ==================== 第 1 列：YouTubeDNN (2016) ==================== -->
+  <rect x="24" y="114" width="232" height="366" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="36" y="126" width="136" height="20" rx="10" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1"/>
+  <text x="104" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">RecSys 2016 · Google</text>
+
+  <text x="38" y="169" font-size="16" font-weight="800" fill="#0F172A">YouTubeDNN</text>
+  <text x="38" y="187" font-size="11.5" font-weight="600" fill="#1E3A8A">双阶段深度漏斗与期望时长对齐</text>
+
+  <!-- 前代痛点框 -->
+  <rect x="36" y="198" width="208" height="54" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="44" y="215" font-size="10.5" font-weight="700" fill="#BE123C">攻克痛点：</text>
+  <text x="44" y="231" font-size="10" fill="#881337">• 浅层矩阵分解难融海量异构信号</text>
+  <text x="44" y="246" font-size="10" fill="#881337">• 纯 CTR 排序纵容高点击标题党</text>
+
+  <!-- 核心贡献框 -->
+  <rect x="36" y="260" width="208" height="148" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="44" y="278" font-size="11" font-weight="700" fill="#1E3A8A">五大工业级神来之笔：</text>
+  <text x="44" y="296" font-size="10" fill="#334155">1. 召回转为极端多分类 + 线上 ANN</text>
+  <text x="44" y="314" font-size="10" fill="#334155">2. 非对称时序预测（禁随机留一）</text>
+  <text x="44" y="332" font-size="10" fill="#334155">3. 单用户样本限额防重度用户垄断</text>
+  <text x="44" y="350" font-size="10" fill="#334155">4. Example Age 零开销融合新鲜度</text>
+  <text x="44" y="368" font-size="10" font-weight="700" fill="#0F766E">5. 加权 LR 使 e^z ≈ E[T] 抗标题党</text>
+  <text x="44" y="388" font-size="9.5" fill="#64748B">   (外加 √x, x, x² 零成本增强非线性)</text>
+
+  <!-- 遗留矛盾框 -->
+  <rect x="36" y="416" width="208" height="52" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="44" y="433" font-size="10.5" font-weight="700" fill="#475569">留给后世的瓶颈：</text>
+  <text x="44" y="449" font-size="10" fill="#475569">平均池化将多元兴趣压成固定死向量；</text>
+  <text x="44" y="463" font-size="10" fill="#475569">单一时长目标缺精细多任务协同。</text>
+
+  <!-- 列 1 → 列 2 箭头 -->
+  <line x1="256" y1="295" x2="272" y2="295" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- ==================== 第 2 列：DIN & DIEN (2018-2019) ==================== -->
+  <rect x="276" y="114" width="242" height="366" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <rect x="288" y="126" width="142" height="20" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="359" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">KDD 2018 · 阿里妈妈</text>
+
+  <text x="290" y="169" font-size="16" font-weight="800" fill="#0F172A">DIN (及 DIEN '19)</text>
+  <text x="290" y="187" font-size="11.5" font-weight="600" fill="#B45309">候选局部激活与十亿稀疏防过拟合</text>
+
+  <!-- 前代痛点框 -->
+  <rect x="288" y="198" width="218" height="54" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="296" y="215" font-size="10.5" font-weight="700" fill="#BE123C">攻克痛点：</text>
+  <text x="296" y="231" font-size="10" fill="#881337">• 固定瓶颈向量无法承载跨类目兴趣</text>
+  <text x="296" y="246" font-size="10" fill="#881337">• 十亿维稀疏 ID 在第 2 轮即过拟合</text>
+
+  <!-- 核心贡献框 -->
+  <rect x="288" y="260" width="218" height="148" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1"/>
+  <text x="296" y="278" font-size="11" font-weight="700" fill="#B45309">架构与训练基建双突破：</text>
+  <text x="296" y="296" font-size="10" fill="#334155">1. Target Attention 随候选动态激活</text>
+  <text x="296" y="314" font-size="10" fill="#334155">2. 严禁 Softmax 归一化以保留强度</text>
+  <text x="296" y="332" font-size="10" font-weight="700" fill="#0F766E">3. Mini-batch Aware 自适应 L2 正则</text>
+  <text x="296" y="350" font-size="10" fill="#334155">4. Dice 激活函数自适应数据均值方差</text>
+  <text x="296" y="368" font-size="10" fill="#334155">5. 确立用户加权 GAUC 离线金标准</text>
+  <text x="296" y="388" font-size="9.5" fill="#64748B">   (DIEN 进一步用 AUGRU 刻画序列演化)</text>
+
+  <!-- 遗留矛盾框 -->
+  <rect x="288" y="416" width="218" height="52" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="296" y="433" font-size="10.5" font-weight="700" fill="#475569">留给后世的瓶颈：</text>
+  <text x="296" y="449" font-size="10" fill="#475569">O(K·L) 实时注意力将序列长度锁死在</text>
+  <text x="296" y="463" font-size="10" fill="#475569">百级以内，无法回溯终生万级行为。</text>
+
+  <!-- 列 2 → 列 3 分叉箭头 -->
+  <path d="M 518 250 L 528 250 L 528 202 L 534 202" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <path d="M 518 330 L 528 330 L 528 388 L 534 388" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- ==================== 第 3 列：多任务双子星 MMoE & ESMM ==================== -->
+  <!-- 上卡：MMoE -> PLE (参数空间) -->
+  <rect x="538" y="114" width="262" height="176" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+  <rect x="550" y="124" width="184" height="19" rx="9" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="642" y="137" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">KDD '18 Google → RecSys '20 腾讯</text>
+
+  <text x="550" y="162" font-size="15" font-weight="800" fill="#0F172A">MMoE → PLE</text>
+  <text x="666" y="162" font-size="11" font-weight="700" fill="#0F766E">【参数空间解耦】</text>
+
+  <rect x="550" y="171" width="238" height="108" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="558" y="188" font-size="10" font-weight="700" fill="#BE123C">痛点：低相关任务共享底层引发负迁移</text>
+  <text x="558" y="206" font-size="10" fill="#334155">• 多专家并行 + 任务专属 Softmax 门控</text>
+  <text x="558" y="223" font-size="10" fill="#334155">• 正弦波合成实验严谨验证相关性边界</text>
+  <text x="558" y="240" font-size="10" fill="#334155">• 防坍缩：窄方差初始化 + Expert Dropout</text>
+  <text x="558" y="257" font-size="10" font-weight="600" fill="#0F766E">• 演进：PLE 隔离专属与共享专家破跷跷板</text>
+
+  <!-- 下卡：ESMM -> ESCM² (样本空间) -->
+  <rect x="538" y="304" width="262" height="176" rx="10" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.6"/>
+  <rect x="550" y="314" width="184" height="19" rx="9" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1"/>
+  <text x="642" y="327" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">SIGIR '18 阿里 → SIGIR '22 ESCM²</text>
+
+  <text x="550" y="352" font-size="15" font-weight="800" fill="#0F172A">ESMM → ESCM²</text>
+  <text x="672" y="352" font-size="11" font-weight="700" fill="#0369A1">【样本空间对齐】</text>
+
+  <rect x="550" y="361" width="238" height="108" rx="6" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1"/>
+  <text x="558" y="378" font-size="10" font-weight="700" fill="#BE123C">痛点：点击子集训 CVR 陷 SSB 与稀疏</text>
+  <text x="558" y="396" font-size="10" fill="#334155">• 全空间乘法链 pCTCVR = pCTR × pCVR</text>
+  <text x="558" y="413" font-size="10" fill="#334155">• 弃概率除法防分母趋零引发数值爆炸</text>
+  <text x="558" y="430" font-size="10" fill="#334155">• 共享底层 Embedding 借点击样本解稀疏</text>
+  <text x="558" y="447" font-size="10" font-weight="600" fill="#0369A1">• 演进：ESCM² 引入因果 IPS 彻底无偏纠偏</text>
+
+  <!-- 列 3 → 列 4 箭头 -->
+  <line x1="800" y1="202" x2="816" y2="202" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="800" y1="388" x2="816" y2="388" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- ==================== 第 4 列：超长序列与算力感知演进 ==================== -->
+  <!-- 上卡：SIM -> TWIN -->
+  <rect x="820" y="114" width="216" height="176" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.6"/>
+  <rect x="832" y="124" width="162" height="19" rx="9" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="913" y="137" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">CIKM '20 阿里 → KDD '23 快手</text>
+
+  <text x="832" y="162" font-size="15" font-weight="800" fill="#0F172A">SIM → TWIN</text>
+  <text x="832" y="179" font-size="11" font-weight="700" fill="#1E3A8A">终生万级行为序列两阶段检索</text>
+
+  <rect x="832" y="188" width="192" height="90" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="840" y="206" font-size="10" fill="#334155">• GSU 从 10⁴ 历史粗筛 Top-50</text>
+  <text x="840" y="224" font-size="10" fill="#334155">• ESU 对子序列执行精细注意力</text>
+  <text x="840" y="242" font-size="10" fill="#334155">• TWIN 让粗筛与精算共享同一套</text>
+  <text x="840" y="259" font-size="10" fill="#334155">  Target Attention 消除不一致</text>
+
+  <!-- 下卡：COLD -> 生成式前沿 -->
+  <rect x="820" y="304" width="216" height="176" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <rect x="832" y="314" width="162" height="19" rx="9" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="913" y="327" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">DLP-KDD '20 阿里 → 生成式</text>
+
+  <text x="832" y="352" font-size="15" font-weight="800" fill="#0F172A">COLD 算力感知架构</text>
+  <text x="832" y="369" font-size="11" font-weight="700" fill="#B45309">算法与 GPU 硬件协同设计</text>
+
+  <rect x="832" y="378" width="192" height="90" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1"/>
+  <text x="840" y="396" font-size="10" fill="#334155">• 打破粗排双塔零交叉表达上限</text>
+  <text x="840" y="414" font-size="10" fill="#334155">• SE 特征通道剪枝 + FP16 加速</text>
+  <text x="840" y="432" font-size="10" font-weight="600" fill="#1E3A8A">• 终极拷问：多级漏斗截断损失 →</text>
+  <text x="840" y="449" font-size="10" font-weight="600" fill="#1E3A8A">  催生 HSTU / OneRec 生成式变革</text>
+
+  <!-- ==================== 底部工业演进铁律横幅 ==================== -->
+  <rect x="24" y="494" width="1012" height="56" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="38" y="516" font-size="11" font-weight="700" fill="#0F172A">工业论文精读主线总结：</text>
+  <text x="168" y="516" font-size="11" fill="#334155">顶级工业论文从不靠盲目堆叠网络层数取胜，而是紧扣「算力延迟红线、样本空间无偏性与商业北极星指标」三大命门。</text>
+  <text x="38" y="537" font-size="11" fill="#475569">现代工业精排标准底座正是它们的合体：底层共享稀疏表征（自适应 L2）+ 序列局部激活（DIN/SIM）+ 中层多专家解耦（MMoE/PLE）+ 顶层全空间概率链（ESMM）。</text>
+</svg>
