@@ -189,7 +189,7 @@ $$
 <p align="center"><img src="../assets/stage2/ch11-dpp-volume-diversity.svg" alt="DPP 行列式点过程的平行多面体体积直觉与核矩阵三明治分解" width="94%"/></p>
 <p align="center"><em>图 11-1：DPP 几何本质与核矩阵分解 —— 同质共线向量压扁平行四边形致行列式坍缩，正交异质向量撑满空间体积获高概率胜出</em></p>
 
-#### 1. 质量—多样性分解核矩阵 mathbfL 的优雅构造
+#### 1. 质量—多样性分解核矩阵 `L` 的优雅构造
 
 设上游精排送来 $N$ 个候选物品 $\mathcal{R} = \lbrace 1, 2, \dots, N \rbrace$ 。对于每一个候选物品 $i$ ，我们手中握有两项基础材料：
 1. **单品质量标量** $r _ i > 0$ ：代表用户 $u$ 对物品 $i$ 的精排偏好得分（越大代表物品自身越优质相关）；
@@ -536,23 +536,19 @@ $$
    - $L _ {AA} = r _ A^2 = 1.00$ ， $L _ {BB} = r _ B^2 = 0.64$ ， $L _ {AB} = L _ {BA} = 1.0 \times 0.8 \times 0.8 = 0.64$ ；
    - 核子矩阵与行列式为：
 
-$$
-\mathbf{L}_{\{A,B\}} = \begin{bmatrix} 1.00 & 0.64 \\ 0.64 & 0.64 \end{bmatrix} \implies \det\big(\mathbf{L}_{\{A,B\}}\big) = 1.00 \times 0.64 - 0.64^2 = 0.64 - 0.4096 = \mathbf{0.2304}
-$$
+$\displaystyle L _ {AA} = 1.00,\; L _ {BB} = 0.64,\; L _ {AB} = 0.64 \implies \det\big(\mathbf{L} _ {\lbrace A,B \rbrace}\big) = 1.00 \times 0.64 - 0.64^2 = 0.64 - 0.4096 = \mathbf{0.2304}$
 
    - **几何面积验证**：质量加权向量分别为 $\mathbf{b} _ A = [1.0, \; 0.0]^\top$ （底边长 1.0）与 $\mathbf{b} _ B = 0.8 \times [0.8, \; 0.6]^\top = [0.64, \; 0.48]^\top$ （相对于水平底边的垂直高恰好是纵坐标 $h = 0.48$ ！）。因此两者张成的平行四边形面积 $\text{Area} = \text{底} \times \text{高} = 1.0 \times 0.48 = 0.48$ ，面积的平方 $\text{Area}^2 = 0.48^2 = \mathbf{0.2304}$ ，与行列式毫厘不差！
 
 2. **对正交子集** $\lbrace A, C \rbrace$ ：
    - 余弦相似度 $S _ {AC} = \mathbf{v} _ A^\top \mathbf{v} _ C = 0$ ；
-   - $\mathbf{L} _ {\lbrace A,C \rbrace} = \begin{bmatrix} 1.00 & 0.00 \\ 0.00 & 0.64 \end{bmatrix} \implies \det\big(\mathbf{L} _ {\lbrace A,C \rbrace}\big) = 1.00 \times 0.64 - 0 = \mathbf{0.6400}$ （对应宽 1.0、高 0.8 的标准矩形面积平方 $0.8^2 = 0.6400 > 0.2304$ ，正交子集 $\lbrace A, C \rbrace$ 显著胜出）。
+   - $\mathbf{L} _ {\lbrace A,C \rbrace} = \mathrm{diag}(1.00,\; 0.64) \implies \det\big(\mathbf{L} _ {\lbrace A,C \rbrace}\big) = 1.00 \times 0.64 - 0 = \mathbf{0.6400}$ （对应宽 1.0、高 0.8 的标准矩形面积平方 $0.8^2 = 0.6400 > 0.2304$ ，正交子集 $\lbrace A, C \rbrace$ 显著胜出）。
 
 **第二问：三维视角看二维共面子集** $\lbrace A, B, C \rbrace$ **的行列式与高阶冗余捕获**
 - **几何体积秒断结果**： $\mathbf{b} _ A, \mathbf{b} _ B, \mathbf{b} _ C$ 全部位于同一个二维平面 $\mathbb{R}^2$ 内（三个二维向量必然线性相关共面！），它们在三维空间中张成的三维平行六面体沿第三维的高度为 0，**三维体积严格为 0**，因此无需展开即可断言 $\det(\mathbf{L} _ {\lbrace A,B,C \rbrace}) = \mathbf{0}$ ！
 - **代数展开精确验算**：补算 $S _ {BC} = \mathbf{v} _ B^\top \mathbf{v} _ C = 0.6$ ，则 $L _ {BC} = 0.8 \times 0.6 \times 0.8 = 0.384$ 。按第一行展开三阶行列式：
 
-$$
-\det \begin{bmatrix} 1.00 & 0.64 & 0.00 \\ 0.64 & 0.64 & 0.384 \\ 0.00 & 0.384 & 0.64 \end{bmatrix} = 1.00 \times (0.64^2 - 0.384^2) - 0.64 \times (0.64 \times 0.64 - 0) = (0.4096 - 0.147456) - 0.262144 = \mathbf{0}
-$$
+$\displaystyle \det\big(\mathbf{L} _ {\lbrace A,B,C \rbrace}\big) = 1.00 \times (0.64^2 - 0.384^2) - 0.64 \times (0.64 \times 0.64 - 0) = (0.4096 - 0.147456) - 0.262144 = \mathbf{0}$
 
 - **相对 `MMR` 的核心升维优势（面试点睛句）**：若已选集合为正交的 $\lbrace A, C \rbrace$ ，再考察候选 $B$ ，由于 $\mathbf{v} _ B = 0.8\mathbf{v} _ A + 0.6\mathbf{v} _ C$ 完全由已选两物品线性表出（零新维度增量），`DPP` 算出的残余正交垂高 $d _ B^2 = 0$ ，直接将其一票否决；而 `MMR` 只看逐对极值 $\max(S _ {BA}, S _ {BC}) = \max(0.8, 0.6) = 0.8$ ，完全意识不到 $B$ 剩下的 0.6 分量也早已被 $C$ 彻底占满，这正是行列式度量**子空间联合张成体积**对逐对启发式距离的降维打击。
 

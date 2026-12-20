@@ -509,9 +509,7 @@ flowchart TD
 **完整定量推导与架构得分脉络**：
 1. **核算硬件机器平衡点**：
 
-$$
-I_{\text{ridge}} = \frac{1000 \times 10^{12}\text{ FLOPs/s}}{3.2 \times 10^{12}\text{ Bytes/s}} = \mathbf{312.5\text{ FLOPs/Byte}}
-$$
+   $\displaystyle I _ {\text{ridge}} = \frac{1000 \times 10^{12}\text{ FLOPs/s}}{3.2 \times 10^{12}\text{ Bytes/s}} = \mathbf{312.5\text{ FLOPs/Byte}}$
 
    即每从显存读写 1 字节数据，芯片至少要执行 312.5 次浮点运算才能跑满 Tensor Core；若实际算术强度 $I < 312.5$ ，理论最大可达算力上限将被硬锁死在 $I \times \mathcal{B} _ {\text{mem}}$ ，此时的 `MFU` 上限仅为 $\frac{I}{312.5}$ 。
 2. **剖析传统 `DLRM` 为什么 `MFU` 仅约 4%**：
@@ -536,15 +534,11 @@ $$
 **标准公式默写**：
 - **`STE` 前向离散、反向直通统一表达式**：
 
-$$
-\mathbf{z}_q^{\text{STE}} = \mathbf{z}_e + \text{sg}\big[\mathbf{e}_{k^*} - \mathbf{z}_e\big], \qquad k^{*} = \arg\min_{k \in \{1,\dots,K\}} \|\mathbf{z}_e - \mathbf{e}_k\|_2^2
-$$
+$\displaystyle \mathbf{z} _ q^{\text{STE}} = \mathbf{z} _ e + \text{sg}\big[\mathbf{e} _ {k^\ast } - \mathbf{z} _ e\big], \qquad k^{\ast } = \arg\min _ {k \in \lbrace 1,\dots,K\rbrace } \|\mathbf{z} _ e - \mathbf{e} _ k\| _ 2^2$
 
 - **`VQ-VAE` 三项完整损失函数**：
 
-$$
-\mathcal{L}_{\text{VQ-VAE}} = \underbrace{\|\mathbf{x} - g_\phi(\mathbf{z}_q^{\text{STE}})\|_2^2}_{\mathcal{L}_{\text{recon}}} + \underbrace{\|\text{sg}[\mathbf{z}_e] - \mathbf{e}_{k^*}\|_2^2}_{\mathcal{L}_{\text{codebook}}} + \underbrace{\beta \|\mathbf{z}_e - \text{sg}[\mathbf{e}_{k^*}]\|_2^2}_{\mathcal{L}_{\text{commit}}}
-$$
+$\displaystyle \mathcal{L} _ {\text{VQ-VAE}} = \underbrace{\|\mathbf{x} - g _ \phi(\mathbf{z} _ q^{\text{STE}})\| _ 2^2} _ {\mathcal{L} _ {\text{recon}}} + \underbrace{\|\text{sg}[\mathbf{z} _ e] - \mathbf{e} _ {k^\ast }\| _ 2^2} _ {\mathcal{L} _ {\text{codebook}}} + \underbrace{\beta \|\mathbf{z} _ e - \text{sg}[\mathbf{e} _ {k^\ast }]\| _ 2^2} _ {\mathcal{L} _ {\text{commit}}}$
 
 **三连追问逐一击破**：
 1. **为什么** $\arg\min$ **截断梯度**：量化映射 $Q(\mathbf{z} _ e) = \mathbf{e} _ {k^{\ast}}$ 将连续空间 $\mathbb{R}^d$ 划分为 $K$ 个沃罗诺伊多面体胞腔（Voronoi Cells），属于**分段常数阶跃函数**。在每个胞腔内部， $\mathbf{z} _ e$ 的无穷小扰动不会改变最近邻归属， $\mathbf{z} _ q$ 恒为常向量，故雅可比矩阵 $\frac{\partial \mathbf{z} _ q}{\partial \mathbf{z} _ e} \equiv \mathbf{0}$ ；而在两个胞腔的中垂超平面边界上函数发生非连续跳变，导数不存在。由链式法则知重构误差传向编码器参数 $\theta$ 的梯度处处为零。
@@ -575,9 +569,7 @@ $$
    距离最小者为 $\mathbf{e} _ 1^{(1)}$ ，故 $c _ 1 = 1$ ，单层量化误差平方为 $E _ 1 = \mathbf{0.20}$ 。
    扣减得一阶残差：
 
-$$
-\mathbf{r}_1 = \mathbf{r}_0 - \mathbf{e}_1^{(1)} = (-1.80 - (-2.00),\; 2.40 - 2.00) = \mathbf{(0.20,\; 0.40)}
-$$
+   $\displaystyle \mathbf{r} _ 1 = \mathbf{r} _ 0 - \mathbf{e} _ 1^{(1)} = (-1.80 - (-2.00),\; 2.40 - 2.00) = \mathbf{(0.20,\; 0.40)}$
 
 2. **第 2 层最近邻量化与二阶残差** $\mathbf{r} _ 2$ ：
    计算 $\mathbf{r} _ 1 = (0.20,\; 0.40)$ 到 $\mathcal{C}^{(2)}$ 各码字的欧氏距离平方：
@@ -588,9 +580,7 @@ $$
    距离最小者为 $\mathbf{e} _ 1^{(2)}$ ，故 $c _ 2 = 1$ 。
    扣减得二阶残差：
 
-$$
-\mathbf{r}_2 = \mathbf{r}_1 - \mathbf{e}_1^{(2)} = (0.20 - 0.25,\; 0.40 - 0.35) = \mathbf{(-0.05,\; 0.05)}
-$$
+   $\displaystyle \mathbf{r} _ 2 = \mathbf{r} _ 1 - \mathbf{e} _ 1^{(2)} = (0.20 - 0.25,\; 0.40 - 0.35) = \mathbf{(-0.05,\; 0.05)}$
 
 3. **汇总最终结果与误差降幅**：
    - 生成的层次化语义 ID 为： $\text{SID} = (1,\; 1)$ ；

@@ -153,7 +153,7 @@ $$
    - 只要 `机械键盘` 在另一些样本里与 `深夜时段`、`数码测评` 共现过，梯度也会把 $\mathbf{v} _ 3$ 训练到相近的数码极客隐空间方向上；
    - 当线上首次遇到 `程序员 × 机械键盘` 这对陌生组合时，`FM` 直接计算内积 $\langle \mathbf{v} _ 1, \mathbf{v} _ 3 \rangle = 1.02 > 0$ ，成功完成了跨样本的**语义泛化推理**！
 
-### 8.2.2 一步不跳完整推导：将 O(kn^2) 双重求和神奇化简为 O(kn)
+### 8.2.2 一步不跳完整推导：将 `O(kn²)` 双重求和神奇化简为 `O(kn)`
 
 解决了内存参数量与稀疏泛化问题后，横亘在 `FM` 上线面前的还有最后一道算力难关：观察 `FM` 的二阶交叉项 $\sum _ {i=1}^{n-1}\sum _ {j=i+1}^n \langle \mathbf{v} _ i, \mathbf{v} _ j \rangle x _ i x _ j$ ，外层有两重嵌套求和循环，共有 $\frac{n(n-1)}{2}$ 对特征组合，每一对需要做一次长度为 $k$ 的向量点积。如果照着原始定义直接写代码求值，单条样本的前向计算时间复杂度高达 $\mathcal{O}(kn^2)$ ！在线上毫秒级延迟约束下，二次方复杂度是不可接受的性能毒药。
 
@@ -226,7 +226,7 @@ $$
 - **特征 2**（`时段=周五深夜`，类别特征）： $x _ 2 = 1.0$ ，隐向量 $\mathbf{v} _ 2 = [0.6, \; 0.5]^\top$ ；
 - **特征 3**（`近1小时数码类浏览时长归一化分`，连续特征）： $x _ 3 = 2.0$ ，隐向量 $\mathbf{v} _ 3 = [0.5, \; -0.2]^\top$ 。
 
-#### 方法一：按原始定义枚举全部 binom32 = 3 个特征对逐对求内积
+#### 方法一：按原始定义枚举全部 `C(3, 2) = 3` 个特征对逐对求内积
 
 1. **特征对** $(1, 2)$ ： $\langle \mathbf{v} _ 1, \mathbf{v} _ 2 \rangle x _ 1 x _ 2 = (0.8 \times 0.6 + 0.4 \times 0.5) \times (1.0 \times 1.0) = (0.48 + 0.20) \times 1.0 = \mathbf{0.68}$ ；
 2. **特征对** $(1, 3)$ ： $\langle \mathbf{v} _ 1, \mathbf{v} _ 3 \rangle x _ 1 x _ 3 = (0.8 \times 0.5 + 0.4 \times (-0.2)) \times (1.0 \times 2.0) = (0.40 - 0.08) \times 2.0 = 0.32 \times 2.0 = \mathbf{0.64}$ ；
@@ -322,7 +322,7 @@ $$
 其完整数学预测公式如下：
 
 $$
-\hat{y}_{\text{W\&D}}(\mathbf{x}) = \sigma\left( \mathbf{w}_{\text{wide}}^\top \big[\mathbf{x}, \, \boldsymbol{\phi}(\mathbf{x})\big] + \mathbf{w}_{\text{deep}}^\top \mathbf{a}^{(L)} + b \right)
+\hat{y}_{\text{WD}}(\mathbf{x}) = \sigma\left( \mathbf{w}_{\text{wide}}^\top \big[\mathbf{x}, \, \boldsymbol{\phi}(\mathbf{x})\big] + \mathbf{w}_{\text{deep}}^\top \mathbf{a}^{(L)} + b \right)
 $$
 
 我们逐项拆解两侧的分工与符号含义：
@@ -469,7 +469,7 @@ $$
 
   $\mathbf{x} _ l^\top \mathbf{w} _ l$ 是两个 $d$ 维向量的点积，只需 $d$ 次乘加运算就缩并成了一个**单一实数标量**，再用这个标量去乘向量 $\mathbf{x} _ 0$ 又只需 $d$ 次乘法！整层的浮点计算复杂度瞬间从 $\mathcal{O}(d^2)$ 降到了极致的线性 $\mathcal{O}(d)$ ！
 
-#### 3. 一针见血的数学审判：代数归纳证明 DCN v1 输出只是 mathbfx_0 的标量倍！
+#### 3. 一针见血的数学审判：代数归纳证明 DCN v1 输出只是 `x₀` 的标量倍！
 
 乍看之下，`DCN v1` 用每层 $2d$ 的微小参数和 $\mathcal{O}(d)$ 的线性耗时就拿下了 $L+1$ 阶全量特征交叉，简直像发现了免费午餐。然而天下从来没有免费的午餐——正是刚才让我们拍案叫绝的那个结合律括号 $(\mathbf{x} _ l^\top \mathbf{w} _ l)$ ，同时埋下了限制 `DCN v1` 表达上限的致命隐患！
 
@@ -509,7 +509,7 @@ $$
 1. **一维射线坍缩（Rank-1 Bottleneck）**：从线性变换矩阵的视角看， $\mathbf{x} _ 0 \mathbf{x} _ l^\top \mathbf{w} _ l$ 可以改写为 $(\mathbf{x} _ 0 \mathbf{w} _ l^\top) \mathbf{x} _ l$ ，即用变换矩阵 $\mathbf{M} _ l = \mathbf{x} _ 0 \mathbf{w} _ l^\top \in \mathbb{R}^{d \times d}$ 左乘输入 $\mathbf{x} _ l$ 。因为 $\mathbf{M} _ l$ 是两个列向量的外积，根据线性代数基本定理，**外积矩阵的秩满足** $\text{Rank}(\mathbf{M} _ l) \le 1$ ！无论堆多少层，向量 $\mathbf{x} _ L$ 始终被死死囚禁在初始向量 $\mathbf{x} _ 0$ 张成的**一维直线子空间**上，所有 $d$ 个特征维度被迫同涨同跌！（即便把非零常数偏置向量 $\mathbf{b} _ l$ 加回来，逐层展开后也不难验证， $\mathbf{x} _ L$ 依然只能落在由 $\mathbf{x} _ 0$ 和 $L$ 个与输入样本完全无关的固定静态向量 $\lbrace \mathbf{b} _ 0, \dots, \mathbf{b} _ {L-1} \rbrace$ 张成的至多 $L+1$ 维狭窄子空间里，特征间的交互权重耦合依然极其严重。）
 2. **多项式系数高度锁死**：虽然标量系数 $c _ L(\mathbf{x} _ 0)$ 展开后确实字面上包含了所有 $L+1$ 阶交叉单项式 $x _ {0,i} x _ {0,j} \dots$ ，但总共有 $\mathcal{O}(d^{L+1})$ 个交叉单项式的系数，竟然全是由区区 $L \times d$ 个参数强行因式分解绑定出来的，模型根本没有自由度去独立调高某一对特征交叉的同时压低另一对特征交叉！
 
-### 8.4.3 工业界常青霸主 DCN v2（2021）：满秩矩阵升级 + 低秩分解 mathbfU_l mathbfV_l^→p + 多专家混合（MoE）
+### 8.4.3 工业界常青霸主 DCN v2（2021）：满秩矩阵升级 + 低秩分解 `U_l V_l^T` + 多专家混合（MoE）
 
 看清了 `DCN v1` 因为“向量内积缩并成单一标量（秩-1 瓶颈）”而自缚手脚的病根，药方自然也就水到渠成了。2021 年，Google 搜索与广告排序团队推出了彻底治愈这一顽疾的 **DCN v2**，凭借卓越的“精度—算力性价比”，迅速取代 `DeepFM` 与 `DCN v1`，成为国内外各大互联网大厂（Google、Meta、字节、阿里、快手、美团等）精排主干网至今常青的工业级基座架构。
 
@@ -518,7 +518,7 @@ $$
 <p align="center"><img src="../assets/stage2/ch08-dcnv2-lowrank-cross.svg" alt="DCN v1秩1方向坍缩与DCN v2低秩多专家混合架构对比图" width="94%"/></p>
 <p align="center"><em>图 8-2：左：DCN v1 因标量内积导致输出困在 x₀ 一维射线上（Rank=1）；右：DCN v2 升级满秩矩阵并通过 U·Vᵀ 低秩多专家混合（MoE）实现高效高表达力交叉</em></p>
 
-#### 第一步：将权重列向量 mathbfw_l 升级为权重矩阵 mathbfW_l，释放逐维独立调制自由度
+#### 第一步：将权重列向量 `w_l` 升级为权重矩阵 `W_l`，释放逐维独立调制自由度
 
 `DCN v2` 首先对交叉层公式做了一处看似微小、实则脱胎换骨的手术——用尺寸为 $d \times d$ 的**满秩权重矩阵** $\mathbf{W} _ l \in \mathbb{R}^{d \times d}$ 替换掉原来的 $d$ 维列向量 $\mathbf{w} _ l$ ，并将外积替换为**逐元素哈达玛积（Hadamard Product，记作** $\odot$ ）：
 
@@ -540,8 +540,17 @@ $$
   2. 再算输出： $\mathbf{x} _ 1 = \mathbf{x} _ 0 \cdot \alpha _ 1 + \mathbf{x} _ 0 = (1 + 1) \times [1, \; 2]^\top = [\mathbf{2}, \; \mathbf{4}]^\top$ 。
   你换成任何别的权重试试（比如 $\mathbf{w} _ 0 = [-2, \; 0.5]^\top$ ，算得 $\alpha _ 1 = -1$ ， $\mathbf{x} _ 1 = [0, \; 0]^\top$ ；或者 $\mathbf{w} _ 0 = [0, \; 1]^\top$ ，算得 $\alpha _ 1 = 2$ ， $\mathbf{x} _ 1 = [3, \; 6]^\top$ ）。**无论参数怎么变，输出向量第二维永远死死等于第一维的 2 倍（** $x _ {1,2} / x _ {1,1} \equiv 2$ ）！想让第一维放大、第二维缩小？在 `DCN v1` 里门儿都没有！
 
-- **在 `DCN v2` 下**：设权重矩阵 $\mathbf{W} _ 0 = \begin{bmatrix} 2 & -0.5 \\ -1 & 0 \end{bmatrix}$ ：
-  1. 先算矩阵乘向量得到 2 维调制向量： $\mathbf{W} _ 0 \mathbf{x} _ 0 = \begin{bmatrix} 2 \times 1 + (-0.5) \times 2 \\ (-1) \times 1 + 0 \times 2 \end{bmatrix} = [\mathbf{1}, \; \mathbf{-1}]^\top$ （第 1 维获得 +1 倍正向增益，第 2 维同时获得 -1 倍反向抑制！）；
+- **在 `DCN v2` 下**：设二阶满秩权重矩阵 $\mathbf{W} _ 0$ 如下：
+
+$$
+\mathbf{W}_0 = \begin{bmatrix} 2 & -0.5 \\ -1 & 0 \end{bmatrix}
+$$
+
+  1. 先算矩阵乘向量得到 2 维调制向量（第 1 维获得 +1 倍正向增益，第 2 维同时获得 -1 倍反向抑制！）：
+
+$$
+\mathbf{W}_0 \mathbf{x}_0 = \begin{bmatrix} 2 \times 1 + (-0.5) \times 2 \\ (-1) \times 1 + 0 \times 2 \end{bmatrix} = \begin{bmatrix} \mathbf{1} \\ \mathbf{-1} \end{bmatrix}
+$$
   2. 再与 $\mathbf{x} _ 0$ 做逐元素哈达玛积并加残差：
 
 $$
@@ -550,7 +559,7 @@ $$
 
   输出从 $[1, \; 2]^\top$ 自由旋转到了 $[2, \; 0]^\top$ ，彻底挣脱了共线枷锁！
 
-#### 第三步：直面 O(d^2) 算力暴涨，用“低秩分解 + 多专家混合（MoE）”压回工业红线
+#### 第三步：直面 `O(d²)` 算力暴涨，用“低秩分解 + 多专家混合（MoE）”压回工业红线
 
 升级为满秩矩阵 $\mathbf{W} _ l \in \mathbb{R}^{d \times d}$ 虽然释放了满格表达力，但工程代价也随之而来：单层参数量与单样本计算复杂度从 `v1` 的 $\mathcal{O}(d)$ 瞬间飙升到了 $\mathcal{O}(d^2)$ ！
 算一笔真实的线上账：工业级精排通常有上百个特征域，拼接后的总输入维度 $d$ 普遍在 1024～2048 之间。假设 $d = 1024$ 、堆叠 $L = 3$ 层交叉网络，仅交叉部分的稠密矩阵就有 $3 \times 1024^2 \approx \mathbf{315\text{ 万}}$ 个参数，每次请求对 300 个候选做前向推理就要多消耗近 **20 亿次** 浮点运算，这在十毫秒级的精排预算里非常吃紧。
@@ -646,7 +655,7 @@ $$
 | **第四代** | **xDeepFM (CIN)** | 显式 $T+1$ 阶 + Deep 隐式 | 严格向量级 | 强制等维 $D$ | $\mathcal{O}(T m H^2 D + \text{MLP})$ | 严格保持高阶向量级显式交叉；但四维中间张量显存占用大、在线推理耗时过重，多用于竞赛与离线融合。 |
 | **第五代** | **AutoInt** | 多层动态自适应高阶 | 向量级（Token 级） | 需对齐至 $d$ | $\mathcal{O}(L M^2 d' H)$ | 多头自注意力动态分配交互权重，可解释性强；域数 $M$ 过大时需先做特征分组以控制二次方计算开销。 |
 
-*(注：表中 $n$ 为词表总特征数， $m$ 或 $M$ 为单样本非零特征域数， $k, D$ 为单域 Embedding 维度， $d$ 为全特征拼接总维度， $r$ 为低秩子空间秩， $K$ 为 MoE 专家数。)*
+(注：表中 $n$ 为词表总特征数， $m$ 或 $M$ 为单样本非零特征域数， $k, D$ 为单域 Embedding 维度， $d$ 为全特征拼接总维度， $r$ 为低秩子空间秩， $K$ 为 MoE 专家数。)
 
 <p align="center">
   <img src="../assets/plots/ch08_multiplicative_cross_vs_relu_error.png" alt="图 8-4a：真实二阶乘法交叉马鞍曲面 x₁·x₂（左）与浅层 ReLU 全连接网络分段线性逼近的残差热力图（右）" width="92%"/>
@@ -706,36 +715,26 @@ $$
 1. **五步无跳跃线性化简**：
    - **对称补全减对角线**：因 $\langle \mathbf{v} _ i, \mathbf{v} _ j \rangle x _ i x _ j$ 对称，严格上三角和等于全方阵和减去对角线（ $i=j$ ）和的一半：
 
-$$
-\sum_{i=1}^{n-1} \sum_{j=i+1}^{n} \langle \mathbf{v}_i, \mathbf{v}_j \rangle x_i x_j = \frac{1}{2} \left( \sum_{i=1}^{n} \sum_{j=1}^{n} \langle \mathbf{v}_i, \mathbf{v}_j \rangle x_i x_j - \sum_{i=1}^{n} \langle \mathbf{v}_i, \mathbf{v}_i \rangle x_i^2 \right)
-$$
+   $\displaystyle \sum _ {i=1}^{n-1} \sum _ {j=i+1}^{n} \langle \mathbf{v} _ i, \mathbf{v} _ j \rangle x _ i x _ j = \frac{1}{2} \left( \sum _ {i=1}^{n} \sum _ {j=1}^{n} \langle \mathbf{v} _ i, \mathbf{v} _ j \rangle x _ i x _ j - \sum _ {i=1}^{n} \langle \mathbf{v} _ i, \mathbf{v} _ i \rangle x _ i^2 \right)$
 
    - **展开** $k$ **维内积并交换求和号**：将 $\langle \mathbf{v} _ i, \mathbf{v} _ j \rangle = \sum _ {f=1}^{k} v _ {i,f} v _ {j,f}$ 代入，并把有限求和 $\sum _ {f=1}^{k}$ 提至最外层：
 
-$$
-= \frac{1}{2} \sum_{f=1}^{k} \left[ \sum_{i=1}^{n} \sum_{j=1}^{n} (v_{i,f} x_i)(v_{j,f} x_j) - \sum_{i=1}^{n} v_{i,f}^2 x_i^2 \right]
-$$
+   $\displaystyle = \frac{1}{2} \sum _ {f=1}^{k} \left[ \sum _ {i=1}^{n} \sum _ {j=1}^{n} (v _ {i,f} x _ i)(v _ {j,f} x _ j) - \sum _ {i=1}^{n} v _ {i,f}^2 x _ i^2 \right]$
 
    - **解耦独立下标化为完全平方**：第一项中 $(v _ {i,f} x _ i)$ 与内层求和变量 $j$ 无关，提出后两个单重求和相同：
 
-$$
-\sum_{i=1}^{n} (v_{i,f} x_i) \left(\sum_{j=1}^{n} v_{j,f} x_j\right) = \left(\sum_{i=1}^{n} v_{i,f} x_i\right)^2
-$$
+   $\displaystyle \sum _ {i=1}^{n} (v _ {i,f} x _ i) \left(\sum _ {j=1}^{n} v _ {j,f} x _ j\right) = \left(\sum _ {i=1}^{n} v _ {i,f} x _ i\right)^2$
 
    - **合并得最终公式**：
 
-$$
-\Phi_{\text{FM}}(\mathbf{x}) = \frac{1}{2} \sum_{f=1}^{k} \left[ \left(\sum_{i=1}^{n} v_{i,f} x_i\right)^2 - \sum_{i=1}^{n} v_{i,f}^2 x_i^2 \right]
-$$
+   $\displaystyle \Phi _ {\text{FM}}(\mathbf{x}) = \frac{1}{2} \sum _ {f=1}^{k} \left[ \left(\sum _ {i=1}^{n} v _ {i,f} x _ i\right)^2 - \sum _ {i=1}^{n} v _ {i,f}^2 x _ i^2 \right]$
 
    仅需遍历非零特征一次，时间复杂度为 $\mathcal{O}(kn)$ （稀疏非零数为 $m$ 时为 $\mathcal{O}(km)$ ）。
 
 2. **反向传播梯度与** $\mathcal{O}(1)$ **更新机制**：
    直接对化简后的公式关于某个特定的 $v _ {i,f}$ 求偏导（运用复合函数链式法则）：
 
-$$
-\frac{\partial \Phi_{\text{FM}}(\mathbf{x})}{\partial v_{i,f}} = \frac{1}{2} \left[ 2 \left(\sum_{j=1}^{n} v_{j,f} x_j\right) \cdot x_i - 2 v_{i,f} x_i^2 \right] = x_i \left(\sum_{j=1}^{n} v_{j,f} x_j\right) - v_{i,f} x_i^2
-$$
+   $\displaystyle \frac{\partial \Phi _ {\text{FM}}(\mathbf{x})}{\partial v _ {i,f}} = \frac{1}{2} \left[ 2 \left(\sum _ {j=1}^{n} v _ {j,f} x _ j\right) \cdot x _ i - 2 v _ {i,f} x _ i^2 \right] = x _ i \left(\sum _ {j=1}^{n} v _ {j,f} x _ j\right) - v _ {i,f} x _ i^2$
 
    由于公共项 $S _ f = \sum _ {j=1}^{n} v _ {j,f} x _ j$ 在前向传播时已经计算并缓存（长度为 $k$ 的向量），反向传播求任意非零特征分量 $v _ {i,f}$ 的梯度只需做两次乘法和一次减法，单参数梯度耗时严格为 $\mathcal{O}(1)$ ！
 
@@ -801,7 +800,7 @@ $$
 
 ---
 
-### 第 4 题：【面试深水区数学证明】手证 DCN v1 每一层输出本质只是初始向量 mathbfx_0 的标量倍
+### 第 4 题：【面试深水区数学证明】手证 DCN v1 每一层输出本质只是初始向量 `x₀` 的标量倍
 
 **题目描述**：`DCN v1` 交叉层公式为 $\mathbf{x} _ {l+1} = \mathbf{x} _ 0 \mathbf{x} _ l^\top \mathbf{w} _ l + \mathbf{b} _ l + \mathbf{x} _ l$ （其中 $\mathbf{x} _ 0, \mathbf{x} _ l, \mathbf{w} _ l, \mathbf{b} _ l \in \mathbb{R}^d$ ）。
 1. 请在忽略偏置项（令 $\mathbf{b} _ l = \mathbf{0}$ ）的前提下，用数学归纳法严格证明：对于任意层数 $L \ge 1$ ，输出 $\mathbf{x} _ L$ 恒为初始输入 $\mathbf{x} _ 0$ 的标量倍（即 $\mathbf{x} _ L = c _ L(\mathbf{x} _ 0) \cdot \mathbf{x} _ 0$ ），并写出标量函数 $c _ L(\mathbf{x} _ 0)$ 的显式连乘表达式；
@@ -817,36 +816,28 @@ $$
 1. **无偏置（** $\mathbf{b} _ l = \mathbf{0}$ **）时的严格数学归纳证明**：
    - **归纳基（** $L = 1$ ）：当 $l = 0$ 时，利用标量内积结合律 $(\mathbf{x} _ 0^\top \mathbf{w} _ 0) \in \mathbb{R}$ ：
 
-$$
-\mathbf{x}_1 = \mathbf{x}_0 (\mathbf{x}_0^\top \mathbf{w}_0) + \mathbf{x}_0 = \big(1 + \mathbf{x}_0^\top \mathbf{w}_0\big) \mathbf{x}_0
-$$
+   $\displaystyle \mathbf{x} _ 1 = \mathbf{x} _ 0 (\mathbf{x} _ 0^\top \mathbf{w} _ 0) + \mathbf{x} _ 0 = \big(1 + \mathbf{x} _ 0^\top \mathbf{w} _ 0\big) \mathbf{x} _ 0$
 
      令实标量 $c _ 1(\mathbf{x} _ 0) = 1 + \mathbf{x} _ 0^\top \mathbf{w} _ 0 \in \mathbb{R}$ ，命题在 $L=1$ 时成立。
    - **归纳假设**：假设当层数为 $l$ （ $l \ge 1$ ）时命题成立，即 $\mathbf{x} _ l = c _ l(\mathbf{x} _ 0) \mathbf{x} _ 0$ ，其中 $c _ l(\mathbf{x} _ 0) = \prod _ {k=0}^{l-1} (1 + \mathbf{x} _ 0^\top \mathbf{w} _ k) \in \mathbb{R}$ 。
    - **归纳递推（** $l \to l+1$ ）：将归纳假设代入第 $l+1$ 层公式：
 
-$$
-\begin{aligned}
-\mathbf{x}_{l+1} &= \mathbf{x}_0 \big( c_l(\mathbf{x}_0) \mathbf{x}_0 \big)^\top \mathbf{w}_l + c_l(\mathbf{x}_0) \mathbf{x}_0 \\
-&= c_l(\mathbf{x}_0) (\mathbf{x}_0^\top \mathbf{w}_l) \mathbf{x}_0 + c_l(\mathbf{x}_0) \mathbf{x}_0 \\
-&= c_l(\mathbf{x}_0) \big(1 + \mathbf{x}_0^\top \mathbf{w}_l\big) \mathbf{x}_0
-\end{aligned}
-$$
+   $\displaystyle \mathbf{x} _ {l+1} = \mathbf{x} _ 0 \big( c _ l(\mathbf{x} _ 0) \mathbf{x} _ 0 \big)^\top \mathbf{w} _ l + c _ l(\mathbf{x} _ 0) \mathbf{x} _ 0$
+
+   $\displaystyle = c _ l(\mathbf{x} _ 0) (\mathbf{x} _ 0^\top \mathbf{w} _ l) \mathbf{x} _ 0 + c _ l(\mathbf{x} _ 0) \mathbf{x} _ 0$
+
+   $\displaystyle = c _ l(\mathbf{x} _ 0) \big(1 + \mathbf{x} _ 0^\top \mathbf{w} _ l\big) \mathbf{x} _ 0$
 
      令 $c _ {l+1}(\mathbf{x} _ 0) = c _ l(\mathbf{x} _ 0)(1 + \mathbf{x} _ 0^\top \mathbf{w} _ l) = \prod _ {k=0}^{l} (1 + \mathbf{x} _ 0^\top \mathbf{w} _ k) \in \mathbb{R}$ ，可见 $\mathbf{x} _ {l+1}$ 依然是 $\mathbf{x} _ 0$ 的纯标量倍。由数学归纳法知，对一切 $L \ge 1$ 命题恒成立！
 
 2. **进阶追问满分回答（当** $\mathbf{b} _ l \neq \mathbf{0}$ **时会怎样）**：
    - 加上非零偏置 $\mathbf{b} _ l$ 后，展开第 1 层为 $\mathbf{x} _ 1 = (1 + \mathbf{x} _ 0^\top \mathbf{w} _ 0)\mathbf{x} _ 0 + \mathbf{b} _ 0$ ；再代入第 2 层：
 
-$$
-\mathbf{x}_2 = \mathbf{x}_0 \big[(1 + \mathbf{x}_0^\top \mathbf{w}_0)\mathbf{x}_0^\top \mathbf{w}_1 + \mathbf{b}_0^\top \mathbf{w}_1\big] + \mathbf{b}_1 + (1 + \mathbf{x}_0^\top \mathbf{w}_0)\mathbf{x}_0 + \mathbf{b}_0 = \tilde{c}_2(\mathbf{x}_0) \mathbf{x}_0 + (\mathbf{b}_0 + \mathbf{b}_1)
-$$
+   $\displaystyle \mathbf{x} _ 2 = \mathbf{x} _ 0 \big[(1 + \mathbf{x} _ 0^\top \mathbf{w} _ 0)\mathbf{x} _ 0^\top \mathbf{w} _ 1 + \mathbf{b} _ 0^\top \mathbf{w} _ 1\big] + \mathbf{b} _ 1 + (1 + \mathbf{x} _ 0^\top \mathbf{w} _ 0)\mathbf{x} _ 0 + \mathbf{b} _ 0 = \tilde{c} _ 2(\mathbf{x} _ 0) \mathbf{x} _ 0 + (\mathbf{b} _ 0 + \mathbf{b} _ 1)$
 
    - **看穿惊人真相**：哪怕保留了全部非零偏置 $\mathbf{b} _ 0, \dots, \mathbf{b} _ {L-1}$ ，把递推式彻底展开后会发现—— $\mathbf{b} _ {l}$ 与 $\mathbf{w} _ m$ 的内积 $\mathbf{b} _ l^\top \mathbf{w} _ m$ 还是标量并最终乘回到 $\mathbf{x} _ 0$ 头上！因此任意第 $L$ 层的最终输出严格满足：
 
-$$
-\mathbf{x}_L = \tilde{c}_L(\mathbf{x}_0) \cdot \mathbf{x}_0 + \sum_{l=0}^{L-1} \mathbf{b}_l
-$$
+   $\displaystyle \mathbf{x} _ L = \tilde{c} _ L(\mathbf{x} _ 0) \cdot \mathbf{x} _ 0 + \sum _ {l=0}^{L-1} \mathbf{b} _ l$
 
    - 也就是说，**所有与输入样本** $\mathbf{x} _ 0$ **有关的动态交叉变化项，依然 100% 被锁死在** $\mathbf{x} _ 0$ **这同一条一维射线上**，偏置项之和 $\sum \mathbf{b} _ l$ 只不过是在最后给所有样本统一平移了一个固定不变的常数向量而已！其单层交叉算子矩阵 $\mathbf{M} _ l = \mathbf{x} _ 0 \mathbf{w} _ l^\top$ 的秩 $\text{Rank}(\mathbf{M} _ l) = 1$ 的本质缺陷丝毫没有因为偏置项的存在而得到缓解。答出这一点，面试官绝对刮目相看！
 

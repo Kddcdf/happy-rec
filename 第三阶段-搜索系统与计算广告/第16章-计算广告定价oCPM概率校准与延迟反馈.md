@@ -518,15 +518,11 @@ $$
 **完整贝叶斯证明**：
 1. 记保留进采样训练集的事件为 $S = 1$ ，有 $P(S=1 \mid Y=1) = 1$ ， $P(S=1 \mid Y=0) = r$ 。由贝叶斯公式：
 
-$$
-p_{\text{sub}}(x) = P(Y=1 \mid S=1, x) = \frac{1 \cdot p_{\text{true}}(x)}{1 \cdot p_{\text{true}}(x) + r \big(1 - p_{\text{true}}(x)\big)}
-$$
+   $\displaystyle p _ {\text{sub}}(x) = P(Y=1 \mid S=1, x) = \frac{1 \cdot p _ {\text{true}}(x)}{1 \cdot p _ {\text{true}}(x) + r \big(1 - p _ {\text{true}}(x)\big)}$
 
 2. 取对数赔率（Logit）比：
 
-$$
-z_{\text{sub}} = \ln \frac{p_{\text{sub}}(x)}{1 - p_{\text{sub}}(x)} = \ln \frac{p_{\text{true}}(x)}{r \big(1 - p_{\text{true}}(x)\big)} = \ln \frac{p_{\text{true}}(x)}{1 - p_{\text{true}}(x)} - \ln r = z_{\text{true}} - \ln r
-$$
+   $\displaystyle z _ {\text{sub}} = \ln \frac{p _ {\text{sub}}(x)}{1 - p _ {\text{sub}}(x)} = \ln \frac{p _ {\text{true}}(x)}{r \big(1 - p _ {\text{true}}(x)\big)} = \ln \frac{p _ {\text{true}}(x)}{1 - p _ {\text{true}}(x)} - \ln r = z _ {\text{true}} - \ln r$
 
    移项得 $z _ {\text{true}} = 1 \cdot z _ {\text{sub}} + \ln r$ ，即 $p _ {\text{true}}(x) = \sigma(z _ {\text{sub}} + \ln r) = \frac{p _ {\text{sub}}(x)}{p _ {\text{sub}}(x) + (1 - p _ {\text{sub}}(x))/r}$ ，证毕（切忌误写为线性乘以 $r$ ）。
 

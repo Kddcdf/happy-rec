@@ -489,7 +489,7 @@ $$
 
 ## 本章笔试与面试实战题库
 
-### 第 1 题：【高频必考 · 手算辨析】为什么 `DIN` 的目标注意力权重 w_j 故意不做 `Softmax` 归一化？如果强行加上 `Softmax` 会在什么样本上翻车？不做 `Softmax` 时线上又该如何防范数值失控？
+### 第 1 题：【高频必考 · 手算辨析】为什么 `DIN` 的目标注意力权重 `w_j` 故意不做 `Softmax` 归一化？如果强行加上 `Softmax` 会在什么样本上翻车？不做 `Softmax` 时线上又该如何防范数值失控？
 
 **面试官追问**：NLP 的 `Transformer` 里注意力都必须加 `Softmax` 且除以 $\sqrt{d _ k}$ ，为什么搬到推荐系统的 `DIN` 里反而要把 `Softmax` 删掉？请现场写一组小数字算给我看。
 
@@ -524,18 +524,14 @@ $$
 **严谨数学表达式与机理拆解**：
 1. **自适应正则化（Adaptive Regularization）**：
 
-$$
-\mathcal{L}_{\text{reg}} = \lambda \sum_{(\mathbf{x}, y) \in \mathcal{B}} \sum_{j=1}^{K} \frac{I(x_j \neq 0)}{n_j} \|\mathbf{w}_j\|_2^2
-$$
+   $\displaystyle \mathcal{L} _ {\text{reg}} = \lambda \sum _ {(\mathbf{x}, y) \in \mathcal{B}} \sum _ {j=1}^{K} \frac{I(x _ j \neq 0)}{n _ j} \|\mathbf{w} _ j\| _ 2^2$
 
    - $I(x _ j \neq 0)$ 保证每步只更新当前 Mini-batch $\mathcal{B}$ 内实际出现的稀疏 ID，避免对十亿级全量 Embedding 表做无效遍历；
    - 分母 $n _ j$ 为特征 $j$ 在全局历史样本中的出现频次：高频商品 $n _ j$ 极大，单步正则惩罚 $\lambda / n _ j$ 极微弱，允许其充分拟合细微偏好；低频长尾商品 $n _ j$ 极小（如 $n _ j = 2$ ），单步承受极强的收缩力拉向零点，防止因一两次偶然正负样本就把权重学偏。
 
 2. **`Dice` 自适应激活函数**：
 
-$$
-f(s) = p(s) \cdot s + \big(1 - p(s)\big) \cdot \alpha s, \quad p(s) = \frac{1}{1 + \exp\!\left( -\dfrac{s - \mathbb{E}[s]}{\sqrt{\text{Var}[s] + \epsilon}} \right)}
-$$
+   $\displaystyle f(s) = p(s) \cdot s + \big(1 - p(s)\big) \cdot \alpha s, \quad p(s) = \frac{1}{1 + \exp\!\left( -\dfrac{s - \mathbb{E}[s]}{\sqrt{\text{Var}[s] + \epsilon}} \right)}$
 
    - 相比 `PReLU` 硬性在 $s=0$ 处用阶跃函数切换斜率，`Dice` 利用当前批次该神经元通道的均值 $\mathbb{E}[s]$ 和方差 $\text{Var}[s]$ （线上推理用训练期维护的 `EMA` 滑动均值方差）构建软门控 $p(s) \in (0,1)$ ，不仅使导数处处平滑连续，还能让整流折点自动追踪每一层输入分布的真实中心。
 
@@ -543,7 +539,7 @@ $$
 
 ---
 
-### 第 3 题：【架构追问 · DIEN 核心】`DIEN` 为什么要专门设计下一行为二分类辅助损失（Auxiliary Loss）？构造该损失时，负样本 hatmathbfe_t+1 的采样策略有什么讲究与陷阱？
+### 第 3 题：【架构追问 · DIEN 核心】`DIEN` 为什么要专门设计下一行为二分类辅助损失（Auxiliary Loss）？构造该损失时，负样本 `ê_{t+1}` 的采样策略有什么讲究与陷阱？
 
 <details>
 <summary>💡 点击展开详细解析与面试得分要点</summary>
@@ -578,21 +574,17 @@ $$
 1. **观察 `AIGRU` 在遇到完全无关行为（** $a _ t = 0$ **）时的退化表现**：
    令缩放后的输入 $\mathbf{h} _ t^{\ast} = a _ t \cdot \mathbf{h} _ t = \mathbf{0}$ ，代入标准 `GRU` 公式：
 
-$$
-\begin{aligned}
-\mathbf{u}_t' &= \sigma(\mathbf{W}_u \cdot \mathbf{0} + \mathbf{U}_u \mathbf{h}_{t-1}' + \mathbf{b}_u) = \sigma(\mathbf{U}_u \mathbf{h}_{t-1}' + \mathbf{b}_u) \neq \mathbf{0} \\
-\tilde{\mathbf{h}}_t' &= \tanh\!\big(\mathbf{W}_h \cdot \mathbf{0} + \mathbf{r}_t' \odot (\mathbf{U}_h \mathbf{h}_{t-1}') + \mathbf{b}_h\big) \neq \mathbf{0} \\
-\mathbf{h}_t' &= (1 - \mathbf{u}_t') \odot \mathbf{h}_{t-1}' + \mathbf{u}_t' \odot \tilde{\mathbf{h}}_t'
-\end{aligned}
-$$
+   $\displaystyle \mathbf{u} _ t' = \sigma(\mathbf{W} _ u \cdot \mathbf{0} + \mathbf{U} _ u \mathbf{h} _ {t-1}' + \mathbf{b} _ u) = \sigma(\mathbf{U} _ u \mathbf{h} _ {t-1}' + \mathbf{b} _ u) \neq \mathbf{0}$
+
+   $\displaystyle \tilde{\mathbf{h}} _ t' = \tanh\!\big(\mathbf{W} _ h \cdot \mathbf{0} + \mathbf{r} _ t' \odot (\mathbf{U} _ h \mathbf{h} _ {t-1}') + \mathbf{b} _ h\big) \neq \mathbf{0}$
+
+   $\displaystyle \mathbf{h} _ t' = (1 - \mathbf{u} _ t') \odot \mathbf{h} _ {t-1}' + \mathbf{u} _ t' \odot \tilde{\mathbf{h}} _ t'$
 
    一目了然：即便 $a _ t = 0$ ， $\mathbf{u} _ t'$ 甚至可能高达 0.5！这意味着上一时刻珍贵的演化记忆 $\mathbf{h} _ {t-1}'$ 直接被砍掉了一半，并混入了毫无新信息的非线性扭曲项 $\tilde{\mathbf{h}} _ t'$ ；若连续刷了 5 条无关搞笑视频，之前的有效兴趣就被稀释得荡然无存了。
 
 2. **再看 `AUGRU` 的门控公式**：
 
-$$
-\tilde{\mathbf{u}}_t' = a_t \cdot \mathbf{u}_t', \quad \mathbf{h}_t' = (1 - \tilde{\mathbf{u}}_t') \odot \mathbf{h}_{t-1}' + \tilde{\mathbf{u}}_t' \odot \tilde{\mathbf{h}}_t'
-$$
+   $\displaystyle \tilde{\mathbf{u}} _ t' = a _ t \cdot \mathbf{u} _ t', \quad \mathbf{h} _ t' = (1 - \tilde{\mathbf{u}} _ t') \odot \mathbf{h} _ {t-1}' + \tilde{\mathbf{u}} _ t' \odot \tilde{\mathbf{h}} _ t'$
 
    - 当第 $t$ 步完全无关（ $a _ t = 0$ ）时， $\tilde{\mathbf{u}} _ t' = 0 \cdot \mathbf{u} _ t' = \mathbf{0}$ ，于是 $\mathbf{h} _ t' = \mathbf{1} \odot \mathbf{h} _ {t-1}' + \mathbf{0} = \mathbf{h} _ {t-1}'$ ，隐状态实现 100% 原样恒等透传，连续穿插多少条漂移噪声都不会折损半点有效记忆；
    - 同时相比用标量 $a _ t$ 硬替换整个更新门向量的 `AGRU`，`AUGRU` 在 $a _ t > 0$ 时完整保留了原更新门向量 $\mathbf{u} _ t' \in \mathbb{R}^d$ 各特征维度之间的差异化门控比例，兼顾了抗漂移与维度精细度。

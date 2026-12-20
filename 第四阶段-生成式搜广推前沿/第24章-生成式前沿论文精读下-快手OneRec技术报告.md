@@ -353,9 +353,7 @@ $$
 1. **单品搜索的独立性盲区**：单品模型优化 $P _ \theta(v \mid \mathcal{H} _ u)$ ，`Beam Search` 各候选路径互不知晓对方内容，峰值附近高度雷同的视频会一并入选造成刷屏。
 2. **Session-wise 联合条件分解**：将真实高留存整屏序列 $\mathcal{S} = [\boldsymbol{s} _ 1, \dots, \boldsymbol{s} _ M]$ 展平，直接优化：
 
-$$
-P_\theta(\mathcal{S} \mid \mathcal{H}_u) = \prod_{m=1}^{M} \prod_{l=1}^{L_t} P_\theta\left(s_m^l \,\middle|\, \boldsymbol{s}_{\lt m},\, s_m^{\lt l},\, \mathcal{H}_u\right)
-$$
+   $\displaystyle P _ \theta(\mathcal{S} \mid \mathcal{H} _ u) = \prod _ {m=1}^{M} \prod _ {l=1}^{L _ t} P _ \theta\left(s _ m^l \,\middle|\, \boldsymbol{s} _ {\lt m},\, s _ m^{\lt l},\, \mathcal{H} _ u\right)$
 
 3. **内生多样性涌现**：条件中显式包含本屏已选先序视频 $\boldsymbol{s} _ {\lt m}$ ，模型在生成 $\boldsymbol{s} _ 1, \boldsymbol{s} _ 2$ 后会根据历史高留存会话规律自动压低同质前缀在 $\boldsymbol{s} _ 3$ 处的条件概率，端到端统一了精排与重排。
 
@@ -392,19 +390,13 @@ $$
 1. **分步手算 FLOPs**：
    6 层 Encoder 开销与 6 层 Decoder 重复 KV 投影开销分别为：
 
-$$
-\text{FLOPs}_{\text{enc}} = 6 \times \left(24 \times 400 \times d^2 + 4 \times 400^2 \times d\right) = 6 \times (10.066\text{ G} + 0.655\text{ G}) = \mathbf{64.33\text{ GFLOPs}}
-$$
+   $\displaystyle \text{FLOPs} _ {\text{enc}} = 6 \times \left(24 \times 400 \times d^2 + 4 \times 400^2 \times d\right) = 6 \times (10.066\text{ G} + 0.655\text{ G}) = \mathbf{64.33\text{ GFLOPs}}$
 
-$$
-\text{FLOPs}_{\text{kv-proj}} = 6 \times \left(4 \times 400 \times d^2\right) = 6 \times 1.678\text{ G} = \mathbf{10.07\text{ GFLOPs}}
-$$
+   $\displaystyle \text{FLOPs} _ {\text{kv-proj}} = 6 \times \left(4 \times 400 \times d^2\right) = 6 \times 1.678\text{ G} = \mathbf{10.07\text{ GFLOPs}}$
 
    上下文相关开销合计 $64.33 + 10.07 = \mathbf{74.40\text{ GFLOPs}}$ 。而 6 层 Decoder 作用在 $N _ {\text{dec}}=3$ 个目标 Token 上的开销为：
 
-$$
-\text{FLOPs}_{\text{target}} = 6 \times \left(28 \times 3 \times d^2 + 4 \times 3^2 \times d + 4 \times 3 \times 400 \times d\right) \approx \mathbf{0.56\text{ GFLOPs}}
-$$
+   $\displaystyle \text{FLOPs} _ {\text{target}} = 6 \times \left(28 \times 3 \times d^2 + 4 \times 3^2 \times d + 4 \times 3 \times 400 \times d\right) \approx \mathbf{0.56\text{ GFLOPs}}$
 
    上下文算力占比达 $74.40 / (74.40 + 0.56) = \mathbf{99.25}$% 。
 2. **V2 三项改造与 Prefix Decoder 缺陷**：(1) 砍掉自注意力 Encoder，用轻量 `Context Processor` 一次性映射并经 `RMSNorm` 切出静态 KV；(2) `Lazy Cross-Attention` 跨层只读共享静态 KV 加 `GQA`，彻底消除上述 10.07 GFLOPs 重复投影；(3) 主干序列只跑 3 个目标 Token 并扩展为大容量稀疏 `MoE`。若改用标准 `Prefix Decoder-Only` 拼接 403 个 Token，前 400 个历史 Token 仍需逐层跑完自注意力与 FFN，算力浪费毫无改善。
@@ -452,16 +444,12 @@ $$
 **完整推导与手算过程**：
 1. **传统 Clip 失效推导**：比率等于 1.0 时裁剪函数退化为恒等映射，对 $\theta$ 求导得：
 
-$$
-\nabla_\theta \mathcal{J}_{\text{PPO}}^i(\theta) = A_i \cdot \frac{1}{\pi_{\theta_{\text{old}}}} \nabla_\theta \pi_\theta = -\frac{1}{\pi_\theta} \nabla_\theta \pi_\theta
-$$
+   $\displaystyle \nabla _ \theta \mathcal{J} _ {\text{PPO}}^i(\theta) = A _ i \cdot \frac{1}{\pi _ {\theta _ {\text{old}}}} \nabla _ \theta \pi _ \theta = -\frac{1}{\pi _ \theta} \nabla _ \theta \pi _ \theta$
 
    代入 $\pi _ \theta = 0.004$ ，该负样本概率本已极低，却承受了 $1 / 0.004 = \mathbf{250.0}$ 倍的排斥梯度冲击，极易炸毁词表参数。
 2. **`GBPO` 手算与 `BCE` 同构性**：`GBPO` 定义非对称分母 $\pi _ {\theta _ {\text{old}}}' = \max(\pi _ {\theta _ {\text{old}}}, \text{sg}(\pi _ \theta))$ （当 $A _ i \ge 0$ ）或 $\max(\pi _ {\theta _ {\text{old}}}, 1 - \text{sg}(\pi _ \theta))$ （当 $A _ i < 0$ ）。代入 $A _ i = -1,\; \pi _ {\theta _ {\text{old}}} = \pi _ \theta = 0.004$ ，分母为 $\max(0.004, 1 - 0.004) = \mathbf{0.996}$ ，梯度系数降至：
 
-$$
-W_{\text{GBPO}} = \frac{|A_i|}{\pi_{\theta_{\text{old}}}'} = \frac{1}{0.996} \approx \mathbf{1.004\text{ 倍}}
-$$
+   $\displaystyle W _ {\text{GBPO}} = \frac{|A _ i|}{\pi _ {\theta _ {\text{old}}}'} = \frac{1}{0.996} \approx \mathbf{1.004\text{ 倍}}$
 
    这精准复刻了二元交叉熵 $\mathcal{L} _ {\text{BCE}} = -y\ln\pi _ \theta - (1-y)\ln(1-\pi _ \theta)$ 的梯度曲率：正样本导数系数 $-1/\pi _ \theta$ 保持低概率强拉升，负样本导数系数 $+1/(1-\pi _ \theta)$ 在低概率处自动趋于 1，无需硬裁剪丢弃任何样本即实现了训练绝对稳定。
 

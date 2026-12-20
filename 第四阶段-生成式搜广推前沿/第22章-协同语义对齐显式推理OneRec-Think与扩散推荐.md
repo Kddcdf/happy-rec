@@ -621,9 +621,7 @@ $$
 
 2. **计算组内平均奖励** $\mu _ r$ ：
 
-$$
-\mu_r = \frac{1}{4}\sum_{j=1}^{4} r_j = \frac{-3.0 + (-2.0) + (-1.0) + 0.0}{4} = -1.500
-$$
+   $\displaystyle \mu _ r = \frac{1}{4}\sum _ {j=1}^{4} r _ j = \frac{-3.0 + (-2.0) + (-1.0) + 0.0}{4} = -1.500$
 
 3. **计算组内奖励标准差** $\sigma _ r$ ：
    各项与均值 -1.5 的差值平方分别为：
@@ -632,9 +630,7 @@ $$
    - $(-1.0 - (-1.5))^2 = (0.5)^2 = 0.25$
    - $(0.0 - (-1.5))^2 = (1.5)^2 = 2.25$
 
-$$
-\sigma_r = \sqrt{\frac{2.25 + 0.25 + 0.25 + 2.25}{4}} = \sqrt{\frac{5.00}{4}} = \sqrt{1.25} \approx 1.118
-$$
+   $\displaystyle \sigma _ r = \sqrt{\frac{2.25 + 0.25 + 0.25 + 2.25}{4}} = \sqrt{\frac{5.00}{4}} = \sqrt{1.25} \approx 1.118$
 
 4. **计算各轨迹归一化组相对优势** $\hat{A} _ k = \frac{r _ k - \mu _ r}{\sigma _ r}$ ：
    - 轨迹 1： $\hat{A} _ 1 = \frac{-3.0 - (-1.5)}{1.118} = \frac{-1.5}{1.118} \approx \mathbf{-1.34}$
@@ -693,9 +689,7 @@ $$
 
 单步前向加噪重参数化公式为（设 $\alpha _ i = 1 - \beta _ i$ ， $\bar{\alpha} _ t = \prod _ {i=1}^{t} \alpha _ i$ ）：
 
-$$
-x_t = \sqrt{\bar{\alpha}_t} x_0 + \sqrt{1 - \bar{\alpha}_t} \epsilon
-$$
+$\displaystyle x _ t = \sqrt{\bar{\alpha} _ t} x _ 0 + \sqrt{1 - \bar{\alpha} _ t} \epsilon$
 
 代入已知数值 $\beta _ 1 = 0.2, \, \beta _ 2 = 0.2, \, x _ 0 = 2.0, \, \epsilon = -1.0$ 逐步求解：
 1. 单步信号保留率： $\alpha _ 1 = 1 - 0.2 = 0.8$ ， $\alpha _ 2 = 1 - 0.2 = 0.8$ ；
@@ -703,9 +697,7 @@ $$
 3. 开方求系数： $\sqrt{\bar{\alpha} _ 2} = \sqrt{0.64} = 0.800$ ， $\sqrt{1 - \bar{\alpha} _ 2} = \sqrt{1 - 0.64} = \sqrt{0.36} = 0.600$ ；
 4. 计算 $x _ 2$ ：
 
-$$
-x_2 = 0.800 \times 2.0 + 0.600 \times (-1.0) = 1.600 - 0.600 = \mathbf{1.000}
-$$
+   $\displaystyle x _ 2 = 0.800 \times 2.0 + 0.600 \times (-1.0) = 1.600 - 0.600 = \mathbf{1.000}$
 
 **第二问：两大核心原理辨析**
 
@@ -744,9 +736,7 @@ $$
    训练整页生成扩散模型（如 `DMSG`）时，以固定丢弃概率（如 $p _ u = 0.15$ ）将用户输入条件/历史偏好 $\mathbf{c}$ 置为空占位符 $\Phi$ ，使单一网络同时习得条件噪声预测 $\boldsymbol{\epsilon} _ \theta(\mathbf{x} _ t, t, \mathbf{c})$ 与无条件全局先验预测 $\boldsymbol{\epsilon} _ \theta(\mathbf{x} _ t, t, \Phi)$ 。
    生成阶段引入可动态配置的非负引导强度系数 $\gamma \ge 0$ （即产品经理的控制滑块）：
 
-$$
-\hat{\boldsymbol{\epsilon}} = (1 + \gamma)\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t, \mathbf{c}) - \gamma \boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t, \Phi) = \boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t, \Phi) + (1 + \gamma)\Big(\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t, \mathbf{c}) - \boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t, \Phi)\Big)
-$$
+   $\displaystyle \hat{\boldsymbol{\epsilon}} = (1 + \gamma)\boldsymbol{\epsilon} _ \theta(\mathbf{x} _ t, t, \mathbf{c}) - \gamma \boldsymbol{\epsilon} _ \theta(\mathbf{x} _ t, t, \Phi) = \boldsymbol{\epsilon} _ \theta(\mathbf{x} _ t, t, \Phi) + (1 + \gamma)\Big(\boldsymbol{\epsilon} _ \theta(\mathbf{x} _ t, t, \mathbf{c}) - \boldsymbol{\epsilon} _ \theta(\mathbf{x} _ t, t, \Phi)\Big)$
 
 2. **滑块调控的数学机理**：
    - 差分项 $\boldsymbol{\epsilon} _ \theta(\mathbf{x} _ t, t, \mathbf{c}) - \boldsymbol{\epsilon} _ \theta(\mathbf{x} _ t, t, \Phi)$ 在隐空间对数密度梯度上等价于 $\nabla _ {\mathbf{x} _ t} \ln p(\mathbf{c} \mid \mathbf{x} _ t)$ ，即**专门指向符合该用户特定条件** $\mathbf{c}$ **且区别于大众泛化分布的个性化方向**。

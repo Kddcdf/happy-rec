@@ -355,15 +355,11 @@ $$
 
 2. **梯度推导**：
 
-$$
-\mathcal{J}_{\text{NEG}} = \ln \sigma(\mathbf{u}_{c^+}^\top \mathbf{v}_w) + \sum_{k=1}^{K} \ln \sigma(-\mathbf{u}_{c_k^-}^\top \mathbf{v}_w)
-$$
+   $\displaystyle \mathcal{J} _ {\text{NEG}} = \ln \sigma(\mathbf{u} _ {c^+}^\top \mathbf{v} _ w) + \sum _ {k=1}^{K} \ln \sigma(-\mathbf{u} _ {c _ k^-}^\top \mathbf{v} _ w)$
 
    利用 $\frac{\mathrm{d}}{\mathrm{d}x}\ln \sigma(x) = 1 - \sigma(x)$ 及 $1 - \sigma(-x) = \sigma(x)$ ，对 $\mathbf{v} _ w$ 求偏导得：
 
-$$
-\frac{\partial \mathcal{J}_{\text{NEG}}}{\partial \mathbf{v}_w} = \big(1 - \sigma(\mathbf{u}_{c^+}^\top \mathbf{v}_w)\big)\mathbf{u}_{c^+} - \sum_{k=1}^{K} \sigma(\mathbf{u}_{c_k^-}^\top \mathbf{v}_w)\mathbf{u}_{c_k^-}
-$$
+   $\displaystyle \frac{\partial \mathcal{J} _ {\text{NEG}}}{\partial \mathbf{v} _ w} = \big(1 - \sigma(\mathbf{u} _ {c^+}^\top \mathbf{v} _ w)\big)\mathbf{u} _ {c^+} - \sum _ {k=1}^{K} \sigma(\mathbf{u} _ {c _ k^-}^\top \mathbf{v} _ w)\mathbf{u} _ {c _ k^-}$
 
    当负样本过于简单时，内积 $\mathbf{u} _ {c _ k^-}^\top \mathbf{v} _ w \ll 0$ ，系数 $\sigma(\mathbf{u} _ {c _ k^-}^\top \mathbf{v} _ w) \approx 0$ ，排斥梯度消失，模型无法在细粒度特征上继续优化。
 

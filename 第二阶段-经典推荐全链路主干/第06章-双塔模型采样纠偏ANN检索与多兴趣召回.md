@@ -421,15 +421,11 @@ $$
 **关键推导步骤**：
 1. **重要性采样还原全库分母**：设单次采样分布为 $p(j)$ ，批内负样本数 $M = B - 1$ ，批内命中概率 $Q(j) = M \cdot p(j)$ ，原始温度内积 $s(u, j) = \langle \mathbf{u}, \mathbf{v} _ j \rangle / \tau$ ：
 
-$$
-\sum_{j \in \mathcal{V} \setminus \{i\}} \exp(s(u, j)) = \mathbb{E}_{j \sim p}\left[\frac{\exp(s(u, j))}{p(j)}\right] \approx \frac{1}{M}\sum_{m=1}^{M} \frac{\exp(s(u, j_m))}{p(j_m)} = \sum_{m=1}^{M} \exp\big(s(u, j_m) - \ln Q(j_m)\big)
-$$
+   $\displaystyle \sum _ {j \in \mathcal{V} \setminus \lbrace i\rbrace } \exp(s(u, j)) = \mathbb{E} _ {j \sim p}\left[\frac{\exp(s(u, j))}{p(j)}\right] \approx \frac{1}{M}\sum _ {m=1}^{M} \frac{\exp(s(u, j _ m))}{p(j _ m)} = \sum _ {m=1}^{M} \exp\big(s(u, j _ m) - \ln Q(j _ m)\big)$
 
 2. **最优解不动点证明线上无需再减**：正负样本统一输入 $s(u, k) - \ln Q(k)$ 收敛至理论最优时，修正 logit 拟合真实后验 $P _ {\text{true}}(k \mid u)$ 与负采样率 $Q(k)$ 的对数几率比：
 
-$$
-s(u, k) - \ln Q(k) = \ln \frac{P_{\text{true}}(k \mid u)}{Q(k)} + C_u \implies \frac{\langle \mathbf{u}, \mathbf{v}_k \rangle}{\tau} = \ln P_{\text{true}}(k \mid u) + C_u
-$$
+   $\displaystyle s(u, k) - \ln Q(k) = \ln \frac{P _ {\text{true}}(k \mid u)}{Q(k)} + C _ u \implies \frac{\langle \mathbf{u}, \mathbf{v} _ k \rangle}{\tau} = \ln P _ {\text{true}}(k \mid u) + C _ u$
 
    两侧 $-\ln Q(k)$ 完美消去，说明训练期减 $\ln Q(k)$ 已使得纯内积本身学成了真实后验概率的无偏单调映射；若线上再减 $\ln Q(k)$ 反而会错误抬高冷门劣质物料。
 

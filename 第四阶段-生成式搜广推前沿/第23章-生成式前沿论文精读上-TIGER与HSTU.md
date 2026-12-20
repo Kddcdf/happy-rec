@@ -311,7 +311,7 @@ $$
      聚合输出： $A _ {\text{SiLU}}(\text{乙}) = 20 \times 1.7616 \times 1.0 = \mathbf{35.23}$ ！
    不仅 10 倍的兴趣绝对厚度被毫发无损地保留下来（原论文专门在合成流式计数数据集上验证了 `HSTU` 能以近乎零误差拟合精确样本频次，而 `Softmax` 完全学不会计数），而且当某条历史记录代表“点击不感兴趣/拉黑负反馈”（内积得分 $s = -1.3$ ）时， $\text{SiLU}(-1.3) = \frac{-1.3}{1 + e^{1.3}} \approx \mathbf{-0.278} < 0$ ，还能输出平滑的负权重主动扣减同质候选的得分（`Softmax` 恒为正数，永远无法赋予负注意力权重），同时彻底消除了流式分布突变时指数项 $\exp(\cdot)$ 溢出引发的梯度爆炸！
 
-#### 手术二：联合偏置 rab^p,t 为何能打赢大语言模型宠儿 `RoPE`？
+#### 手术二：联合偏置 `rab^{p,t}` 为何能打赢大语言模型宠儿 `RoPE`？
 
 在 `Table 4` 中，装备了旋转位置编码 `RoPE` 的 `Transformer++` 依然输给了采用标量加性偏置 $\text{rab}^{p,t}$ 的 `Full HSTU`（召回困惑度 4.015 对 3.978）。原因在于自然语言词与词之间的间隔是均匀的离散步数，而人类在 APP 上的交互时间戳是**高度非均匀的脉冲簇**：用户可能在晚上九点窝在沙发里 1 分钟内连刷 8 条短视频（相邻步时间差 $\Delta t \approx 7$ 秒），随后关掉手机睡一觉、出差忙三天，到第四天中午才点开第 9 条视频（相邻步步距差同样是 $\Delta p = 1$ ，但物理时间差骤增至 $\Delta t \approx 300,000$ 秒）！仅编码序列序号差的 `RoPE` 会把这两次间隔同等看待，而 `HSTU` 将物理时间差 $\Delta t = t _ i - t _ j$ 按对数区间分桶查表，与相对步距差 $\Delta p = p _ i - p _ j$ 共同构成 $\text{rab} _ {i,j}^{p,t}$ ，让模型精准学出“7 秒前刚点过的题材处于强沉浸连看窗口，而 4 天前的瞬时猎奇点击早已大幅衰减”。
 
@@ -589,13 +589,11 @@ Meta 在 `HSTU` 论文消融实验（Table 4）中展示：标准 `Transformer` 
 
 设随机变量 $\tilde{n}$ 为本轮实际送入网络的序列长度，其分布律为 $P(\tilde{n} = n) = \frac{N _ c^\alpha}{n^2}$ ， $P(\tilde{n} = N _ c^{\alpha/2}) = 1 - \frac{N _ c^\alpha}{n^2}$ 。对二次方注意力项 $\tilde{n}^2$ 求数学期望：
 
-$$
-\begin{aligned}
-\mathbb{E}[\tilde{n}^2] &= P(\tilde{n} = n) \cdot n^2 + P(\tilde{n} = N_c^{\alpha/2}) \cdot \big(N_c^{\alpha/2}\big)^2 \\
-&= \frac{N_c^\alpha}{n^2} \cdot n^2 + \left(1 - \frac{N_c^\alpha}{n^2}\right) \cdot N_c^\alpha \\
-&= N_c^\alpha + N_c^\alpha - \frac{N_c^{2\alpha}}{n^2} = 2 N_c^\alpha - \frac{N_c^{2\alpha}}{n^2}
-\end{aligned}
-$$
+$\displaystyle \mathbb{E}[\tilde{n}^2] = P(\tilde{n} = n) \cdot n^2 + P(\tilde{n} = N _ c^{\alpha/2}) \cdot \big(N _ c^{\alpha/2}\big)^2$
+
+$\displaystyle = \frac{N _ c^\alpha}{n^2} \cdot n^2 + \left(1 - \frac{N _ c^\alpha}{n^2}\right) \cdot N _ c^\alpha$
+
+$\displaystyle = N _ c^\alpha + N _ c^\alpha - \frac{N _ c^{2\alpha}}{n^2} = 2 N _ c^\alpha - \frac{N _ c^{2\alpha}}{n^2}$
 
 因为当 $n > N _ c^{\alpha/2}$ 时， $\frac{N _ c^{2\alpha}}{n^2} > 0$ ，故恒有 $\mathbb{E}[\tilde{n}^2] < 2 N _ c^\alpha$ 。由于 $N _ c$ 与 $\alpha$ 均为预设常数，因此不管原始序列 $n$ 增长到多少万步，二次方注意力层的期望算力均被严格封顶在常数 $\mathcal{O}(N _ c^\alpha)$ 内，同时因 $P(\tilde{n}=n) > 0$ 始终保留了全长长期记忆的梯度通道。
 
@@ -636,7 +634,7 @@ $$
    - **情形 B（用户连续下拉刷新，直接复用跨请求历史 `KV Cache`）**：
      免去 $20 \times 2^{30}$ 的预填充项，仅剩候选增量项 $\mathcal{C} _ {\text{hot}} = \mathbf{2.5} \times 2^{30}$ 。
      理论加速比： $\frac{10240}{2.5} = \mathbf{4096\text{ 倍}}$ ！
-   *(面试加分技巧：在白板手算时像上面这样全部化为 2 的幂次提取 $2^{30}$ 公因式，十秒钟就能心算出毫厘不差的精确倍数，会给面试官留下极强的工程基本功印象！)*
+   (面试加分技巧：在白板手算时像上面这样全部化为 2 的幂次提取 $2^{30}$ 公因式，十秒钟就能心算出毫厘不差的精确倍数，会给面试官留下极强的工程基本功印象！)
 
 </details>
 

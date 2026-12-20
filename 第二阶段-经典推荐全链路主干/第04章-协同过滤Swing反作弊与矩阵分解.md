@@ -347,18 +347,14 @@ $$
 1. **统计受众规模**： $|U _ A| = |\lbrace u _ 1, u _ 2, u _ 3, u _ 4 \rbrace| = 4$ ， $|U _ B| = |\lbrace u _ 1, u _ 2 \rbrace| = 2$ ， $|U _ D| = |\lbrace u _ 4 \rbrace| = 1$ 。
 2. **基础 `ItemCF` 计算**：
 
-$$
-w_{AB} = \frac{2}{\sqrt{4 \times 2}} = \frac{\sqrt{2}}{2} \approx \mathbf{0.707}, \qquad w_{AD} = \frac{1}{\sqrt{4 \times 1}} = \mathbf{0.500}
-$$
+   $\displaystyle w _ {AB} = \frac{2}{\sqrt{4 \times 2}} = \frac{\sqrt{2}}{2} \approx \mathbf{0.707}, \qquad w _ {AD} = \frac{1}{\sqrt{4 \times 1}} = \mathbf{0.500}$
 
    由于 $|U _ D|=1$ 分母极小，异常刷屏号 $u _ 4$ 的一次偶然连播就让毫无关联的 $D$ 获得了接近真实关联品 $B$ 的高分。
 3. **`ItemCF-IUF` 计算**：
    - 各用户分子权重： $u _ 1$ 为 $\frac{1}{\ln 3} \approx 0.909$ ； $u _ 2$ 为 $\frac{1}{\ln 4} \approx 0.719$ ； $u _ 4$ 为 $\frac{1}{\ln 100} \approx 0.217$ 。
    - 新相似度：
 
-$$
-w_{AB}^{\text{IUF}} = \frac{0.909 + 0.719}{\sqrt{8}} \approx \mathbf{0.576}, \qquad w_{AD}^{\text{IUF}} = \frac{0.217}{2} \approx \mathbf{0.109}
-$$
+   $\displaystyle w _ {AB}^{\text{IUF}} = \frac{0.909 + 0.719}{\sqrt{8}} \approx \mathbf{0.576}, \qquad w _ {AD}^{\text{IUF}} = \frac{0.217}{2} \approx \mathbf{0.109}$
 
    - 信噪比从 $0.707 / 0.500 \approx 1.41$ 倍提升至 $0.576 / 0.109 \approx \mathbf{5.28\text{ 倍}}$ 。工业线上还会叠加**最小共同用户数硬阈值（如要求** $|U _ i \cap U _ j| \ge 3$ ）或分母平滑项 $\sqrt{(|U _ i|+\gamma)(|U _ j|+\gamma)}$ ，直接将单点偶然共现清零。
 
@@ -406,13 +402,9 @@ $$
    - $(1, 2)$ 共同用户为 $\lbrace \text{甲, 乙, 丙} \rbrace$ ： $s(1, 2) = 2 \times \frac{1}{1+4} + 2 \times \frac{1}{1+2} + 2 \times \frac{1}{1+2} = \frac{2}{5} + \frac{4}{3} = \frac{26}{15} \approx \mathbf{1.733}$ ，比值为 $\frac{13}{3} \approx \mathbf{4.33\text{ 倍}}$ 。
 3. **完整加权版计算（** $w _ {\text{甲}} = w _ {\text{乙}} = 0.5,\; w _ {\text{丙}} = \frac{1}{\sqrt{2}}$ ）：
 
-$$
-s_{\text{Swing}}(1, 3) = 2 \times \left(0.5 \times 0.5 \times \frac{1}{5}\right) = \mathbf{0.100}
-$$
+   $\displaystyle s _ {\text{Swing}}(1, 3) = 2 \times \left(0.5 \times 0.5 \times \frac{1}{5}\right) = \mathbf{0.100}$
 
-$$
-s_{\text{Swing}}(1, 2) = 0.100 + 4 \times \left(0.5 \times \frac{1}{\sqrt{2}} \times \frac{1}{3}\right) = 0.100 + \frac{\sqrt{2}}{3} \approx \mathbf{0.571}
-$$
+   $\displaystyle s _ {\text{Swing}}(1, 2) = 0.100 + 4 \times \left(0.5 \times \frac{1}{\sqrt{2}} \times \frac{1}{3}\right) = 0.100 + \frac{\sqrt{2}}{3} \approx \mathbf{0.571}$
 
 4. **反作弊机制差异**：`ItemCF-IUF` 仅检查一阶单点活跃度 $|I _ u|$ ，水军团伙把刷单量分散到几百个低活账号（每号仅买十几件）即可规避单号惩罚；`Swing` 检查二阶用户对交集 $|I _ u \cap I _ v|$ ，同一批次互刷的水军账号两两重合商品数极高，导致每一对水军构成的秋千环都在分母上被大幅压低权重。
 
@@ -455,14 +447,12 @@ $$
 
 1. **求导与更新式**：记残差 $e _ {ui} = r _ {ui} - \mathbf{p} _ u^\top \mathbf{q} _ i$ ，对单样本损失求向量偏导得 $\nabla _ {\mathbf{p} _ u} \ell _ {ui} = -e _ {ui}\mathbf{q} _ i + \lambda \mathbf{p} _ u$ ， $\nabla _ {\mathbf{q} _ i} \ell _ {ui} = -e _ {ui}\mathbf{p} _ u + \lambda \mathbf{q} _ i$ 。沿负梯度更新：
 
-$$
-\mathbf{p}_u^{\text{new}} = \mathbf{p}_u + \eta (e_{ui}\mathbf{q}_i - \lambda \mathbf{p}_u), \qquad \mathbf{q}_i^{\text{new}} = \mathbf{q}_i + \eta (e_{ui}\mathbf{p}_u - \lambda \mathbf{q}_i)
-$$
+   $\displaystyle \mathbf{p} _ u^{\text{new}} = \mathbf{p} _ u + \eta (e _ {ui}\mathbf{q} _ i - \lambda \mathbf{p} _ u), \qquad \mathbf{q} _ i^{\text{new}} = \mathbf{q} _ i + \eta (e _ {ui}\mathbf{p} _ u - \lambda \mathbf{q} _ i)$
 
 2. **代入数值同步计算（注意更新** $\mathbf{q} _ i$ **时须代入旧** $\mathbf{p} _ u$ ）：
    - $\hat{r} _ {ui} = 1.0 \times 0.6 + 0.5 \times 1.2 = \mathbf{1.2}$ ，残差 $e _ {ui} = 3.2 - 1.2 = \mathbf{2.0}$ ；
-   - $\mathbf{p} _ u^{\text{new}} = \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} + 0.1 \left( 2.0 \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} - 0.2 \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} \right) = \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} + \begin{bmatrix} 0.10 \\ 0.23 \end{bmatrix} = \mathbf{\begin{bmatrix} 1.10 \\ 0.73 \end{bmatrix}}$ ；
-   - $\mathbf{q} _ i^{\text{new}} = \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} + 0.1 \left( 2.0 \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} - 0.2 \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} \right) = \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} + \begin{bmatrix} 0.188 \\ 0.076 \end{bmatrix} = \mathbf{\begin{bmatrix} 0.788 \\ 1.276 \end{bmatrix}}$ 。
+   - $\mathbf{p} _ u^{\text{new}} = [1.0,\; 0.5]^\top + 0.1\big(2.0\,[0.6,\; 1.2]^\top - 0.2\,[1.0,\; 0.5]^\top\big) = [1.0,\; 0.5]^\top + [0.10,\; 0.23]^\top = \mathbf{[1.10,\; 0.73]^\top}$ ；
+   - $\mathbf{q} _ i^{\text{new}} = [0.6,\; 1.2]^\top + 0.1\big(2.0\,[1.0,\; 0.5]^\top - 0.2\,[0.6,\; 1.2]^\top\big) = [0.6,\; 1.2]^\top + [0.188,\; 0.076]^\top = \mathbf{[0.788,\; 1.276]^\top}$ 。
    （验算新内积为 $1.10\times 0.788 + 0.73\times 1.276 \approx 1.798$ ，显著逼近真实分 3.2）。
 
 </details>
@@ -482,9 +472,7 @@ $$
 
 1. **链式求导**：令 $z = \hat{x} _ {ui} - \hat{x} _ {uj}$ ，由 $\sigma'(z) = \sigma(z)(1-\sigma(z))$ 得 $\frac{\partial \ell _ {uij}}{\partial z} = -\frac{\sigma'(z)}{\sigma(z)} = -(1 - \sigma(z))$ 。乘以内层偏导即得：
 
-$$
-\frac{\partial \ell_{uij}}{\partial \mathbf{p}_u} = -\big(1 - \sigma(z)\big)(\mathbf{q}_i - \mathbf{q}_j), \quad \frac{\partial \ell_{uij}}{\partial \mathbf{q}_i} = -\big(1 - \sigma(z)\big)\mathbf{p}_u, \quad \frac{\partial \ell_{uij}}{\partial \mathbf{q}_j} = +\big(1 - \sigma(z)\big)\mathbf{p}_u
-$$
+   $\displaystyle \frac{\partial \ell _ {uij}}{\partial \mathbf{p} _ u} = -\big(1 - \sigma(z)\big)(\mathbf{q} _ i - \mathbf{q} _ j), \quad \frac{\partial \ell _ {uij}}{\partial \mathbf{q} _ i} = -\big(1 - \sigma(z)\big)\mathbf{p} _ u, \quad \frac{\partial \ell _ {uij}}{\partial \mathbf{q} _ j} = +\big(1 - \sigma(z)\big)\mathbf{p} _ u$
 
 2. **困难样本自适应权重**： $1 - \sigma(\hat{x} _ {ui} - \hat{x} _ {uj})$ 度量了当前模型排错该样本对的概率。当 $\hat{x} _ {ui} \ll \hat{x} _ {uj}$ （困难错排对）时， $\sigma(z) \to 0$ ，梯度权重趋近满格 1 全力纠偏；当 $\hat{x} _ {ui} \gg \hat{x} _ {uj}$ （已排对简单对）时， $\sigma(z) \to 1$ ，梯度权重自动归零，停止无谓更新。
 3. **对齐 `GAUC`**：单用户 $\text{AUC} _ u$ 统计同用户正负对满足 $\mathbb{I}(\hat{x} _ {ui} - \hat{x} _ {uj} > 0)$ 的比例；`BPR` 保持同用户内部配对结构，以处处可导的 $\ln \sigma(\hat{x} _ {ui} - \hat{x} _ {uj})$ 光滑近似 $\mathbb{I}(\hat{x} _ {ui} - \hat{x} _ {uj} > 0)$ ，实现了训练损失与排序评估尺子的一致。

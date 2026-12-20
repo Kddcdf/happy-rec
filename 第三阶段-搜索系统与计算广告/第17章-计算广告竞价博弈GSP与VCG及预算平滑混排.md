@@ -345,7 +345,7 @@ $$
 
 很多初学者直觉上觉得这两种方法差不多——不都是让花钱速度慢下来吗？事实上，从经济学与运筹学效率来看，**调价平滑的买量性价比（`ROI`）对概率节流是碾压级的**！
 
-#### 2. 对偶线性规划（Dual LP）严格证明：调价乘子 λ_i 恰源于预算影子价格
+#### 2. 对偶线性规划（Dual LP）严格证明：调价乘子 `λ_i` 恰源于预算影子价格
 
 为什么调价平滑是最优解？我们可以用运筹学中的**线性规划对偶理论**给出严格解答。
 
@@ -414,7 +414,7 @@ $$
 <p align="center"><img src="../assets/stage3/ch17-pacing-pid-blending.svg" alt="24h预算平滑PID闭环控制与自然内容商业广告动态混排拓扑" width="94%"/></p>
 <p align="center"><em>图 17-2：计算广告中宏观调控双引擎——左：24h 预算平滑消耗曲线对比与 PID 闭环调价回路；右：自然推荐与胜出广告统一价值动态混排架构</em></p>
 
-#### 1. 构造日内理想消耗基准曲线 S_ref(t)
+#### 1. 构造日内理想消耗基准曲线 `S_ref(t)`
 
 首先要注意，预算平滑绝不是把 10,000 元预算除以 24 小时、强行要求每小时固定花掉 416.7 元拉一条呆板的斜直线！凌晨 `02:00 ~ 05:00` 全网绝大部分用户都在熟睡，活跃流量不足晚高峰的十分之一；如果硬逼着系统在凌晨三点花掉 416.7 元，控制器只能把出价乘子拉高十倍去买深夜高价低质的异常流量。
 
@@ -715,18 +715,14 @@ flowchart TD
    - 诚实基准：由第 2 题知，甲诚实申报 $b _ {\text{甲}} = 12$ 元时排第 1 位，总净收益 $u _ {\text{甲}}^{\text{GSP}}(12) = 1.0 \times (12 - 9) = 3.00$ 元。
    - 撒谎压价：若甲故意压低报价至 $b' _ {\text{甲}} = 8$ 元（满足 $b _ {\text{丙}} = 5 < 8 < b _ {\text{乙}} = 9$ ）。此时乙以 9 元升至位置 1，甲以 8 元退居位置 2（点击量 $\gamma _ 2 = 0.6$ ），按第 3 名丙的 5 元扣费！甲的新净收益变为：
 
-$$
-u_{\text{甲}}^{\text{GSP}}(8) = 0.6 \times (12 - 5) = 0.6 \times 7 = 4.20 \text{ 元} > 3.00 \text{ 元}
-$$
+   $\displaystyle u _ {\text{甲}}^{\text{GSP}}(8) = 0.6 \times (12 - 5) = 0.6 \times 7 = 4.20 \text{ 元} > 3.00 \text{ 元}$
 
    - 偏离真实估值让甲多赚了 1.20 元（增幅 +40%），故多坑位 `GSP` 不满足 `IC`。
 2. **`VCG` 下堵死压价漏洞的机理核验**：
    - 诚实基准：在 `VCG` 下，甲诚实报 12 元居位置 1，净收益为 $u _ {\text{甲}}^{\text{VCG}}(12) = 12.00 - 6.60 = 5.40$ 元。
    - 撒谎压价：若甲同样报 8 元退居位置 2，他在位置 2 仅挤出了丙，需赔付外部性 $P = 0.6 \times 5 = 3.00$ 元，净收益为：
 
-$$
-u_{\text{甲}}^{\text{VCG}}(8) = 0.6 \times 12 - 3.00 = 7.20 - 3.00 = 4.20 \text{ 元} < 5.40 \text{ 元}
-$$
+   $\displaystyle u _ {\text{甲}}^{\text{VCG}}(8) = 0.6 \times 12 - 3.00 = 7.20 - 3.00 = 4.20 \text{ 元} < 5.40 \text{ 元}$
 
    - **底层数学原因**：甲从位置 1 退到位置 2，自身损失的真实点击毛利为 $(\gamma _ 1 - \gamma _ 2) \cdot v _ {\text{甲}} = 0.4 \times 12 = 4.80$ 元；而在 `VCG` 下退居第 2 所能少交的广告费，恰恰只是免除了对乙的位置挤占外部性 $(\gamma _ 1 - \gamma _ 2) \cdot b _ {\text{乙}} = 0.4 \times 9 = 3.60$ 元。因为甲的真实估值高于乙（ $12 > 9$ ），退位损失的毛利（4.80 元）必然严格大于省下的外部性税费（3.60 元），净亏 1.20 元！这正是 `VCG` 将个人利益与社会总福利完美对齐的精髓所在。
 
@@ -824,16 +820,12 @@ $$
 2. **混排边界隐形底价手算验证**：
    - 要使广告 $A _ 1$ 的混排总分不低于自然视频 $O$ ，需满足：
 
-$$
-S_{\text{user}}(A_1) + \alpha \cdot \text{eCPM} \ge S_{\text{user}}(O) \implies -2.0 + 0.05 \times \text{eCPM} \ge 5.0 \implies \text{eCPM} \ge \frac{5.0 - (-2.0)}{0.05} = 140 \text{ 元}
-$$
+   $\displaystyle S _ {\text{user}}(A _ 1) + \alpha \cdot \text{eCPM} \ge S _ {\text{user}}(O) \implies -2.0 + 0.05 \times \text{eCPM} \ge 5.0 \implies \text{eCPM} \ge \frac{5.0 - (-2.0)}{0.05} = 140 \text{ 元}$
 
    - 即自然视频 $O$ 构成了一道 140 元的隐形准入底价！倘若只按 $A _ 2$ 收 60 元，假设 $A _ 1$ 的真实价值其实只有 100 元（老实报 100 元时混排分 $-2 + 5 = 3.0 < 5.0$ ，本不该上屏破坏生态）， $A _ 1$ 就会故意虚报 200 元强行挤走自然视频 $O$ ，事后只付 60 元净赚 40 元！
    - **严谨混排激励相容扣费公式**：
 
-$$
-\text{eCPM}_{\text{charge}}(A_1) = \max\left( \text{eCPM}(A_2),\; \frac{S_{\text{user}}(O) - S_{\text{user}}(A_1)}{\alpha(u, c)},\; \text{eCPM}_{\text{floor}} \right) = \max(60,\; 140,\; \text{eCPM}_{\text{floor}}) = 140 \text{ 元}
-$$
+   $\displaystyle \text{eCPM} _ {\text{charge}}(A _ 1) = \max\left( \text{eCPM}(A _ 2),\; \frac{S _ {\text{user}}(O) - S _ {\text{user}}(A _ 1)}{\alpha(u, c)},\; \text{eCPM} _ {\text{floor}} \right) = \max(60,\; 140,\; \text{eCPM} _ {\text{floor}}) = 140 \text{ 元}$
 
    再除以 $1000 \times \text{pCTR}(A _ 1)$ 加上 0.01 元即为最终实扣 `CPC`。
 
@@ -856,9 +848,7 @@ $$
 1. **双层解耦混排打分公式设计**：
    将混排公式解耦为微观个性化层与宏观全局水位层：
 
-$$
-V_{\text{total}}(u, c, a, t) = S_{\text{user}}(u, c, a) + \beta_{\text{global}}(t) \cdot \alpha_{\text{personal}}(u, c) \cdot \text{eCPM}(u, a) - \eta_{\text{global}}(t)
-$$
+   $\displaystyle V _ {\text{total}}(u, c, a, t) = S _ {\text{user}}(u, c, a) + \beta _ {\text{global}}(t) \cdot \alpha _ {\text{personal}}(u, c) \cdot \text{eCPM}(u, a) - \eta _ {\text{global}}(t)$
 
    - 微观层 $\alpha _ {\text{personal}}(u, c)$ 负责刻画不同用户之间的相对商业容忍度（新老用户、购物意图强弱）；
    - 宏观层全局对偶偏置 $\eta _ {\text{global}}(t)$ （或全局汇率缩放乘子 $\beta _ {\text{global}}(t)$ ）负责抗击全网 `eCPM` 水位潮汐涨落。

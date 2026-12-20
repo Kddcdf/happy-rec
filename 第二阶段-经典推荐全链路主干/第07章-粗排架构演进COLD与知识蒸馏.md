@@ -586,20 +586,13 @@ $$
    - 代入交叉熵定义计算：
      - **学生甲的 Listwise 损失**：
 
-$$
-\begin{aligned}
-\mathcal{L}_{\text{list}}(S_1) &= -\big( 0.6 \ln 0.5 + 0.3 \ln 0.3 + 0.1 \ln 0.2 \big) \\
-&= -\big( -0.6 \ln 2 + 0.3 \ln 0.3 - 0.1 \ln 5 \big)
-\end{aligned}
-$$
+   $\displaystyle \mathcal{L} _ {\text{list}}(S _ 1) = -\big( 0.6 \ln 0.5 + 0.3 \ln 0.3 + 0.1 \ln 0.2 \big)$
+
+   $\displaystyle = -\big( -0.6 \ln 2 + 0.3 \ln 0.3 - 0.1 \ln 5 \big)$
 
      - **学生乙的 Listwise 损失**：
 
-$$
-\begin{aligned}
-\mathcal{L}_{\text{list}}(S_2) &= -\big( 0.6 \ln 0.4 + 0.3 \ln 0.5 + 0.1 \ln 0.1 \big)
-\end{aligned}
-$$
+   $\displaystyle \mathcal{L} _ {\text{list}}(S _ 2) = -\big( 0.6 \ln 0.4 + 0.3 \ln 0.5 + 0.1 \ln 0.1 \big)$
 
      逐项代入数值（ $\ln 0.5 \approx -0.693, \ln 0.3 \approx -1.204, \ln 0.2 \approx -1.609, \ln 0.4 \approx -0.916, \ln 0.1 \approx -2.303$ ）：
      - $\mathcal{L} _ {\text{list}}(S _ 1) \approx -(0.6 \times (-0.693) + 0.3 \times (-1.204) + 0.1 \times (-1.609)) = 0.416 + 0.361 + 0.161 = \mathbf{0.938}$ 。

@@ -659,30 +659,22 @@ flowchart TD
 **1. IPS 定义与无偏性证明**
 全空间理想无偏风险与 IPS 估计量分别为：
 
-$$
-\mathcal{R}_{\text{ideal}} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \ell_{u,i}, \qquad \mathcal{L}_{\text{IPS}} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \frac{o_{u,i}}{\hat{p}_{u,i}} \, \ell_{u,i}
-$$
+$\displaystyle \mathcal{R} _ {\text{ideal}} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \ell _ {u,i}, \qquad \mathcal{L} _ {\text{IPS}} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \frac{o _ {u,i}}{\hat{p} _ {u,i}} \, \ell _ {u,i}$
 
 当倾向估计无偏（即 $\hat{p} _ {u,i} = p _ {u,i} > 0$ ）且给定特征下曝光事件 $o _ {u,i}$ 与潜在结果独立时，对曝光观测分布 $O$ 取期望，由期望的线性性质及 $\mathbb{E} _ O[o _ {u,i}] = 1 \cdot P(o _ {u,i}=1) + 0 \cdot P(o _ {u,i}=0) = p _ {u,i}$ ：
 
-$$
-\mathbb{E}_O\left[\mathcal{L}_{\text{IPS}}\right] = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \frac{\mathbb{E}_O[o_{u,i}]}{p_{u,i}} \, \ell_{u,i} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \frac{p_{u,i}}{p_{u,i}} \, \ell_{u,i} = \mathcal{R}_{\text{ideal}}
-$$
+$\displaystyle \mathbb{E} _ O\left[\mathcal{L} _ {\text{IPS}}\right] = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \frac{\mathbb{E} _ O[o _ {u,i}]}{p _ {u,i}} \, \ell _ {u,i} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \frac{p _ {u,i}}{p _ {u,i}} \, \ell _ {u,i} = \mathcal{R} _ {\text{ideal}}$
 
 证毕。
 
 **2. 双重稳健（DR）表达式与双向无偏性证明**
 引入全空间误差插补预测值 $\hat{e} _ {u,i}$ ，DR 风险估计量定义为：
 
-$$
-\mathcal{L}_{\text{DR}} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \left[ \hat{e}_{u,i} + \frac{o_{u,i} \left( \ell_{u,i} - \hat{e}_{u,i} \right)}{\hat{p}_{u,i}} \right]
-$$
+$\displaystyle \mathcal{L} _ {\text{DR}} = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \left[ \hat{e} _ {u,i} + \frac{o _ {u,i} \left( \ell _ {u,i} - \hat{e} _ {u,i} \right)}{\hat{p} _ {u,i}} \right]$
 
 对观测指示变量 $o _ {u,i}$ 取期望（注意 $\mathbb{E} _ O[o _ {u,i}] = p _ {u,i}$ ）：
 
-$$
-\mathbb{E}_O\left[\mathcal{L}_{\text{DR}}\right] = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \left[ \hat{e}_{u,i} + \frac{p_{u,i}}{\hat{p}_{u,i}} \left( \ell_{u,i} - \hat{e}_{u,i} \right) \right] = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum_{u \in \mathcal{U}} \sum_{i \in \mathcal{I}} \left[ \ell_{u,i} + \frac{\hat{p}_{u,i} - p_{u,i}}{\hat{p}_{u,i}} \left( \hat{e}_{u,i} - \ell_{u,i} \right) \right]
-$$
+$\displaystyle \mathbb{E} _ O\left[\mathcal{L} _ {\text{DR}}\right] = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \left[ \hat{e} _ {u,i} + \frac{p _ {u,i}}{\hat{p} _ {u,i}} \left( \ell _ {u,i} - \hat{e} _ {u,i} \right) \right] = \frac{1}{|\mathcal{U}||\mathcal{I}|} \sum _ {u \in \mathcal{U}} \sum _ {i \in \mathcal{I}} \left[ \ell _ {u,i} + \frac{\hat{p} _ {u,i} - p _ {u,i}}{\hat{p} _ {u,i}} \left( \hat{e} _ {u,i} - \ell _ {u,i} \right) \right]$
 
 观察最后整理出的偏差项 $\Delta _ {u,i} = \frac{\hat{p} _ {u,i} - p _ {u,i}}{\hat{p} _ {u,i}} (\hat{e} _ {u,i} - \ell _ {u,i})$ ，它是**倾向估计相对误差**与**插补估计误差**的乘积：
 - **情形 A（倾向模型准确，** $\hat{p} _ {u,i} = p _ {u,i}$ **，无论** $\hat{e} _ {u,i}$ **偏成什么样）**：第一个括号因子 $\hat{p} _ {u,i} - p _ {u,i} = 0$ ，导致 $\Delta _ {u,i} = 0$ ，故 $\mathbb{E} _ O[\mathcal{L} _ {\text{DR}}] = \mathcal{R} _ {\text{ideal}}$ ；
