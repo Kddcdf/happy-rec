@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530">
+  <defs>
+    <marker id="arrowDownBlue" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 0 L 5 10 L 9 0 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowDownAmber" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 0 L 5 10 L 9 0 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Light Card Background -->
+  <rect x="2" y="2" width="996" height="526" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Header Banner -->
+  <rect x="22" y="18" width="956" height="60" rx="12" fill="#1E3A8A"/>
+  <text x="500" y="44" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">大厂算法二面「三层剥洋葱式连环追问」漏斗与评级分水岭</text>
+  <text x="500" y="66" text-anchor="middle" fill="#BFDBFE" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">为什么背熟八股表面定义只能拿 60 分淘汰票，而穿透边界失效与工程权衡才能直通 SP Offer</text>
+
+  <!-- ==================== LAYER 1: L1 BASIC PRINCIPLE ==================== -->
+  <!-- Left Badge (x=22..188) -->
+  <rect x="22" y="92" width="166" height="114" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+  <rect x="22" y="92" width="166" height="34" rx="10" fill="#2563EB"/>
+  <text x="105" y="114" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第一层 · 原理复现</text>
+  <text x="105" y="148" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">前 3 ~ 5 分钟热身</text>
+  <text x="105" y="170" text-anchor="middle" fill="#475569" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">候选人存活率：约 70%</text>
+  <text x="105" y="191" text-anchor="middle" fill="#2563EB" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">验真简历与基础数学</text>
+
+  <!-- Middle Content (x=200..776, w=576) -->
+  <rect x="200" y="92" width="576" height="114" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+  <text x="216" y="116" fill="#1E3A8A" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">典型第一问（核验模型结构、损失函数与基本前向数据流）：</text>
+  <text x="216" y="139" fill="#334155" font-size="11.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 召回链：「说说你项目里的双塔召回怎么训？正负样本和损失函数怎么设？」</text>
+  <text x="216" y="161" fill="#334155" font-size="11.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 精排链：「为什么精排用 PLE + ESMM，而非分开独立训 CTR 和 CVR 模型？」</text>
+  <text x="216" y="183" fill="#334155" font-size="11.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 前沿链：「生成式推荐 TIGER / OneRec 的 RQ-VAE 语义 ID 相比哈希 ID 好在哪？」</text>
+
+  <!-- Right Score Watershed (x=788..978, w=190) -->
+  <rect x="788" y="92" width="190" height="114" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.6"/>
+  <text x="883" y="120" text-anchor="middle" fill="#BE123C" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">止步于此：≤ 60 分</text>
+  <rect x="808" y="130" width="150" height="22" rx="6" fill="#FFE4E6"/>
+  <text x="883" y="145" text-anchor="middle" fill="#9F1239" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">评级：二面挂 / 淘汰</text>
+  <text x="883" y="170" text-anchor="middle" fill="#475569" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">只会复述名词概念</text>
+  <text x="883" y="189" text-anchor="middle" fill="#475569" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">一问采样与偏差就卡壳</text>
+
+  <!-- Transition Arrow 1 -> 2 -->
+  <line x1="488" y1="206" x2="488" y2="231" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arrowDownBlue)"/>
+  <rect x="278" y="210" width="420" height="19" rx="9" fill="#DBEAFE"/>
+  <text x="488" y="223" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">▼ 顺着你的回答揪住一个「分布偏移 / 偏差副作用」刺破理想假设 ▼</text>
+
+  <!-- ==================== LAYER 2: L2 BOUNDARY & BIAS ==================== -->
+  <!-- Left Badge -->
+  <rect x="22" y="234" width="166" height="122" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+  <rect x="22" y="234" width="166" height="34" rx="10" fill="#B45309"/>
+  <text x="105" y="256" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第二层 · 边界失效</text>
+  <text x="105" y="292" text-anchor="middle" fill="#92400E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">中段 5 ~ 10 分钟深挖</text>
+  <text x="105" y="314" text-anchor="middle" fill="#475569" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">候选人存活率：约 25%</text>
+  <text x="105" y="336" text-anchor="middle" fill="#B45309" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">区分背书党与实战派</text>
+
+  <!-- Middle Content (x=200..776, w=576) -->
+  <rect x="200" y="234" width="576" height="122" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="216" y="258" fill="#92400E" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">典型第二问（直击采样偏差、未点击域虚高、稀疏否决与表征撞车）：</text>
+  <text x="216" y="282" fill="#334155" font-size="11.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 召回链：「手推批内负采样 LogQ 公式；线上 ANN 检索时减不减 ln Q(i)？」</text>
+  <text x="216" y="305" fill="#334155" font-size="11.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 精排链：「ESMM 拆出 pCVR 为何偏高？连乘融分怎么防稀疏评论一票否决？」</text>
+  <text x="216" y="328" fill="#334155" font-size="11.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 前沿链：「同款白 T 恤语义 ID 撞车怎么办？纯图文 RQ-VAE 缺协同怎么改？」</text>
+
+  <!-- Right Score Watershed -->
+  <rect x="788" y="234" width="190" height="122" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+  <text x="883" y="262" text-anchor="middle" fill="#1E3A8A" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">答透此层：75 ~ 82 分</text>
+  <rect x="806" y="273" width="154" height="22" rx="6" fill="#DBEAFE"/>
+  <text x="883" y="288" text-anchor="middle" fill="#1E40AF" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">评级：普通 Offer 通过线</text>
+  <text x="883" y="315" text-anchor="middle" fill="#334155" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">数学推导自洽严谨</text>
+  <text x="883" y="335" text-anchor="middle" fill="#334155" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">能定位线上典型统计陷阱</text>
+
+  <!-- Transition Arrow 2 -> 3 -->
+  <line x1="488" y1="356" x2="488" y2="381" stroke="#B45309" stroke-width="2" marker-end="url(#arrowDownAmber)"/>
+  <rect x="268" y="360" width="440" height="19" rx="9" fill="#FEF3C7"/>
+  <text x="488" y="373" text-anchor="middle" fill="#92400E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">▼ 施加「P99 延迟红线、算力成本与真实业务生态」极限施压架构权衡 ▼</text>
+
+  <!-- ==================== LAYER 3: L3 SYSTEM TRADE-OFF ==================== -->
+  <!-- Left Badge -->
+  <rect x="22" y="384" width="166" height="126" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.8"/>
+  <rect x="22" y="384" width="166" height="34" rx="10" fill="#0F766E"/>
+  <text x="105" y="406" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">第三层 · 系统权衡</text>
+  <text x="105" y="443" text-anchor="middle" fill="#115E59" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">后段 5 ~ 8 分钟决胜</text>
+  <text x="105" y="465" text-anchor="middle" fill="#475569" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">候选人存活率：Top 5%</text>
+  <text x="105" y="487" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">架构师视野与技术审慎性</text>
+
+  <!-- Middle Content (x=200..776, w=576) -->
+  <rect x="200" y="384" width="576" height="126" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.8"/>
+  <text x="216" y="408" fill="#0F766E" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">典型第三问（在算力延迟硬约束下设计组合拳，拒绝盲目追新银弹）：</text>
+  <text x="216" y="432" fill="#334155" font-size="11.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 召回链：「双塔上线一周越推越窄、新品不出，结构+索引+负样本怎么破局？」</text>
+  <text x="216" y="455" fill="#334155" font-size="11.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 精排链：「序列扩到 10000 条且 P99 零增长，如何落地 TWIN + KV Cache？」</text>
+  <text x="216" y="478" fill="#334155" font-size="11.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 前沿链：「负责 500 万日活秒杀频道，敢不敢砍掉四级漏斗全换成 OneRec？」</text>
+
+  <!-- Right Score Watershed -->
+  <rect x="788" y="384" width="190" height="126" rx="10" fill="#F0FDFA" stroke="#14B8A6" stroke-width="2"/>
+  <text x="883" y="413" text-anchor="middle" fill="#0F766E" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">穿透此层：90 ~ 98 分</text>
+  <rect x="802" y="424" width="162" height="24" rx="6" fill="#0F766E"/>
+  <text x="883" y="440" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">评级：SP / SSP 顶格直通</text>
+  <text x="883" y="468" text-anchor="middle" fill="#115E59" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">兼具延迟算力账本意识</text>
+  <text x="883" y="488" text-anchor="middle" fill="#115E59" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">深谙新旧范式业务边界</text>
+</svg>

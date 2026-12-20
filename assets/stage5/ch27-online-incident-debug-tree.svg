@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 690" width="1040" height="690" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- 不透明浅色圆角底板（兼容 GitHub 暗色与浅色模式） -->
+  <rect x="0" y="0" width="1040" height="690" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主标题与副标题 -->
+  <text x="520" y="31" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">线上核心指标暴跌与离在线背离：全栈五维排障决策树（Debug SOP）</text>
+  <text x="520" y="51" text-anchor="middle" font-size="12" fill="#475569">按「流量与埋点 SRM → 实时特征流 PSI → 校准 PCOC 与底价 → 上下游漏斗吞噬 → 长期生态老化」逐级定位</text>
+
+  <!-- 顶部报警入口总控台 -->
+  <rect x="130" y="64" width="780" height="52" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <text x="520" y="84" text-anchor="middle" font-size="12.2" font-weight="700" fill="#BE123C">▲ 线上报警触发：大盘转化/收入断崖异动，或新模型离线 GAUC 显著提升但线上收益反转</text>
+  <text x="520" y="104" text-anchor="middle" font-size="10.8" font-weight="600" fill="#881337">止损铁律：核心收入或转化暴跌 ≥ 10% 时，5 分钟内优先切流回滚止血，保留 1% 灰度流量抓现场快照排障！</text>
+
+  <!-- 树形主干分叉连线 -->
+  <line x1="520" y1="116" x2="520" y2="132" stroke="#475569" stroke-width="1.8"/>
+  <line x1="116" y1="132" x2="924" y2="132" stroke="#475569" stroke-width="1.8"/>
+  <line x1="116" y1="132" x2="116" y2="146" stroke="#BE123C" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <line x1="318" y1="132" x2="318" y2="146" stroke="#B45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="520" y1="132" x2="520" y2="146" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="722" y1="132" x2="722" y2="146" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <line x1="924" y1="132" x2="924" y2="146" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+
+  <!-- ==================== 维度一：流量分流与 SRM (剧本 D) x=24..208 ==================== -->
+  <rect x="24" y="148" width="184" height="114" rx="9" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4"/>
+  <text x="116" y="169" text-anchor="middle" font-size="11.8" font-weight="700" fill="#BE123C">第 1 关：流量与 SRM 校验</text>
+  <line x1="36" y1="178" x2="196" y2="178" stroke="#FECDD3" stroke-width="1"/>
+  <text x="34" y="197" font-size="10.1" fill="#334155">• 实验/对照样本比卡方检验</text>
+  <text x="34" y="216" font-size="10.1" fill="#334155">• 请求→返回→入屏曝光漏斗</text>
+  <text x="34" y="235" font-size="10.1" fill="#334155">• 分机型/弱网 P99 超时率</text>
+  <text x="116" y="253" text-anchor="middle" font-size="9.6" font-weight="700" fill="#BE123C">[警报: SRM p &lt; 0.001]</text>
+
+  <line x1="116" y1="262" x2="116" y2="278" stroke="#BE123C" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <rect x="24" y="280" width="184" height="186" rx="9" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.4"/>
+  <rect x="24" y="280" width="184" height="28" rx="9" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="116" y="299" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">剧本 D：样本缺失幸存者偏差</text>
+  <text x="34" y="325" font-size="10" font-weight="700" fill="#0F172A">现象：实验组样本少 3.8%，</text>
+  <text x="34" y="341" font-size="10" font-weight="700" fill="#0F172A">曝光 CTR 微涨但总点击下跌</text>
+  <text x="34" y="363" font-size="10" fill="#334155">1. 新模型算力变重耗时飙升</text>
+  <text x="34" y="381" font-size="10" fill="#334155">2. 弱网与低端机超时未返回</text>
+  <text x="34" y="399" font-size="10" fill="#334155">3. 客户端未渲染无曝光埋点</text>
+  <text x="34" y="417" font-size="10" fill="#334155">4. 仅高端机高活用户留存，</text>
+  <text x="34" y="434" font-size="10" font-weight="700" fill="#BE123C">   造成曝光分母坍缩虚增 CTR</text>
+  <text x="34" y="454" font-size="9.6" fill="#64748B">根因：统计口径受超时污染</text>
+
+  <line x1="116" y1="466" x2="116" y2="482" stroke="#BE123C" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <rect x="24" y="484" width="184" height="124" rx="9" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="116" y="504" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">✓ 验证与根治闭环</text>
+  <text x="34" y="524" font-size="9.9" fill="#334155">• 网关入口请求级对齐分母</text>
+  <text x="34" y="543" font-size="9.9" fill="#334155">• 改看「人均总点击/时长」</text>
+  <text x="34" y="562" font-size="9.9" fill="#334155">• TensorRT 量化与候选裁剪</text>
+  <text x="34" y="581" font-size="9.9" fill="#334155">• 实验平台强制 SRM 门禁：</text>
+  <text x="34" y="597" font-size="9.9" font-weight="600" fill="#BE123C">  样本偏差超 0.5% 自动锁死</text>
+
+  <!-- ==================== 维度二：实时特征流与 PSI (剧本 B 上) x=226..410 ==================== -->
+  <rect x="226" y="148" width="184" height="114" rx="9" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="318" y="169" text-anchor="middle" font-size="11.8" font-weight="700" fill="#B45309">第 2 关：实时特征流 PSI</text>
+  <line x1="238" y1="178" x2="398" y2="178" stroke="#FDE68A" stroke-width="1"/>
+  <text x="236" y="197" font-size="10.1" fill="#334155">• Top 30 重要特征 PSI 监控</text>
+  <text x="236" y="216" font-size="10.1" fill="#334155">• 特征零值率与默认值填充率</text>
+  <text x="236" y="235" font-size="10.1" fill="#334155">• Kafka / Flink 消费 Lag 延迟</text>
+  <text x="318" y="253" text-anchor="middle" font-size="9.6" font-weight="700" fill="#B45309">[警报: PSI &gt; 0.25 严重漂移]</text>
+
+  <line x1="318" y1="262" x2="318" y2="278" stroke="#B45309" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+
+  <rect x="226" y="280" width="184" height="186" rx="9" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4"/>
+  <rect x="226" y="280" width="184" height="28" rx="9" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+  <text x="318" y="299" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">剧本 B-1：静默特征置零</text>
+  <text x="236" y="325" font-size="10" font-weight="700" fill="#0F172A">现象：下午 3 点服务零报错，</text>
+  <text x="236" y="341" font-size="10" font-weight="700" fill="#0F172A">但模型预估均值突然腰斩</text>
+  <text x="236" y="363" font-size="10" fill="#334155">1. 上游 Kafka 分区倾斜反压</text>
+  <text x="236" y="381" font-size="10" fill="#334155">2. Redis 实时窗口键过期或</text>
+  <text x="236" y="399" font-size="10" fill="#334155">   批量拉取触发 12ms 软超时</text>
+  <text x="236" y="417" font-size="10" fill="#334155">3. 兜底逻辑静默填入默认值 0</text>
+  <text x="236" y="434" font-size="10" font-weight="700" fill="#B45309">4. 强正相关统计特征全军覆没</text>
+  <text x="236" y="454" font-size="9.6" fill="#64748B">根因：软容错掩盖了数据断流</text>
+
+  <line x1="318" y1="466" x2="318" y2="482" stroke="#B45309" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+
+  <rect x="226" y="484" width="184" height="124" rx="9" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="318" y="504" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">✓ 验证与根治闭环</text>
+  <text x="236" y="524" font-size="9.9" fill="#334155">• 分钟级特征零值率哨兵报警</text>
+  <text x="236" y="543" font-size="9.9" fill="#334155">• 实时特征缺失时回退读取</text>
+  <text x="236" y="562" font-size="9.9" fill="#334155">  T-1 小时历史均值而非填 0</text>
+  <text x="236" y="581" font-size="9.9" fill="#334155">• 训练期引入 Feature Dropout</text>
+  <text x="236" y="597" font-size="9.9" font-weight="600" fill="#B45309">  提升模型抗特征缺失鲁棒性</text>
+
+  <!-- ==================== 维度三：校准 PCOC 与竞价底价 (剧本 B 下) x=428..612 ==================== -->
+  <rect x="428" y="148" width="184" height="114" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="520" y="169" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1E3A8A">第 3 关：PCOC 与竞价漏斗</text>
+  <line x1="440" y1="178" x2="600" y2="178" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="438" y="197" font-size="10.1" fill="#334155">• 分渠道 pCTR/pCVR 之 PCOC</text>
+  <text x="438" y="216" font-size="10.1" fill="#334155">• eCPM 分位数与参竞胜出率</text>
+  <text x="438" y="235" font-size="10.1" fill="#334155">• 保留底价 (Reserve) 流拍率</text>
+  <text x="520" y="253" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1E3A8A">[正常阈值: PCOC ∈ 0.97~1.03]</text>
+
+  <line x1="520" y1="262" x2="520" y2="278" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="428" y="280" width="184" height="186" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <rect x="428" y="280" width="184" height="28" rx="9" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="520" y="299" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">剧本 B-2：广告消耗跌 -35%</text>
+  <text x="438" y="325" font-size="10" font-weight="700" fill="#0F172A">现象：排序相对序未全乱，</text>
+  <text x="438" y="341" font-size="10" font-weight="700" fill="#0F172A">但大盘广告收入断崖下跌</text>
+  <text x="438" y="363" font-size="10" fill="#334155">1. pCVR 整体低估 (PCOC=0.5)</text>
+  <text x="438" y="381" font-size="10" fill="#334155">2. eCPM = 1000·pCTR·pCVR·Bid</text>
+  <text x="438" y="399" font-size="10" fill="#334155">   随之同比例坍缩腰斩</text>
+  <text x="438" y="417" font-size="10" fill="#334155">3. 大批广告跌破广告位保留价</text>
+  <text x="438" y="434" font-size="10" font-weight="700" fill="#1E3A8A">   或混排败给自然内容而流拍</text>
+  <text x="438" y="454" font-size="9.6" fill="#64748B">反之高估则引爆超成本赔付！</text>
+
+  <line x1="520" y1="466" x2="520" y2="482" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="428" y="484" width="184" height="124" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="520" y="504" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">✓ 验证与根治闭环</text>
+  <text x="438" y="524" font-size="9.9" fill="#334155">• 紧急切回上一版稳定快照</text>
+  <text x="438" y="543" font-size="9.9" fill="#334155">• 部署分钟级滑动窗在线校准</text>
+  <text x="438" y="562" font-size="9.9" fill="#334155">  (保序回归 / Platt 乘子补偿)</text>
+  <text x="438" y="581" font-size="9.9" fill="#334155">• 流拍率飙升超 15% 自动触发</text>
+  <text x="438" y="597" font-size="9.9" font-weight="600" fill="#1E3A8A">  弹性底价保护与赔付熔断</text>
+
+  <!-- ==================== 维度四：上下游漏斗吞噬 (剧本 C) x=630..814 ==================== -->
+  <rect x="630" y="148" width="184" height="114" rx="9" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="722" y="169" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0F766E">第 4 关：全漏斗存活追踪</text>
+  <line x1="642" y1="178" x2="802" y2="178" stroke="#99F6E4" stroke-width="1"/>
+  <text x="640" y="197" font-size="10.1" fill="#334155">• 分召回路→粗排→精排留存率</text>
+  <text x="640" y="216" font-size="10.1" fill="#334155">• 新路候选的后验真实点击率</text>
+  <text x="640" y="235" font-size="10.1" fill="#334155">• 新路物品的后验统计特征覆盖</text>
+  <text x="722" y="253" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0F766E">[警报: 召回 30% → 曝光 &lt; 1%]</text>
+
+  <line x1="722" y1="262" x2="722" y2="278" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+
+  <rect x="630" y="280" width="184" height="186" rx="9" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+  <rect x="630" y="280" width="184" height="28" rx="9" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="722" y="299" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">剧本 C：新召回被下游吞噬</text>
+  <text x="640" y="325" font-size="10" font-weight="700" fill="#0F172A">现象：新语义向量召回很准，</text>
+  <text x="640" y="341" font-size="10" font-weight="700" fill="#0F172A">但线上曝光 &lt; 1%，大盘无收益</text>
+  <text x="640" y="363" font-size="10" fill="#334155">1. 旧粗排/精排仅在旧协同召回</text>
+  <text x="640" y="381" font-size="10" fill="#334155">   曝光样本上训练 (严重 SSB)</text>
+  <text x="640" y="399" font-size="10" fill="#334155">2. 极度依赖历史交叉统计特征</text>
+  <text x="640" y="417" font-size="10" fill="#334155">3. 语义召回挖掘的长尾新奇品</text>
+  <text x="640" y="434" font-size="10" font-weight="700" fill="#0F766E">   交叉特征稀疏被粗精排误杀</text>
+  <text x="640" y="454" font-size="9.6" fill="#64748B">根因：漏斗间分布与特征割裂</text>
+
+  <line x1="722" y1="466" x2="722" y2="482" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+
+  <rect x="630" y="484" width="184" height="124" rx="9" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+  <text x="722" y="504" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">✓ 验证与根治闭环</text>
+  <text x="640" y="524" font-size="9.9" fill="#334155">• 开辟 1%~2% 小流量保送探针</text>
+  <text x="640" y="543" font-size="9.9" fill="#334155">  直通曝光，喂饱精排训练池</text>
+  <text x="640" y="562" font-size="9.9" fill="#334155">• 语义相似度分作为特征入精排</text>
+  <text x="640" y="581" font-size="9.9" fill="#334155">• 粗排引入未曝光随机负例与</text>
+  <text x="640" y="597" font-size="9.9" font-weight="600" fill="#0F766E">  精排全集蒸馏打破样本壁垒</text>
+
+  <!-- ==================== 维度五：长期生态与茧房老化 (剧本 A) x=832..1016 ==================== -->
+  <rect x="832" y="148" width="184" height="114" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="924" y="169" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1E293B">第 5 关：长期生态与多样性</text>
+  <line x1="844" y1="178" x2="1004" y2="178" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="842" y="197" font-size="10.1" fill="#334155">• 短期 CTR vs 7 日留存曲线</text>
+  <text x="842" y="216" font-size="10.1" fill="#334155">• 用户消费类目熵与重排重合度</text>
+  <text x="842" y="235" font-size="10.1" fill="#334155">• 新品 24h 破零率与内容池龄</text>
+  <text x="924" y="253" text-anchor="middle" font-size="9.6" font-weight="700" fill="#334155">[警报: D1 涨 → D7 反转下跌]</text>
+
+  <line x1="924" y1="262" x2="924" y2="278" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <rect x="832" y="280" width="184" height="186" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <rect x="832" y="280" width="184" height="28" rx="9" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="924" y="299" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">剧本 A：短期涨长期留存跌</text>
+  <text x="842" y="325" font-size="10" font-weight="700" fill="#0F172A">现象：GAUC+0.4%，前两天</text>
+  <text x="842" y="341" font-size="10" font-weight="700" fill="#0F172A">CTR+2%，Day 7 留存跌 -1.2%</text>
+  <text x="842" y="363" font-size="10" fill="#334155">1. 模型偏向高点击标题党软色情</text>
+  <text x="842" y="381" font-size="10" fill="#334155">2. 窄化兴趣致信息茧房快速疲劳</text>
+  <text x="842" y="399" font-size="10" fill="#334155">3. 头部老爆款挤压新品试探流量</text>
+  <text x="842" y="417" font-size="10" fill="#334155">4. 创作者断更与优质新供给枯竭</text>
+  <text x="842" y="434" font-size="10" font-weight="700" fill="#BE123C">   引发 7 天后内容池全面老化</text>
+  <text x="842" y="454" font-size="9.6" fill="#64748B">根因：短视代理目标透支生态</text>
+
+  <line x1="924" y1="466" x2="924" y2="482" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <rect x="832" y="484" width="184" height="124" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="924" y="504" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">✓ 验证与根治闭环</text>
+  <text x="842" y="524" font-size="9.9" fill="#334155">• 拆解消费类目熵与完播/点踩比</text>
+  <text x="842" y="543" font-size="9.9" fill="#334155">• 双边分群/内容池隔离 AB 验证</text>
+  <text x="842" y="562" font-size="9.9" fill="#334155">• 融分降权短点击、提权净完播</text>
+  <text x="842" y="581" font-size="9.9" fill="#334155">• 重排强制 DPP 打散 + 新品池</text>
+  <text x="842" y="597" font-size="9.9" font-weight="600" fill="#0F172A">  独立保量配额防老品通吃</text>
+
+  <!-- 底部排障定量判据公式栏 -->
+  <rect x="24" y="622" width="992" height="50" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="520" y="643" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">核心排障定量判据速查（面试白板必写三公式）</text>
+  <text x="520" y="662" text-anchor="middle" font-size="10.5" fill="#1E3A8A">① SRM 卡方：χ² = Σ(O_i−E_i)²/E_i (&gt;10.83 报警)  ｜  ② 特征漂移：PSI = Σ(A_i−B_i)·ln(A_i/B_i) (&gt;0.25 严重异常)  ｜  ③ 校准度：PCOC = mean(p̂)/mean(y)</text>
+</svg>

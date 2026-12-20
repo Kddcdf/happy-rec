@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 540" width="1020" height="540">
+  <!-- Outer Light Card Background (GitHub Light/Dark Mode Safe) -->
+  <rect x="2" y="2" width="1016" height="536" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Header Banner -->
+  <rect x="22" y="18" width="976" height="60" rx="12" fill="#1E3A8A"/>
+  <text x="510" y="44" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">搜广推算法面试「白板手撕代码」两大经典翻车现场与工业级修复对照</text>
+  <text x="510" y="66" text-anchor="middle" fill="#BFDBFE" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">左：手撕 O(N log N) AUC 同分并列未取平均秩引发假象 · 右：手撕 DIN 目标注意力变长序列 Padding 位泄漏权重</text>
+
+  <!-- ==================== LEFT PANEL: AUC TIES BUG (x=22..498, inner x=36..484) ==================== -->
+  <rect x="22" y="92" width="476" height="428" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+  <rect x="22" y="92" width="476" height="36" rx="12" fill="#2563EB"/>
+  <text x="260" y="115" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">翻车现场一：手撕 AUC 忽略预测同分并列（Ties）</text>
+
+  <!-- Input Case Box (x=36..484, w=448) -->
+  <rect x="36" y="138" width="448" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="48" y="159" fill="#1E3A8A" font-size="11.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">极端单测：y_true=[0, 0, 1, 1]，y_pred=[0.5, 0.5, 0.5, 0.5]</text>
+  <text x="48" y="180" fill="#475569" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">物理真相：模型输出全同分常数，毫无区分力，真实 AUC 必为 0.50</text>
+
+  <!-- Wrong Implementation Box (x=36..484, w=448) -->
+  <rect x="36" y="202" width="448" height="146" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <text x="48" y="224" fill="#BE123C" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">✘ 错误写法：直接 argsort 后按位置硬赋递增秩 [1, 2, 3, 4]</text>
+
+  <!-- Rank cells (Wrong): 4 cells inside x=48..472 -->
+  <rect x="48" y="236" width="98" height="40" rx="6" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="97" y="253" text-anchor="middle" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">样本0 (y=0)</text>
+  <text x="97" y="270" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">rank = 1</text>
+
+  <rect x="156" y="236" width="98" height="40" rx="6" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="205" y="253" text-anchor="middle" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">样本1 (y=0)</text>
+  <text x="205" y="270" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">rank = 2</text>
+
+  <rect x="264" y="236" width="98" height="40" rx="6" fill="#FFE4E6" stroke="#FB7185" stroke-width="1.4"/>
+  <text x="313" y="253" text-anchor="middle" fill="#881337" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">样本2 (y=1)</text>
+  <text x="313" y="270" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">rank = 3</text>
+
+  <rect x="372" y="236" width="98" height="40" rx="6" fill="#FFE4E6" stroke="#FB7185" stroke-width="1.4"/>
+  <text x="421" y="253" text-anchor="middle" fill="#881337" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">样本3 (y=1)</text>
+  <text x="421" y="270" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">rank = 4</text>
+
+  <text x="48" y="298" fill="#881337" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">正样本秩和 = 3 + 4 = 7 → AUC = (7 - 3) / 4 = 1.00 (荒谬满分！)</text>
+  <text x="48" y="319" fill="#9F1239" font-size="11.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">若输入标签反过来 [1, 1, 0, 0] 则算出 AUC = 0.00，完全依赖输入顺序</text>
+  <text x="48" y="338" fill="#9F1239" font-size="11.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">附加隐患：直接写双重循环逐对比较 O(N²)，百万级样本评估必超时</text>
+
+  <!-- Right Fix Box (Left Panel, x=36..484, w=448) -->
+  <rect x="36" y="358" width="448" height="150" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <text x="48" y="380" fill="#0F766E" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">✔ 工业级修复：双指针扫描同分区间 [i, j)，赋予平均秩</text>
+
+  <!-- Rank cells (Fixed) -->
+  <rect x="48" y="392" width="98" height="38" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="97" y="408" text-anchor="middle" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">样本0 (y=0)</text>
+  <text x="97" y="424" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">avg = 2.5</text>
+
+  <rect x="156" y="392" width="98" height="38" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="205" y="408" text-anchor="middle" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">样本1 (y=0)</text>
+  <text x="205" y="424" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">avg = 2.5</text>
+
+  <rect x="264" y="392" width="98" height="38" rx="6" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.4"/>
+  <text x="313" y="408" text-anchor="middle" fill="#115E59" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">样本2 (y=1)</text>
+  <text x="313" y="424" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">avg = 2.5</text>
+
+  <rect x="372" y="392" width="98" height="38" rx="6" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.4"/>
+  <text x="421" y="408" text-anchor="middle" fill="#115E59" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">样本3 (y=1)</text>
+  <text x="421" y="424" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">avg = 2.5</text>
+
+  <text x="48" y="451" fill="#115E59" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">平均秩 = (1+4)/2 = 2.5 → 正样本秩和 = 5.0 → AUC = 0.50</text>
+  <text x="48" y="473" fill="#0F766E" font-size="11.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 数学等价：同分正负对计 0.5 分，排序 + 扫描总耗时 O(N log N)</text>
+  <text x="48" y="493" fill="#0F766E" font-size="11.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• GAUC 边界：跳过全 0 或全 1 单类用户，且同步从总权重分母剔除</text>
+
+  <!-- ==================== RIGHT PANEL: DIN PADDING MASK BUG (x=522..998, inner x=536..984) ==================== -->
+  <rect x="522" y="92" width="476" height="428" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+  <rect x="522" y="92" width="476" height="36" rx="12" fill="#B45309"/>
+  <text x="760" y="115" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">翻车现场二：手撕 DIN 目标注意力 Padding 位泄漏权重</text>
+
+  <!-- Input Case Box (x=536..984, w=448) -->
+  <rect x="536" y="138" width="448" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="548" y="159" fill="#92400E" font-size="11.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">变长序列：T=4 (有效行为 2 条 + 补零 2 条)，mask=[1, 1, 0, 0]</text>
+  <text x="548" y="180" fill="#475569" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">拼接输入：x_t = [q, k_t, q - k_t, q ⊙ k_t] ，候选物品向量 q ≠ 0</text>
+
+  <!-- Wrong Implementation Box (x=536..984, w=448) -->
+  <rect x="536" y="202" width="448" height="146" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <text x="548" y="224" fill="#BE123C" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">✘ 错误直觉：以为补零位 k_t = 0，注意力权重就自动为 0</text>
+
+  <!-- Sequence visual cells (Wrong): 4 cells inside x=548..972 -->
+  <rect x="548" y="236" width="98" height="40" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="597" y="253" text-anchor="middle" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">行为1 (球鞋)</text>
+  <text x="597" y="270" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">a_1 = 0.82</text>
+
+  <rect x="656" y="236" width="98" height="40" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="705" y="253" text-anchor="middle" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">行为2 (短袖)</text>
+  <text x="705" y="270" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">a_2 = 0.35</text>
+
+  <rect x="764" y="236" width="98" height="40" rx="6" fill="#FFE4E6" stroke="#FB7185" stroke-width="1.4"/>
+  <text x="813" y="253" text-anchor="middle" fill="#881337" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">PAD (k_3=0)</text>
+  <text x="813" y="270" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">a_3 = 0.41 ≠ 0</text>
+
+  <rect x="872" y="236" width="98" height="40" rx="6" fill="#FFE4E6" stroke="#FB7185" stroke-width="1.4"/>
+  <text x="921" y="253" text-anchor="middle" fill="#881337" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">PAD (k_4=0)</text>
+  <text x="921" y="270" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">a_4 = 0.41 ≠ 0</text>
+
+  <text x="548" y="298" fill="#881337" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">根源 1：PAD 位拼接输入为 [q, 0, q, 0] 非零，且 MLP 含偏置 bias</text>
+  <text x="548" y="319" fill="#9F1239" font-size="11.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">根源 2：若 Value 经带偏置投影不再为 0，a_3·v_3 直接污染用户表征</text>
+  <text x="548" y="338" fill="#9F1239" font-size="11.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">根源 3：若在 Softmax 变体把 PAD 填 0 而非 -1e9，e^0=1 分走大把权重</text>
+
+  <!-- Right Fix Box (Right Panel, x=536..984, w=448) -->
+  <rect x="536" y="358" width="448" height="150" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <text x="548" y="380" fill="#0F766E" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">✔ 工业级修复：显式掩码清零与不归一化局部激活规范</text>
+
+  <!-- Sequence visual cells (Fixed) -->
+  <rect x="548" y="392" width="98" height="38" rx="6" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.4"/>
+  <text x="597" y="408" text-anchor="middle" fill="#115E59" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">行为1 (球鞋)</text>
+  <text x="597" y="424" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">a_1 = 0.82</text>
+
+  <rect x="656" y="392" width="98" height="38" rx="6" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.4"/>
+  <text x="705" y="408" text-anchor="middle" fill="#115E59" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">行为2 (短袖)</text>
+  <text x="705" y="424" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">a_2 = 0.35</text>
+
+  <rect x="764" y="392" width="98" height="38" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="813" y="408" text-anchor="middle" fill="#64748B" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">PAD (已屏蔽)</text>
+  <text x="813" y="424" text-anchor="middle" fill="#64748B" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">0.00 (清零)</text>
+
+  <rect x="872" y="392" width="98" height="38" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="921" y="408" text-anchor="middle" fill="#64748B" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">PAD (已屏蔽)</text>
+  <text x="921" y="424" text-anchor="middle" fill="#64748B" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">0.00 (清零)</text>
+
+  <text x="548" y="451" fill="#115E59" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心修复：scores = scores * mask.unsqueeze(-1).float()</text>
+  <text x="548" y="473" fill="#0F766E" font-size="11.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• DIN 原版不做 Softmax：保留活跃用户与新客的绝对兴趣强度幅值</text>
+  <text x="548" y="493" fill="#0F766E" font-size="11.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• Softmax 变体：先填 -1e9，激活后再乘 mask 防全空序列均分 1/T</text>
+</svg>

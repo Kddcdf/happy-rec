@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 720" width="1040" height="720">
+  <defs>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Light Background Card (GitHub Dark Mode Safe) -->
+  <rect x="2" y="2" width="1036" height="716" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="16" width="1000" height="56" rx="10" fill="#1E3A8A"/>
+  <text x="520" y="39" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">面试官 15 秒审简历视角：「调包流水账青铜简历」vs「痛点驱动王者简历」逐维重构</text>
+  <text x="520" y="59" text-anchor="middle" fill="#BFDBFE" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心重构引擎：STAR-H 法则（准工业时序底座 → 痛点诊断与靶向消融 → 分群指标与延迟闭环 → 埋设面试主场钩子）</text>
+
+  <!-- ==================== LEFT COLUMN: BRONZE RESUME (30 PTS) ==================== -->
+  <rect x="20" y="86" width="448" height="564" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.6"/>
+  <rect x="20" y="86" width="448" height="36" rx="10" fill="#FFE4E6"/>
+  <text x="244" y="109" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">❌ 30 分青铜简历：调包 Benchmark 流水账（一秒划走）</text>
+
+  <!-- Bronze Card 1 -->
+  <rect x="34" y="134" width="420" height="116" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.3"/>
+  <rect x="34" y="134" width="420" height="24" rx="6" fill="#FFF1F2"/>
+  <text x="46" y="150" fill="#BE123C" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">死穴一：玩具显式评分集 + 随机切分引发严重时间穿越</text>
+  <text x="46" y="173" fill="#334155" font-size="10.2" font-style="italic" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">原句：“基于 MovieLens-1M 数据集，按 8:2 随机划分训练与测试集预测点击率”</text>
+  <text x="46" y="196" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 致命穿越：随机切分令周四行为混入训练集，反向偷窥预测周二的点击</text>
+  <text x="46" y="215" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 分布错位：将 1~5 星观影后稀疏打分硬当成曝光流隐式 CTR 正负样本</text>
+  <text x="46" y="234" fill="#BE123C" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 面试官诊断：完全缺乏工业推荐系统最基本的因果时序与样本空间常识</text>
+
+  <!-- Bronze Card 2 -->
+  <rect x="34" y="262" width="420" height="116" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.3"/>
+  <rect x="34" y="262" width="420" height="24" rx="6" fill="#FFF1F2"/>
+  <text x="46" y="278" fill="#BE123C" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">死穴二：无脑罗列模型名词，毫无病灶诊断与消融归因</text>
+  <text x="46" y="301" fill="#334155" font-size="10.2" font-style="italic" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">原句：“依次复现对比了 LR、FM、Wide&amp;Deep、DeepFM、AutoInt 与 DIN 模型”</text>
+  <text x="46" y="324" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 调包流水账：开源库改一行模型名参数半天跑完，体现不出任何研发思考</text>
+  <text x="46" y="343" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 因果链断裂：说不清前代基线究竟卡在什么误差上，为何非换新结构不可</text>
+  <text x="46" y="362" fill="#BE123C" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 面试官诊断：只会跑现成脚本，不具备「发现问题 → 假设验证」科研闭环</text>
+
+  <!-- Bronze Card 3 -->
+  <rect x="34" y="390" width="420" height="116" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.3"/>
+  <rect x="34" y="390" width="420" height="24" rx="6" fill="#FFF1F2"/>
+  <text x="46" y="406" fill="#BE123C" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">死穴三：只报单一虚高全局 AUC，无视分群覆盖与校准度</text>
+  <text x="46" y="429" fill="#334155" font-size="10.2" font-style="italic" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">原句：“通过调整网络层数与超参数，最终测试集 AUC 大幅提升至 0.815”</text>
+  <text x="46" y="452" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 活跃度假象：全局混合 AUC 掺杂用户间点击率基准差异，未测分用户 GAUC</text>
+  <text x="46" y="471" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 盲人摸象：不知收益来自热门还是冷启子集，不知降采样后 PCOC 严重漂移</text>
+  <text x="46" y="490" fill="#BE123C" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 面试官诊断：对离线评估指标物理含义理解肤浅，极易掉入刷榜过拟合陷阱</text>
+
+  <!-- Bronze Card 4 -->
+  <rect x="34" y="518" width="420" height="116" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.3"/>
+  <rect x="34" y="518" width="420" height="24" rx="6" fill="#FFF1F2"/>
+  <text x="46" y="534" fill="#BE123C" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">死穴四：无视线上算力延迟红线，面试全程丧失话语权</text>
+  <text x="46" y="557" fill="#334155" font-size="10.2" font-style="italic" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">原句：“融合全部历史序列与多层交叉注意力，模型表达能力得到显著增强”</text>
+  <text x="46" y="580" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 工程不可用：一问 Embedding 占多少内存、单次打分几毫秒就哑口无言</text>
+  <text x="46" y="599" fill="#64748B" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 毫无记忆钩子：平铺直叙无亮点，迫使面试官放弃聊项目转而狂考冷门题</text>
+  <text x="46" y="618" fill="#BE123C" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 面试官诊断：纸上谈兵，不具备工业在线百毫秒漏斗的成本与延迟权衡意识</text>
+
+  <!-- ==================== CENTER TRANSFORMATION BRIDGES ==================== -->
+  <rect x="476" y="172" width="88" height="38" rx="8" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="520" y="189" text-anchor="middle" fill="#B45309" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">时序底座</text>
+  <text x="520" y="203" text-anchor="middle" fill="#0F766E" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">重构 →</text>
+
+  <rect x="476" y="300" width="88" height="38" rx="8" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="520" y="317" text-anchor="middle" fill="#B45309" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">痛点假设</text>
+  <text x="520" y="331" text-anchor="middle" fill="#0F766E" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">驱动 →</text>
+
+  <rect x="476" y="428" width="88" height="38" rx="8" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="520" y="445" text-anchor="middle" fill="#B45309" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">分群多维</text>
+  <text x="520" y="459" text-anchor="middle" fill="#0F766E" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">闭环 →</text>
+
+  <rect x="476" y="556" width="88" height="38" rx="8" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="520" y="573" text-anchor="middle" fill="#B45309" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">工程红线</text>
+  <text x="520" y="587" text-anchor="middle" fill="#0F766E" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">设钩 →</text>
+
+  <!-- ==================== RIGHT COLUMN: CHALLENGER RESUME (95 PTS) ==================== -->
+  <rect x="572" y="86" width="448" height="564" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+  <rect x="572" y="86" width="448" height="36" rx="10" fill="#CCFBF1"/>
+  <text x="796" y="109" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">✅ 95 分王者简历：痛点诊断 + 靶向消融 + 留钩子（锁定主场）</text>
+
+  <!-- Gold Card 1 -->
+  <rect x="586" y="134" width="420" height="116" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3"/>
+  <rect x="586" y="134" width="420" height="24" rx="6" fill="#F0FDFA"/>
+  <text x="598" y="150" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">破局一：真实工业曝光流 + 绝对时间戳切分对齐线上因果</text>
+  <text x="598" y="173" fill="#1E3A8A" font-size="10.1" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">改写：“基于 KuaiRand 千万级真实曝光流，按绝对时间戳划定训练/验证/测试集”</text>
+  <text x="598" y="196" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 严谨防穿越：历史序列与滑动统计特征严格截断于请求时刻 t 之前</text>
+  <text x="598" y="215" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 全链路卡位：搭建「双塔 ANN 召回 → 多目标精排」两级准工业漏斗闭环</text>
+  <text x="598" y="234" fill="#0F766E" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 面试官印象：第一眼即确认候选人具备扎实规范的工业实验素养</text>
+
+  <!-- Gold Card 2 -->
+  <rect x="586" y="262" width="420" height="116" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3"/>
+  <rect x="586" y="262" width="420" height="24" rx="6" fill="#F0FDFA"/>
+  <text x="598" y="278" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">破局二：先抛数据病灶假设，再给靶向算法改造与控制变量消融</text>
+  <text x="598" y="301" fill="#1E3A8A" font-size="10.1" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">改写：“针对批内采样热门压制，引入 LogQ 纠偏与 5% 半难负例；以 PLE 解耦</text>
+  <text x="598" y="317" fill="#1E3A8A" font-size="10.1" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">点击-完播跷跷板；训 3 层 RQ-VAE 层次语义 ID 攻克零点击新品冷启动”</text>
+  <text x="598" y="339" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 刀刀见血：每个模块都对应明确痛点（采样偏置 / 多任务负迁移 / ID 冷启）</text>
+  <text x="598" y="360" fill="#0F766E" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 面试官印象：清晰展现一线算法工程师「诊断 → 假设 → 消融验证」核心战力</text>
+
+  <!-- Gold Card 3 -->
+  <rect x="586" y="390" width="420" height="116" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3"/>
+  <rect x="586" y="390" width="420" height="24" rx="6" fill="#F0FDFA"/>
+  <text x="598" y="406" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">破局三：大盘 GAUC + 冷启/长尾分群涨幅 + 校准度立体汇报</text>
+  <text x="598" y="429" fill="#1E3A8A" font-size="10.1" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">改写：“完播 GAUC +0.0065，长尾召回覆盖率翻倍；零点击冷启子集 Recall@50</text>
+  <text x="598" y="445" fill="#1E3A8A" font-size="10.1" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+14.2%、GAUC +0.021；赔率回校后 PCOC 稳定在 0.99~1.01”</text>
+  <text x="598" y="467" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 数字极具工业真实感：大盘千分位扎实推进 + 目标痛点子集双位数跃升</text>
+  <text x="598" y="488" fill="#0F766E" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 面试官印象：懂分群归因与概率校准，实验结论扎实可信、无刷榜水分</text>
+
+  <!-- Gold Card 4 -->
+  <rect x="586" y="518" width="420" height="116" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3"/>
+  <rect x="586" y="518" width="420" height="24" rx="6" fill="#F0FDFA"/>
+  <text x="598" y="534" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">破局四：量化检索/推理延迟帕累托 + 故意埋设高价值面试钩子</text>
+  <text x="598" y="557" fill="#1E3A8A" font-size="10.1" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">改写：“Faiss HNSW 检索耗时压至 3.2ms（召回保持率 97.4%）；首 Batch K-Means</text>
+  <text x="598" y="573" fill="#1E3A8A" font-size="10.1" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">初始化修复 RQ-VAE 码本坍缩，使码本激活利用率从 62% 拉升至 98%”</text>
+  <text x="598" y="595" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 阳谋设钩：抛出「62%→98% 码本防坍缩」与「HNSW 延迟折中」具体数字</text>
+  <text x="598" y="616" fill="#B45309" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 面试实战效果：精准引导面试官顺着你准备最熟的深水区细节连环追问！</text>
+
+  <!-- Bottom Formula Summary Bar -->
+  <rect x="20" y="664" width="1000" height="40" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="520" y="689" text-anchor="middle" fill="#1E3A8A" font-size="11.3" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">黄金四行公式 = 【工业时序数据集与漏斗卡位】+【定位的具体偏差/冲突/冷启痛点】+【靶向改造与消融设计】+【大盘 GAUC / 分群涨幅 / 毫秒延迟】</text>
+</svg>

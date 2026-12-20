@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 700" width="1020" height="700">
+  <defs>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Light Background Card -->
+  <rect x="2" y="2" width="1016" height="696" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="14" width="980" height="54" rx="10" fill="#1E3A8A"/>
+  <text x="510" y="36" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">四大「负采样与概率校准」高频易混场景一刀切对照全景图</text>
+  <text x="510" y="56" text-anchor="middle" fill="#BFDBFE" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">面试必考重灾区：精准区分发生阶段 · 根治的分布偏差类型 · 核心数学修正项 · 线上推理保留还是摘除</text>
+
+  <!-- Pipeline Stage Timeline Bar (y=78..124) -->
+  <rect x="20" y="78" width="980" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="34" y="105" fill="#334155" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全链路卡位：</text>
+
+  <rect x="112" y="87" width="194" height="28" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="209" y="105" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">① 召回样本构造 (防 SSB)</text>
+
+  <line x1="308" y1="101" x2="328" y2="101" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+
+  <rect x="332" y="87" width="204" height="28" rx="14" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+  <text x="434" y="105" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">② 召回训练 Loss (LogQ 纠偏)</text>
+
+  <line x1="538" y1="101" x2="558" y2="101" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+
+  <rect x="562" y="87" width="202" height="28" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="663" y="105" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">③ 精排降采样还原 (赔率回校)</text>
+
+  <line x1="766" y1="101" x2="786" y2="101" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+
+  <rect x="790" y="87" width="198" height="28" rx="14" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="889" y="105" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">④ 广告竞价前 (分域保序校准)</text>
+
+  <!-- ==================== QUADRANT 1 (TOP-LEFT): RETRIEVAL SSB ==================== -->
+  <rect x="20" y="136" width="482" height="268" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+  <rect x="20" y="136" width="482" height="32" rx="10" fill="#DBEAFE"/>
+  <text x="261" y="157" text-anchor="middle" fill="#1E3A8A" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">① 召回训练负样本构造：破除全库检索样本选择偏差 (SSB)</text>
+
+  <text x="34" y="187" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 病灶根源：</text>
+  <text x="102" y="187" fill="#334155" font-size="10.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">线上召回面对全库 10⁸ 随机分布，而曝光日志仅占全库 10⁻⁶。</text>
+  <text x="34" y="206" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  若 100% 用曝光未点做负例，全库 99.99% 无关物料从未受排斥梯度，线上</text>
+  <text x="34" y="223" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  ANN 扫描全库时，盲区无关垃圾会凭随机高内积大举侵入 Top-K！</text>
+
+  <!-- Formula / Recipe Box -->
+  <rect x="34" y="235" width="454" height="62" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="261" y="256" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心工程铁律：Easy (全库/批内随机) : Hard (半难负例) ≈ 100 : 1</text>
+  <text x="261" y="276" text-anchor="middle" fill="#475569" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">简单负例撑起全空间排斥骨架；在线 ANN 抽取 Rank 10~500 半难负例雕琢局部边界</text>
+  <text x="261" y="291" text-anchor="middle" fill="#BE123C" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">警示：严禁抽取 Rank 1~5 极头部未点击样本（极易误伤真实高相关假负例）</text>
+
+  <text x="34" y="318" fill="#1E3A8A" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 线上推理动作：</text>
+  <text x="124" y="318" fill="#334155" font-size="10.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">仅影响离线模型训练样本配比，线上正常执行 ANN 内积检索。</text>
+
+  <rect x="34" y="330" width="454" height="60" rx="6" fill="#DBEAFE"/>
+  <text x="44" y="349" fill="#1E3A8A" font-size="10.3" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">防混边界（对比精排负样本）：</text>
+  <text x="44" y="367" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">精排线上只需对漏斗筛剩的几百条高相关候选比大小，故精排【必须】100% 用</text>
+  <text x="44" y="382" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">真实入屏曝光未点做负例；若给精排喂随机简单负例，精排局部区分度反而暴跌！</text>
+
+  <!-- ==================== QUADRANT 2 (TOP-RIGHT): LOGQ CORRECTION ==================== -->
+  <rect x="518" y="136" width="482" height="268" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+  <rect x="518" y="136" width="482" height="32" rx="10" fill="#CCFBF1"/>
+  <text x="759" y="157" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">② 召回批内采样 LogQ 纠偏：消除热门物品高频陪跑打压偏置</text>
+
+  <text x="532" y="187" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 病灶根源：</text>
+  <text x="600" y="187" fill="#334155" font-size="10.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">双塔用 In-batch 批内正例互作负例时，物品被抽作负样本的概率</text>
+  <text x="532" y="206" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  Q(i) 正比于其历史曝光频次（幂律分布）。大热门物品在每个 Batch 里都被</text>
+  <text x="532" y="223" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  拉去当负样本挨揍，导致模型学到的内积偏离真实后验对数几率！</text>
+
+  <!-- Formula / Recipe Box -->
+  <rect x="532" y="235" width="454" height="62" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="759" y="256" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">采样 Softmax 修正公式：logit_train(u, i) = &lt;e_u, e_i&gt; / τ − ln Q(i)</text>
+  <text x="759" y="276" text-anchor="middle" fill="#475569" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Q(i) 为物品 i 在流式训练批次中的采样概率（Count-Min Sketch 滑动频次估计）</text>
+  <text x="759" y="291" text-anchor="middle" fill="#0F766E" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">物理直觉：热门物品 Q(i) 大，−ln Q(i) 小；训练时补偿性垫高热门负例基准，免其被误伤过度推远</text>
+
+  <text x="532" y="318" fill="#BE123C" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 线上推理动作：</text>
+  <text x="622" y="318" fill="#BE123C" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">【必须摘除 −ln Q(i)】，仅用纯内积 &lt;e_u, e_i&gt; 做 ANN 检索！</text>
+
+  <rect x="532" y="330" width="454" height="60" rx="6" fill="#CCFBF1"/>
+  <text x="542" y="349" fill="#0F766E" font-size="10.3" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">防混边界（为什么线上不减 ln Q(i)）：</text>
+  <text x="542" y="367" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">训练期减 ln Q(i) 是为了抵消重要性采样引入的偏差，逼迫纯内积 &lt;e_u, e_i&gt; 本身</text>
+  <text x="542" y="382" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">逼近真实的 ln P(i|u) + C。线上若再减一次 ln Q(i)，反而会把冷门垃圾顶上天！</text>
+
+  <!-- ==================== QUADRANT 3 (BOTTOM-LEFT): PRIOR ODDS RECALIBRATION ==================== -->
+  <rect x="20" y="418" width="482" height="268" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+  <rect x="20" y="418" width="482" height="32" rx="10" fill="#FEF3C7"/>
+  <text x="261" y="439" text-anchor="middle" fill="#B45309" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">③ 精排负降采样回校：还原全局正负样本先验比例偏移</text>
+
+  <text x="34" y="469" fill="#B45309" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 病灶根源：</text>
+  <text x="102" y="469" fill="#334155" font-size="10.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">真实点击率极低（如 2%），为省离线训练算力，保留 100% 正例，</text>
+  <text x="34" y="488" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  仅以采样率 w ∈ (0, 1) 随机保留部分曝光未点负例（如 w = 0.1）。训练集正负</text>
+  <text x="34" y="505" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  赔率被人为放大 1/w 倍，模型直接输出的 p' 会比真实 CTR 虚高近十倍！</text>
+
+  <!-- Formula / Recipe Box -->
+  <rect x="34" y="517" width="454" height="62" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="261" y="538" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">贝叶斯赔率还原公式：p_true = p' / [ p' + (1 − p') / w ]</text>
+  <text x="261" y="558" text-anchor="middle" fill="#475569" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">等价 Logit 域极简形式：z_true = z' + ln(w) ，随后 p_true = σ(z_true)</text>
+  <text x="261" y="573" text-anchor="middle" fill="#B45309" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">算例：p' = 0.20, w = 0.10 → p_true = 0.20 / (0.20 + 0.80 / 0.10) = 0.20 / 8.20 ≈ 2.44%</text>
+
+  <text x="34" y="600" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 线上推理动作：</text>
+  <text x="124" y="600" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">【必须在线上输出层执行回校】（纯单调变换，不改变 AUC）。</text>
+
+  <rect x="34" y="612" width="454" height="60" rx="6" fill="#FEF3C7"/>
+  <text x="44" y="631" fill="#B45309" font-size="10.3" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">防混边界（对比 LogQ 与广告后验校准）：</text>
+  <text x="44" y="649" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">它修正的是对所有负样本一视同仁的常数采样率 w，与物品热度无关；且它只能</text>
+  <text x="44" y="664" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">拉齐大盘均值，无法解决广告场景下某个人群包或时段局部高估 30% 的失准！</text>
+
+  <!-- ==================== QUADRANT 4 (BOTTOM-RIGHT): POST-HOC ADS CALIBRATION ==================== -->
+  <rect x="518" y="418" width="482" height="268" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.6"/>
+  <rect x="518" y="418" width="482" height="32" rx="10" fill="#FFE4E6"/>
+  <text x="759" y="439" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">④ 广告 oCPM 分域保序校准：根治局部非均匀概率失真</text>
+
+  <text x="532" y="469" fill="#BE123C" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 病灶根源：</text>
+  <text x="600" y="469" fill="#334155" font-size="10.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">哪怕不做负降采样，深度网络因特征稀疏过拟合、大促流量潮汐</text>
+  <text x="532" y="488" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  或新计划冷启，仍会在特定广告位/行业出现局部 PCOC = 1.35 或 0.70。</text>
+  <text x="532" y="505" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  因 eCPM = bid × pCTR × pCVR 真金白银扣费，高估直接赔付穿仓，低估断流！</text>
+
+  <!-- Formula / Recipe Box -->
+  <rect x="532" y="517" width="454" height="62" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="759" y="538" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">保序映射族：p_cal = g_field(p_raw) ，严格满足 ∂g / ∂p_raw ≥ 0</text>
+  <text x="759" y="558" text-anchor="middle" fill="#475569" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">非参数路线：分桶 + PAVA 相邻违背池化阶梯保序；参数化路线：SIR / NeuCalib 单调网络</text>
+  <text x="759" y="573" text-anchor="middle" fill="#BE123C" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">核心约束：同分域内严格单调保序（不伤 Field-AUC），同时令分域 Field-PCOC → 1.00</text>
+
+  <text x="532" y="600" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 线上推理动作：</text>
+  <text x="622" y="600" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">【必须实时串联在精排打分后、拍卖算 eCPM 之前】（分钟级更新）。</text>
+
+  <rect x="532" y="612" width="454" height="60" rx="6" fill="#FFE4E6"/>
+  <text x="542" y="631" fill="#BE123C" font-size="10.3" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">防混边界（为什么可能轻微影响 Global AUC）：</text>
+  <text x="542" y="649" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">不同广告主/广告位各自拥有独立的校准曲线 g_k，校正局部高估后跨广告主的</text>
+  <text x="542" y="664" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">相对高低正是为了恢复公平竞价，评判标准看 Cal-N、Field-ECE 与 Field-RCE！</text>
+</svg>

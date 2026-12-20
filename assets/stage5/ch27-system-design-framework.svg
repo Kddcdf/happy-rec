@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 660" width="1040" height="660" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- 不透明浅色圆角底板（兼容 GitHub 暗色与浅色模式） -->
+  <rect x="0" y="0" width="1040" height="660" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主标题与副标题 -->
+  <text x="520" y="31" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">算法面试开放式 System Design 五步黄金答题蓝图（45 分钟结构化框架）</text>
+  <text x="520" y="51" text-anchor="middle" font-size="12" fill="#475569">先澄清业务约束与指标护栏 · 再夯实曝光样本与动静特征底座 · 后演进四级漏斗与冷启容灾闭环</text>
+
+  <!-- 反面警示条 -->
+  <rect x="24" y="64" width="992" height="38" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="520" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#BE123C">✘ 典型淘汰误区：听完题目 10 秒就报菜名「双塔召回 + DeepFM/DIN/MMoE 精排」—— 脱离规模、时空约束、指标护栏与样本归因的模型堆砌必挂！</text>
+
+  <!-- ==================== 五步核心卡片（宽 184，间距 18） ==================== -->
+
+  <!-- Step 1: 澄清业务边界与约束 (x=24..208, center=116) -->
+  <rect x="24" y="116" width="184" height="288" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="24" y="116" width="184" height="48" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="116" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">Step 1 · 澄清边界约束</text>
+  <text x="116" y="155" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3B82F6">[黄金开场: 3 ~ 5 min]</text>
+
+  <rect x="34" y="174" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="116" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">1. 用户与物品池量级</text>
+  <text x="116" y="210" text-anchor="middle" font-size="10" fill="#475569">DAU / 候选池规模 / 峰值 QPS</text>
+
+  <rect x="34" y="230" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="116" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">2. 业务所处生命周期</text>
+  <text x="116" y="266" text-anchor="middle" font-size="10" fill="#475569">0→1 冷启动 vs 成熟期深水区</text>
+
+  <rect x="34" y="286" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="116" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">3. 市场双边利益形态</text>
+  <text x="116" y="322" text-anchor="middle" font-size="10" fill="#475569">纯消费单边 vs 作者/商户双边</text>
+
+  <rect x="34" y="342" width="164" height="50" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="116" y="360" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">4. 硬性物理与工程红线</text>
+  <text x="116" y="378" text-anchor="middle" font-size="10" fill="#1E3A8A">LBS 围栏 / 相关性 / SLA ≤ 80ms</text>
+
+  <line x1="208" y1="260" x2="223" y2="260" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 2: 北极星指标与护栏体系 (x=226..410, center=318) -->
+  <rect x="226" y="116" width="184" height="288" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="226" y="116" width="184" height="48" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="318" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E">Step 2 · 北极星与护栏</text>
+  <text x="318" y="155" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0D9488">[对齐目标: 4 ~ 6 min]</text>
+
+  <rect x="236" y="174" width="164" height="48" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="318" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">1. 长期北极星主指标</text>
+  <text x="318" y="210" text-anchor="middle" font-size="10" fill="#334155">LT7 留存 / 日总时长 / 净 GMV</text>
+
+  <rect x="236" y="230" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="318" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">2. 线上可微代理指标</text>
+  <text x="318" y="266" text-anchor="middle" font-size="10" fill="#475569">有效完播 / 收藏互动 / 支付 CVR</text>
+
+  <rect x="236" y="286" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="318" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">3. 供给与体验护栏</text>
+  <text x="318" y="322" text-anchor="middle" font-size="10" fill="#475569">首篇破零率 / 负反馈 / 退单率</text>
+
+  <rect x="236" y="342" width="164" height="50" rx="6" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
+  <text x="318" y="360" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">4. 商业与系统护栏</text>
+  <text x="318" y="378" text-anchor="middle" font-size="10" fill="#881337">广告超成本赔付率 / P99 超时率</text>
+
+  <line x1="410" y1="260" x2="425" y2="260" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+
+  <!-- Step 3: 样本构造与动静特征底座 (x=428..612, center=520) -->
+  <rect x="428" y="116" width="184" height="288" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="428" y="116" width="184" height="48" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="520" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">Step 3 · 样本与特征流</text>
+  <text x="520" y="155" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3B82F6">[数据上限: 6 ~ 8 min]</text>
+
+  <rect x="438" y="174" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="520" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">1. 真实曝光与归因窗口</text>
+  <text x="520" y="210" text-anchor="middle" font-size="10" fill="#475569">可视面积 ≥50% 且 ≥1s · 双流对齐</text>
+
+  <rect x="438" y="230" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="520" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">2. 分层正负样本定义</text>
+  <text x="520" y="266" text-anchor="middle" font-size="10" fill="#475569">全局随机负例 + 同城未点难负例</text>
+
+  <rect x="438" y="286" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="520" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">3. 特征防穿越快照</text>
+  <text x="520" y="322" text-anchor="middle" font-size="10" fill="#475569">请求时刻原位落盘，严禁离线反查</text>
+
+  <rect x="438" y="342" width="164" height="50" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="520" y="360" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">4. 秒级实时 + 场景上下文</text>
+  <text x="520" y="378" text-anchor="middle" font-size="10" fill="#1E3A8A">Flink 序列/时段/距离/运力</text>
+
+  <line x1="612" y1="260" x2="627" y2="260" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 4: 全链路分层渐进演进方案 (x=630..814, center=722) -->
+  <rect x="630" y="116" width="184" height="288" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.6"/>
+  <rect x="630" y="116" width="184" height="48" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="722" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B45309">Step 4 · 漏斗渐进演进</text>
+  <text x="722" y="155" text-anchor="middle" font-size="10.5" font-weight="600" fill="#D97706">[核心重头戏: 15 ~ 18 min]</text>
+
+  <rect x="640" y="174" width="164" height="48" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <text x="722" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">1. MVP 最小可行基线</text>
+  <text x="722" y="210" text-anchor="middle" font-size="10" fill="#334155">倒排/热门召回 + GBDT 轻量跑通</text>
+
+  <rect x="640" y="230" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="722" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">2. 多路召回与蒸馏粗排</text>
+  <text x="722" y="266" text-anchor="middle" font-size="10" fill="#475569">协同/双塔/生成式 + COLD 蒸馏</text>
+
+  <rect x="640" y="286" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="722" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">3. 精排交叉序列与多目标</text>
+  <text x="722" y="322" text-anchor="middle" font-size="10" fill="#475569">DCNv2 + DIN/SIM + PLE 多塔融分</text>
+
+  <rect x="640" y="342" width="164" height="50" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <text x="722" y="360" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">4. 重排打散与动态混排</text>
+  <text x="722" y="378" text-anchor="middle" font-size="10" fill="#92400E">DPP 多样性 + PRM + eCPM 混排</text>
+
+  <line x1="814" y1="260" x2="829" y2="260" stroke="#B45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+  <!-- Step 5: 冷启动、A/B 实验与容灾闭环 (x=832..1016, center=924) -->
+  <rect x="832" y="116" width="184" height="288" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="832" y="116" width="184" height="48" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="924" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E">Step 5 · 冷启/AB/容灾</text>
+  <text x="924" y="155" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0D9488">[资深工程感: 7 ~ 10 min]</text>
+
+  <rect x="842" y="174" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="924" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">1. 双端冷启动与探索</text>
+  <text x="924" y="210" text-anchor="middle" font-size="10" fill="#475569">多模态去 ID + UCB/汤普森赛马</text>
+
+  <rect x="842" y="230" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="924" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">2. 严谨 A/B 实验分流</text>
+  <text x="924" y="266" text-anchor="middle" font-size="10" fill="#475569">正交分层 / 双边分群 / 时间片轮转</text>
+
+  <rect x="842" y="286" width="164" height="48" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="924" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">3. 流式在线概率校准</text>
+  <text x="924" y="322" text-anchor="middle" font-size="10" fill="#475569">分钟级拉齐 PCOC ≈ 1.0 防偏差</text>
+
+  <rect x="842" y="342" width="164" height="50" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="924" y="360" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">4. 高并发三级熔断降级</text>
+  <text x="924" y="378" text-anchor="middle" font-size="10" fill="#0F766E">慢路截断 → 候选裁剪 → 本地热榜</text>
+
+  <!-- ==================== 下半区：三大实战母题差异化破题锚点矩阵 ==================== -->
+  <rect x="24" y="420" width="992" height="220" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="520" y="443" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">▼ 拒绝万金油套话：三大高频面试母题在五步框架下的「业务特化破题锚点」对照</text>
+
+  <!-- 母题一卡片 (x=38..348, w=310) -->
+  <rect x="38" y="456" width="310" height="170" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+  <rect x="38" y="456" width="310" height="32" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="193" y="477" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">母题一：本地生活 / 即时外卖推荐</text>
+  <text x="50" y="508" font-size="10.6" font-weight="700" fill="#BE123C">• 核心约束：3~5km 地理围栏 + 即时出餐骑手运力</text>
+  <text x="50" y="529" font-size="10.4" fill="#334155">① 召回：GeoHash / S2 网格倒排前置硬过滤不可达店</text>
+  <text x="50" y="549" font-size="10.4" fill="#334155">② 特征：小时级时段潮汐门控 (早包子/午快餐/夜烧烤)</text>
+  <text x="50" y="569" font-size="10.4" fill="#334155">③ 重排：爆单与暴雨 ETA 延时动态惩罚防超时退单</text>
+  <text x="50" y="589" font-size="10.4" fill="#334155">④ 探索：老店周期复购记忆通道 + 新店汤普森采样</text>
+  <text x="50" y="611" font-size="10.2" font-weight="600" fill="#1E3A8A">▸ A/B 分流：遇到运力联动需采用「蜂窝网格×时间片轮转」</text>
+
+  <!-- 母题二卡片 (x=365..675, w=310) -->
+  <rect x="365" y="456" width="310" height="170" rx="9" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+  <rect x="365" y="456" width="310" height="32" rx="9" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="520" y="477" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">母题二：百万日活社区冷启动与作者激励</text>
+  <text x="377" y="508" font-size="10.6" font-weight="700" fill="#BE123C">• 核心约束：作者首篇 2h 破零留存 vs 读者消费体验</text>
+  <text x="377" y="529" font-size="10.4" fill="#334155">① 表征：多模态冻结编码器 + 投影对齐协同向量空间</text>
+  <text x="377" y="549" font-size="10.4" fill="#334155">② 寻优：反向「以文找人」高宽容度种子人群靶向试投</text>
+  <text x="377" y="569" font-size="10.4" fill="#334155">③ 赛马：200→1000→5000 阶梯流量池 UCB 置信晋级</text>
+  <text x="377" y="589" font-size="10.4" fill="#334155">④ 精排：新老双塔/特征掩码防 ID 歧视 + 扶持平滑退坡</text>
+  <text x="377" y="611" font-size="10.2" font-weight="600" fill="#0F766E">▸ A/B 分流：作者/读者双边图谱聚类隔离 (防流量抢夺污染)</text>
+
+  <!-- 母题三卡片 (x=692..1002, w=310) -->
+  <rect x="692" y="456" width="310" height="170" rx="9" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4"/>
+  <rect x="692" y="456" width="310" height="32" rx="9" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="847" y="477" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">母题三：电商双十一零点搜广联合变现</text>
+  <text x="704" y="508" font-size="10.6" font-weight="700" fill="#BE123C">• 核心约束：10 倍峰值 QPS + 集中付尾款致 PCOC 崩坏</text>
+  <text x="704" y="529" font-size="10.4" fill="#334155">① 意图：前 7 天加购收藏清单直通搜索召回与精排交叉</text>
+  <text x="704" y="549" font-size="10.4" fill="#334155">② 校准：历史大促零点先验预热 + 分钟级在线分桶校准</text>
+  <text x="704" y="569" font-size="10.4" fill="#334155">③ 赔付：PID 预算平滑控速 + 异常高估熔断防穿仓赔付</text>
+  <text x="704" y="589" font-size="10.4" fill="#334155">④ 混排：自然 GMV 与广告 eCPM 动态拉格朗日汇率混排</text>
+  <text x="704" y="611" font-size="10.2" font-weight="600" fill="#B45309">▸ 高可用：网关感知 GPU 队列深度动态削减精排候选数</text>
+</svg>
