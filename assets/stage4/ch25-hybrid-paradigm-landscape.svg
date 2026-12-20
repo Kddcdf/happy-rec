@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 650" width="1020" height="650" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- 不透明浅色圆角底板（兼容 GitHub 暗色与浅色主题） -->
+  <rect x="0" y="0" width="1020" height="650" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主标题与副标题 -->
+  <text x="510" y="32" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">判别式 vs 生成式能力边界矩阵与工业界三大混合共生（Hybrid Paradigm）演进图谱</text>
+  <text x="510" y="53" text-anchor="middle" font-size="12" fill="#475569">打破非黑即白的替代论：以生成式序列架构吃透算力 Scaling Law 红利，以判别式机制守住实时库存硬约束与商业校准红线</text>
+
+  <!-- ==================== 上半区：双范式能力护城河与统治区对称拆解 ==================== -->
+  <!-- 左卡：经典判别式漏斗三大护城河 -->
+  <rect x="20" y="70" width="468" height="244" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="32" y="80" width="444" height="32" rx="7" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="254" y="101" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">经典判别式漏斗（DLRM）长期不可替代的三大护城河</text>
+
+  <rect x="32" y="122" width="444" height="56" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="44" y="141" font-size="11.5" font-weight="700" fill="#1E3A8A">1. 毫秒级动态外部状态与硬约束拦截（外卖运力 / 秒杀库存 / 竞价停投）</text>
+  <text x="44" y="162" font-size="10.4" fill="#334155">库存清零、骑手爆单或广告主毫秒级改出价，候选集增删即时生效无需重训词表</text>
+
+  <rect x="32" y="186" width="444" height="56" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="44" y="205" font-size="11.5" font-weight="700" fill="#1E3A8A">2. 超高维细粒度交叉强记忆与金融级概率校准（PCOC = 1.000 ± 0.002）</text>
+  <text x="44" y="226" font-size="10.4" fill="#334155">计算广告 oCPM 依赖绝对概率真值防超成本赔付，显式交叉特征物理可解释可控</text>
+
+  <rect x="32" y="250" width="444" height="54" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="44" y="269" font-size="11.5" font-weight="700" fill="#1E3A8A">3. 中小规模业务极具性价比的算力 ROI（百万 DAU 垂直应用）</text>
+  <text x="44" y="290" font-size="10.4" fill="#334155">无需养护百卡 H100 自回归解码集群，少量 CPU / 入门推理卡即可低成本高吞吐运行</text>
+
+  <!-- 中间互补耦合徽章 -->
+  <circle cx="510" cy="192" r="17" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="510" y="197" text-anchor="middle" font-size="15" font-weight="700" fill="#B45309">⇄</text>
+  <line x1="510" y1="210" x2="510" y2="325" stroke="#B45309" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-amber)"/>
+
+  <!-- 右卡：端到端生成式架构三大统治区 -->
+  <rect x="532" y="70" width="468" height="244" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="544" y="80" width="444" height="32" rx="7" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="766" y="101" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F766E">生成式推荐架构（SID + Transformer）不可阻挡的三大统治区</text>
+
+  <rect x="544" y="122" width="444" height="56" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="556" y="141" font-size="11.5" font-weight="700" fill="#0F766E">1. 高算力密度解锁 Scaling Law 幂律红利（GPU MFU 4% → 38%+）</text>
+  <text x="556" y="162" font-size="10.4" fill="#334155">紧凑语义码本消灭百 GB 稀疏随机访存墙，新增参数 100% 转化为深层序列推理深度</text>
+
+  <rect x="544" y="186" width="444" height="56" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="556" y="205" font-size="11.5" font-weight="700" fill="#0F766E">2. 消除级联漏斗木桶短板与整屏全局目标对齐（DPO / RL 强化学习）</text>
+  <text x="556" y="226" font-size="10.4" fill="#334155">终结前级召回误杀与多阶段目标断层，自回归解码天然生成连贯多样整屏列表</text>
+
+  <rect x="544" y="250" width="444" height="54" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="556" y="269" font-size="11.5" font-weight="700" fill="#0F766E">3. 跨品类世界知识推理与新物品零样本破冰（共享层次化语义前缀）</text>
+  <text x="556" y="290" font-size="10.4" fill="#334155">多模态残差量化编码天然共享粗细粒度语义，打破新上架 0 曝光物品的原子 ID 孤岛</text>
+
+  <!-- ==================== 下半区：工业界三大黄金混合共生形态 ==================== -->
+  <rect x="20" y="328" width="980" height="32" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="510" y="349" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B45309">当前工业界真实演进终局 —— 按业务约束与算力 ROI 分级落地的三大混合共生架构（Hybrid Paradigm）</text>
+
+  <!-- ========== 形态 1：生成式强召回/重排并网 ========== -->
+  <rect x="20" y="372" width="314" height="258" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="32" y="382" width="290" height="30" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="177" y="402" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">形态 ①：生成式作为超级召回/重排路并网</text>
+
+  <!-- 微缩架构流 1 -->
+  <rect x="34" y="422" width="134" height="28" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+  <text x="101" y="440" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155">经典双塔 / 倒排多路</text>
+
+  <rect x="180" y="422" width="140" height="28" rx="5" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.3"/>
+  <text x="250" y="440" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F766E">生成式 SID 束搜索路</text>
+
+  <line x1="101" y1="450" x2="145" y2="466" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#arrow-blue)"/>
+  <line x1="250" y1="450" x2="208" y2="466" stroke="#0F766E" stroke-width="1.3" marker-end="url(#arrow-teal)"/>
+
+  <rect x="42" y="468" width="270" height="26" rx="5" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="177" y="485" text-anchor="middle" font-size="10.2" font-weight="700" fill="#BE123C">并集去重 + 毫秒级库存/运力/合规硬过滤</text>
+
+  <line x1="177" y1="494" x2="177" y2="506" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#arrow-blue)"/>
+
+  <rect x="42" y="508" width="270" height="26" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="177" y="525" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E3A8A">判别式精排精准校准 (PCOC) + 广告混排</text>
+
+  <text x="34" y="555" font-size="10.5" font-weight="700" fill="#0F172A">• 架构特征：零侵入现有商业计费与实时过滤底盘</text>
+  <text x="34" y="574" font-size="10.3" fill="#334155">• 核心收益：补齐跨品类语义破圈与新品冷启动短板</text>
+  <text x="34" y="593" font-size="10.3" fill="#334155">• 工业标杆：TIGER 语义召回并网、生成式列表重排</text>
+  <text x="177" y="615" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E3A8A">[风险最低、ROI 最高的工业落地第一站]</text>
+
+  <!-- ========== 形态 2：判别式精排骨干的生成式化改造 ========== -->
+  <rect x="353" y="372" width="314" height="258" rx="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="365" y="382" width="290" height="30" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="510" y="402" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B45309">形态 ②：判别式精排骨干的生成式化改造</text>
+
+  <!-- 微缩架构流 2 -->
+  <rect x="375" y="422" width="270" height="26" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+  <text x="510" y="439" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155">用户全生命周期事件流 + 动态候选集 Token</text>
+
+  <line x1="510" y1="448" x2="510" y2="463" stroke="#B45309" stroke-width="1.4" marker-end="url(#arrow-amber)"/>
+
+  <rect x="375" y="465" width="270" height="28" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="510" y="483" text-anchor="middle" font-size="10.3" font-weight="700" fill="#B45309">HSTU / MTGR / RankMixer 高 MFU 序列骨干</text>
+
+  <line x1="510" y1="493" x2="510" y2="506" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+
+  <rect x="375" y="508" width="270" height="26" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="510" y="525" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E3A8A">保留判别式多目标打分头 + 等渗概率校准层</text>
+
+  <text x="367" y="555" font-size="10.5" font-weight="700" fill="#0F172A">• 架构特征：外壳仍为候选打分，内脏换高密自注意力</text>
+  <text x="367" y="574" font-size="10.3" fill="#334155">• 核心收益：既兼容动态候选与校准，又吃满 Scaling Law</text>
+  <text x="367" y="593" font-size="10.3" fill="#334155">• 工业标杆：Meta HSTU 排序、美团 MTGR、字节精排</text>
+  <text x="510" y="615" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">[头部大厂主力精排集群当前最核心演进方向]</text>
+
+  <!-- ========== 形态 3：近线大模型慢思考赋能在线快漏斗 ========== -->
+  <rect x="686" y="372" width="314" height="258" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="698" y="382" width="290" height="30" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="843" y="402" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E">形态 ③：近线大模型慢思考赋能在线快漏斗</text>
+
+  <!-- 微缩架构流 3 -->
+  <rect x="708" y="422" width="270" height="26" rx="5" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.3"/>
+  <text x="843" y="439" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F766E">近线 Kafka 触发 → 百亿 LLM 显式思维链推理</text>
+
+  <line x1="843" y1="448" x2="843" y2="463" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arrow-teal)"/>
+
+  <rect x="708" y="465" width="270" height="28" rx="5" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="843" y="483" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">异步提炼深层意图向量 / 扩写词写入 Redis</text>
+
+  <line x1="843" y1="493" x2="843" y2="506" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+
+  <rect x="708" y="508" width="270" height="26" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="843" y="525" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E3A8A">在线轻量判别式快漏斗 (&lt; 50ms) 毫秒级查表消费</text>
+
+  <text x="700" y="555" font-size="10.5" font-weight="700" fill="#0F172A">• 架构特征：用近线异步空间缓存换取在线百毫秒时间</text>
+  <text x="700" y="574" font-size="10.3" fill="#334155">• 核心收益：仅对意图切换活跃用户按需触发慢推理</text>
+  <text x="700" y="593" font-size="10.3" fill="#334155">• 工业标杆：搜索复杂意图扩写、跨品类联推画像生成</text>
+  <text x="843" y="615" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F766E">[破解百亿 LLM 在线 100ms 延迟死结的黄金范式]</text>
+</svg>

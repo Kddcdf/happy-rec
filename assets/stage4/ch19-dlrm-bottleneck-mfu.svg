@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- 不透明浅色圆角底板（兼容 GitHub 暗色与浅色主题） -->
+  <rect x="0" y="0" width="960" height="560" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主标题与副标题 -->
+  <text x="480" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">算力范式大分野：传统 DLRM 访存带宽墙 vs 生成式推荐高算力密度架构</text>
+  <text x="480" y="55" text-anchor="middle" font-size="12" fill="#475569">为什么传统推荐模型堆到百 GB 参数却没有 Scaling Law？核心在于稀疏随机查表卡死显存带宽，GPU 矩阵算力超过 95% 处于饥饿空转</text>
+
+  <!-- ==================== 左半部分：传统判别式 DLRM ==================== -->
+  <rect x="22" y="72" width="446" height="468" rx="12" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.5"/>
+
+  <!-- 左栏顶部标题 -->
+  <rect x="34" y="83" width="422" height="36" rx="8" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
+  <text x="245" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#BE123C">传统判别式 DLRM：访存受限（Memory-Bound，MFU ≈ 3%~5%）</text>
+
+  <!-- 模块 1：四级级联漏斗断层 -->
+  <rect x="36" y="130" width="418" height="62" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="245" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">架构形态：四级异构漏斗各自为政（前级误杀不可逆，全局梯度断裂）</text>
+  <rect x="48" y="159" width="84" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="90" y="175" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E3A8A">召回 10⁸→10³</text>
+  <line x1="134" y1="171" x2="147" y2="171" stroke="#64748B" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+  <rect x="150" y="159" width="84" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="192" y="175" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E3A8A">粗排 10³→200</text>
+  <line x1="236" y1="171" x2="249" y2="171" stroke="#64748B" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+  <rect x="252" y="159" width="88" height="24" rx="5" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="296" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">精排 DLRM</text>
+  <line x1="342" y1="171" x2="355" y2="171" stroke="#64748B" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+  <rect x="358" y="159" width="84" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="400" y="175" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E3A8A">重排 50→10</text>
+
+  <!-- 模块 2：顶层薄 MLP（算力空转） -->
+  <rect x="86" y="204" width="318" height="58" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="245" y="225" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">顶层极薄交互网络（3~5 层 MLP，参数占比 &lt; 1%）</text>
+  <text x="245" y="243" text-anchor="middle" font-size="11" fill="#334155">对每个候选 (u, i) 独立打分，矩阵极小，Tensor Core 95% 时间闲置</text>
+  <text x="245" y="257" text-anchor="middle" font-size="10" fill="#64748B">算术强度极低（每搬运 1 Byte 数据仅做数次浮点乘加）</text>
+
+  <!-- 显存带宽卡死通道（向上窄口阻塞箭头） -->
+  <rect x="132" y="271" width="226" height="28" rx="6" fill="#FFE4E6" stroke="#FB7185" stroke-width="1.3"/>
+  <text x="245" y="289" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">▲ HBM 显存随机访存带宽墙（100% 拥塞卡死）</text>
+  <line x1="185" y1="316" x2="185" y2="301" stroke="#BE123C" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <line x1="245" y1="316" x2="245" y2="301" stroke="#BE123C" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <line x1="305" y1="316" x2="305" y2="301" stroke="#BE123C" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+
+  <!-- 模块 3：百 GB ~ TB 级稀疏原子 ID Embedding 表 -->
+  <rect x="36" y="318" width="418" height="106" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4"/>
+  <text x="245" y="338" text-anchor="middle" font-size="12.5" font-weight="700" fill="#BE123C">百 GB ~ TB 级稀疏原子 ID 表（占总参数量 &gt; 99%，语义完全孤立）</text>
+
+  <!-- 稀疏表网格示意 -->
+  <rect x="48" y="348" width="92" height="28" rx="4" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="94" y="366" text-anchor="middle" font-size="10" font-weight="600" fill="#BE123C">item_839201 ✓</text>
+
+  <rect x="148" y="348" width="92" height="28" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="194" y="366" text-anchor="middle" font-size="10" fill="#94A3B8">item_839202</text>
+
+  <rect x="248" y="348" width="92" height="28" rx="4" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="294" y="366" text-anchor="middle" font-size="10" font-weight="600" fill="#BE123C">item_004198 ✓</text>
+
+  <rect x="348" y="348" width="94" height="28" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="395" y="366" text-anchor="middle" font-size="10" fill="#94A3B8">… 10⁹ 个正交行</text>
+
+  <text x="245" y="395" text-anchor="middle" font-size="11" fill="#334155">• 离散哈希跳跃寻址（Gather），片上缓存命中率趋近于 0，纯拼内存搬运速度</text>
+  <text x="245" y="413" text-anchor="middle" font-size="11" fill="#881337">• 盲目扩表至万亿参数，单次前向 FLOPs 几乎不涨，陷入「增参不增智」死局</text>
+
+  <!-- 左下硬件资源监控仪表条 -->
+  <rect x="36" y="436" width="418" height="90" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="50" y="456" font-size="11.5" font-weight="700" fill="#334155">GPU 硬件实时负载画像（H100 / A100 典型线上实测）</text>
+
+  <text x="50" y="480" font-size="11" fill="#475569">HBM 显存带宽占用：</text>
+  <rect x="165" y="469" width="210" height="14" rx="4" fill="#E2E8F0"/>
+  <rect x="165" y="469" width="202" height="14" rx="4" fill="#E11D48"/>
+  <text x="383" y="480" font-size="11" font-weight="700" fill="#BE123C">96% (拥塞)</text>
+
+  <text x="50" y="506" font-size="11" fill="#475569">Tensor Core 算力 MFU：</text>
+  <rect x="165" y="495" width="210" height="14" rx="4" fill="#E2E8F0"/>
+  <rect x="165" y="495" width="10" height="14" rx="3" fill="#3B82F6"/>
+  <text x="383" y="506" font-size="11" font-weight="700" fill="#1E3A8A">4.2% (饥饿)</text>
+
+  <!-- ==================== 右半部分：生成式语义推荐范式 ==================== -->
+  <rect x="492" y="72" width="446" height="468" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+
+  <!-- 右栏顶部标题 -->
+  <rect x="504" y="83" width="422" height="36" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="715" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">生成式推荐架构：计算密集型（Compute-Bound，MFU ≈ 25%~45%）</text>
+
+  <!-- 模块 1：端到端统一自回归解码 -->
+  <rect x="506" y="130" width="418" height="62" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="715" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">架构形态：端到端序列生成 P(SID_{t+1} | S_u, c)，解锁幂律 Scaling Law</text>
+  <rect x="520" y="159" width="124" height="24" rx="5" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="582" y="175" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F766E">输出头小词表 Softmax</text>
+  <line x1="646" y1="171" x2="663" y2="171" stroke="#0F766E" stroke-width="1.3" marker-end="url(#arrow-teal)"/>
+  <rect x="666" y="159" width="124" height="24" rx="5" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="728" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">Beam Search 解码</text>
+  <line x1="792" y1="171" x2="809" y2="171" stroke="#0F766E" stroke-width="1.3" marker-end="url(#arrow-teal)"/>
+  <rect x="812" y="159" width="98" height="24" rx="5" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.1"/>
+  <text x="861" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">直出语义结果</text>
+
+  <!-- 模块 2：深层 Transformer / HSTU 密集矩阵乘骨干网 -->
+  <rect x="506" y="204" width="418" height="142" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="715" y="225" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E">深层自注意力骨干网络（数十层 Transformer / HSTU，参数占比 &gt; 95%）</text>
+
+  <!-- 三层堆叠的规整 GEMM 矩阵块 -->
+  <rect x="524" y="236" width="382" height="28" rx="5" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.1"/>
+  <text x="715" y="254" text-anchor="middle" font-size="10.8" font-weight="600" fill="#0F766E">Layer N: 因果多头自注意力 GEMM (Q·Kᵀ / √d · V) + 稠密前馈网络 FFN</text>
+
+  <rect x="524" y="270" width="382" height="28" rx="5" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.1"/>
+  <text x="715" y="288" text-anchor="middle" font-size="10.8" font-weight="600" fill="#0F766E">Layer 2~N-1: FlashAttention 片上融合算子，跨千级行为序列高密度交互</text>
+
+  <rect x="524" y="304" width="382" height="28" rx="5" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.1"/>
+  <text x="715" y="322" text-anchor="middle" font-size="10.8" font-weight="600" fill="#0F766E">Layer 1: 算术强度飙升数十倍，新增参数 100% 转化为真实推理深度与容量</text>
+
+  <!-- 高速片上缓存流畅通道 -->
+  <line x1="655" y1="364" x2="655" y2="348" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <line x1="715" y1="364" x2="715" y2="348" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <line x1="775" y1="364" x2="775" y2="348" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+
+  <!-- 模块 3：紧凑共享层次化语义码本 -->
+  <rect x="506" y="366" width="418" height="58" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="715" y="387" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">紧凑共享语义码本（如 L=4 × K=256，词表仅数 MB，常驻高速 SRAM）</text>
+  <text x="715" y="407" text-anchor="middle" font-size="11" fill="#334155">十亿商品组合编码为 (23, 108, 45, 12)，消灭百 GB 稀疏表，天然共享前缀语义</text>
+
+  <!-- 右下硬件资源监控仪表条 -->
+  <rect x="506" y="436" width="418" height="90" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="520" y="456" font-size="11.5" font-weight="700" fill="#334155">GPU 硬件实时负载画像（FlashAttention / 混合精度矩阵乘）</text>
+
+  <text x="520" y="480" font-size="11" fill="#475569">HBM 显存带宽占用：</text>
+  <rect x="635" y="469" width="210" height="14" rx="4" fill="#E2E8F0"/>
+  <rect x="635" y="469" width="72" height="14" rx="4" fill="#14B8A6"/>
+  <text x="853" y="480" font-size="11" font-weight="700" fill="#0F766E">34% (从容)</text>
+
+  <text x="520" y="506" font-size="11" fill="#475569">Tensor Core 算力 MFU：</text>
+  <rect x="635" y="495" width="210" height="14" rx="4" fill="#E2E8F0"/>
+  <rect x="635" y="495" width="84" height="14" rx="4" fill="#0F766E"/>
+  <text x="853" y="506" font-size="11" font-weight="700" fill="#0F766E">38.5% (满血)</text>
+</svg>

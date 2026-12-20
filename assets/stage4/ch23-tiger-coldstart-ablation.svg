@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 浅色不透明圆角底板（兼容 GitHub 暗色模式） -->
+  <rect width="960" height="520" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 箭头标记定义 -->
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- 顶部主标题 -->
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">TIGER 论文两大核心实验洞察：ID 拓扑消融与零样本冷启动生成机理</text>
+  <line x1="28" y1="48" x2="932" y2="48" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- ==================== 左半面板：ID 编码消融实验 ==================== -->
+  <rect x="24" y="60" width="446" height="440" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="24" y="60" width="446" height="38" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="247" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">实验金矿一：ID 构造消融对比（Amazon Beauty Recall@5）</text>
+
+  <!-- 柱状条形图区（标签 x=36..172，柱起点 x=180） -->
+  <!-- 1. P5 -->
+  <text x="36" y="126" font-size="11.5" font-weight="600" fill="#334155">P5 (数字串分词 "1289")</text>
+  <rect x="180" y="112" width="65" height="20" rx="4" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="253" y="126" font-size="11.5" font-weight="700" fill="#BE123C">0.0163 (字面无语义)</text>
+
+  <!-- 2. Random ID -->
+  <text x="36" y="160" font-size="11.5" font-weight="600" fill="#334155">TIGER (Random 随机元组)</text>
+  <rect x="180" y="146" width="117" height="20" rx="4" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="305" y="160" font-size="11.5" font-weight="700" fill="#B45309">0.0296 (输给双塔)</text>
+
+  <!-- 3. LSH Semantic ID -->
+  <text x="36" y="194" font-size="11.5" font-weight="600" fill="#334155">TIGER (LSH 超平面哈希)</text>
+  <rect x="180" y="180" width="150" height="20" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="338" y="194" font-size="11.5" font-weight="600" fill="#475569">0.0379 (逼近基线)</text>
+
+  <!-- 4. SASRec -->
+  <text x="36" y="228" font-size="11.5" font-weight="600" fill="#334155">SASRec (原子 ID 双塔)</text>
+  <rect x="180" y="214" width="154" height="20" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="342" y="228" font-size="11.5" font-weight="700" fill="#334155">0.0387 (双塔基线)</text>
+
+  <!-- 5. TIGER RQ-VAE -->
+  <text x="36" y="263" font-size="11.5" font-weight="700" fill="#1E3A8A">TIGER (RQ-VAE 语义 ID)</text>
+  <rect x="180" y="248" width="180" height="22" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="368" y="263" font-size="11.5" font-weight="700" fill="#1E3A8A">0.0454 (+17.3%)</text>
+
+  <!-- 增幅高亮胶囊 -->
+  <rect x="38" y="282" width="418" height="28" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="247" y="300" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">核心铁证：RQ-VAE 相比随机元组暴涨 +53.4%，证实收益源于前缀语义共享</text>
+
+  <!-- 下半部分：底层拓扑机理对比 -->
+  <text x="247" y="332" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">同样是 4 位 0~255 整数元组，为何效果天差地别？</text>
+
+  <!-- 左小卡：随机元组 -->
+  <rect x="38" y="344" width="200" height="142" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="138" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#BE123C">Random ID：前缀毫无共性</text>
+  <text x="50" y="388" font-size="11.5" fill="#334155">· (12, 89, 04, 0) → 越野跑鞋</text>
+  <text x="50" y="408" font-size="11.5" fill="#334155">· (12, 89, 17, 0) → 哑光口红</text>
+  <line x1="50" y1="420" x2="226" y2="420" stroke="#FECDD3" stroke-width="1"/>
+  <text x="50" y="440" font-size="11" fill="#881337">共享前缀 (12, 89) 纯属巧合，</text>
+  <text x="50" y="457" font-size="11" fill="#881337">梯度互相拉扯干扰，Transformer</text>
+  <text x="50" y="474" font-size="11" fill="#881337">退化为死记硬背的哈希查表器。</text>
+
+  <!-- 右小卡：RQ-VAE 元组 -->
+  <rect x="254" y="344" width="202" height="142" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="355" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">RQ-VAE ID：层次前缀共享</text>
+  <text x="266" y="388" font-size="11.5" fill="#334155">· (10, 05, 42, 0) → 玻尿酸面霜</text>
+  <text x="266" y="408" font-size="11.5" fill="#334155">· (10, 05, 19, 0) → 神经酰胺乳</text>
+  <line x1="266" y1="420" x2="444" y2="420" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="266" y="440" font-size="11" fill="#1E3A8A">c1=10(护肤) → c2=05(保湿修护)，</text>
+  <text x="266" y="457" font-size="11" fill="#1E3A8A">同类商品点击信号在前缀汇聚，</text>
+  <text x="266" y="474" font-size="11" fill="#1E3A8A">实现跨单品的概率泛化与推理！</text>
+
+  <!-- ==================== 右半面板：零样本冷启动与可控多样性 ==================== -->
+  <rect x="490" y="60" width="446" height="440" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="490" y="60" width="446" height="38" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="713" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">实验金矿二：5% 零交互新品冷启动与首层温度多样性</text>
+
+  <!-- 前缀树拓扑示意 -->
+  <rect x="668" y="110" width="90" height="28" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+  <text x="713" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">解码起点 BOS</text>
+
+  <!-- 温度控制标注 -->
+  <rect x="506" y="110" width="146" height="38" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="579" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">首层温度 T 控多样性</text>
+  <text x="579" y="141" text-anchor="middle" font-size="10.5" fill="#92400E">T↑ 平滑 c1 分布 → 跨类目</text>
+  <line x1="652" y1="126" x2="666" y2="126" stroke="#B45309" stroke-width="1.2" marker-end="url(#arrowAmber)"/>
+
+  <!-- 第一层分支 c1 -->
+  <line x1="695" y1="138" x2="615" y2="168" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="731" y1="138" x2="825" y2="168" stroke="#B45309" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#arrowAmber)"/>
+
+  <rect x="536" y="170" width="150" height="28" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="611" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">c1 = 10 (面部护肤大类)</text>
+
+  <rect x="756" y="170" width="160" height="28" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="836" y="188" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B45309">c1 = 24 (彩妆香氛·探索)</text>
+
+  <!-- 第二、三层前缀聚合 (10, 5, 42) -->
+  <line x1="611" y1="198" x2="611" y2="222" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <rect x="518" y="224" width="186" height="30" rx="6" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.3"/>
+  <text x="611" y="243" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">生成语义前缀 (10, 05, 42)</text>
+
+  <!-- 新品内容文本直接量化挂载 -->
+  <rect x="738" y="216" width="182" height="46" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="829" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">新品上架：冻结 RQ-VAE</text>
+  <text x="829" y="251" text-anchor="middle" font-size="10.5" fill="#0F766E">仅凭标题文本秒级分配 SID</text>
+  <line x1="738" y1="239" x2="708" y2="239" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arrowTeal)"/>
+
+  <!-- 叶子层分支：老品 vs 零点击新品 -->
+  <line x1="575" y1="254" x2="555" y2="286" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+  <line x1="647" y1="254" x2="745" y2="286" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+
+  <rect x="504" y="288" width="158" height="46" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="583" y="306" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">(10, 05, 42, 0) 热门老品</text>
+  <text x="583" y="323" text-anchor="middle" font-size="10.5" fill="#475569">训练期已曝光 · 精确命中</text>
+
+  <rect x="676" y="288" width="244" height="46" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="798" y="306" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">(10, 05, 42, 1) 零点击冷启新品！</text>
+  <text x="798" y="323" text-anchor="middle" font-size="10.5" fill="#115E59">训练期 0 交互 · 靠前 3 位前缀 + ε 配额召回</text>
+
+  <!-- 下半部分：5% Unseen Items 冷启动实验结果对比 -->
+  <text x="713" y="360" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">5% 全新未见商品（Unseen Items）冷启动测试正面交锋</text>
+
+  <!-- 传统双塔失败框 -->
+  <rect x="504" y="372" width="200" height="114" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="604" y="393" text-anchor="middle" font-size="12" font-weight="700" fill="#BE123C">传统原子 ID 双塔 (SASRec)</text>
+  <text x="604" y="420" text-anchor="middle" font-size="17" font-weight="800" fill="#BE123C">新品 Recall = 0.00%</text>
+  <text x="516" y="446" font-size="11" fill="#881337">未见商品 Embedding 未经任何</text>
+  <text x="516" y="463" font-size="11" fill="#881337">梯度更新，在 ANN 向量空间中</text>
+  <text x="516" y="478" font-size="11" fill="#881337">处于随机孤岛，彻底无法被召回。</text>
+
+  <!-- TIGER 胜出框 -->
+  <rect x="716" y="372" width="206" height="114" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="819" y="393" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">TIGER 生成式语义检索</text>
+  <text x="819" y="418" text-anchor="middle" font-size="14" font-weight="800" fill="#0F766E">零重训直接召回新品！</text>
+  <text x="728" y="444" font-size="11" fill="#115E59">主干无需重训一轮！解码命中前</text>
+  <text x="728" y="461" font-size="11" fill="#115E59">3 层前缀后，按比例上限 ε 混入</text>
+  <text x="728" y="478" font-size="11" fill="#115E59">同前缀新品，平滑平衡新老流量。</text>
+</svg>

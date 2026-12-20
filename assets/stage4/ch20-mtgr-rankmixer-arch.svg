@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" width="980" height="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- 浅色圆角不透明底板（兼容 GitHub 暗色与浅色模式） -->
+  <rect x="0" y="0" width="980" height="580" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部总标题 -->
+  <text x="490" y="32" text-anchor="middle" font-size="17.8" font-weight="700" fill="#0F172A">工业精排渐进式演进与硬件感知统一架构：美团 MTGR 混合掩码 vs 字节 RankMixer / OneTrans</text>
+  <text x="490" y="53" text-anchor="middle" font-size="12" fill="#475569">上篇：保留手工强交叉特征红利的动态掩码与分组归一化 ｜ 下篇：消除细碎算子将 GPU MFU 从 4.5% 推升至 45% 的矩阵化引擎</text>
+
+  <!-- ==================== 上半部分：美团 MTGR 混合转导生成式精排 ==================== -->
+  <rect x="20" y="68" width="940" height="242" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+
+  <rect x="32" y="77" width="916" height="30" rx="7" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="490" y="97" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">1. 渐进派工业方案（美团 MTGR &amp; 小红书 GenRank）：共享用户历史计算 + 无损保留候选强交叉特征</text>
+
+  <!-- 左上：MTGR 7x7 动态掩码矩阵 (U, S, RT1(12:00), RT2(12:40), C1(12:20), C2(12:50), C3(13:10)) -->
+  <rect x="34" y="115" width="432" height="184" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="250" y="133" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">MTGR 动态注意力掩码矩阵（按真实时间戳防未来泄露）</text>
+
+  <!-- 列头 -->
+  <text x="114" y="150" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">User</text>
+  <text x="144" y="150" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Seq</text>
+  <text x="174" y="150" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0F766E">RT₁</text>
+  <text x="204" y="150" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0F766E">RT₂</text>
+  <text x="234" y="150" text-anchor="middle" font-size="8.8" font-weight="700" fill="#B45309">C₁</text>
+  <text x="264" y="150" text-anchor="middle" font-size="8.8" font-weight="700" fill="#B45309">C₂</text>
+  <text x="294" y="150" text-anchor="middle" font-size="8.8" font-weight="700" fill="#B45309">C₃</text>
+
+  <!-- 7行 x 7列 (每格宽26, 高17, 间距4) -->
+  <!-- Row 1: User -->
+  <text x="68" y="167" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">User 静态</text>
+  <rect x="101" y="155" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="131" y="155" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="161" y="155" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="191" y="155" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="221" y="155" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="251" y="155" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="281" y="155" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+
+  <!-- Row 2: Seq -->
+  <text x="68" y="186" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Seq 历史</text>
+  <rect x="101" y="174" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="131" y="174" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="161" y="174" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="191" y="174" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="221" y="174" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="251" y="174" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="281" y="174" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+
+  <!-- Row 3: RT1 (12:00) -->
+  <text x="68" y="205" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0F766E">RT₁(12:00)</text>
+  <rect x="101" y="193" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="131" y="193" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="161" y="193" width="26" height="16" rx="2.5" fill="#14B8A6"/>
+  <rect x="191" y="193" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="221" y="193" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="251" y="193" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="281" y="193" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+
+  <!-- Row 4: RT2 (12:40) -->
+  <text x="68" y="224" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0F766E">RT₂(12:40)</text>
+  <rect x="101" y="212" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="131" y="212" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="161" y="212" width="26" height="16" rx="2.5" fill="#14B8A6"/>
+  <rect x="191" y="212" width="26" height="16" rx="2.5" fill="#14B8A6"/>
+  <rect x="221" y="212" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="251" y="212" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="281" y="212" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+
+  <!-- Row 5: C1 (12:20 曝光 -> 只能看 RT1(12:00), 严禁看 RT2(12:40)!) -->
+  <text x="68" y="243" text-anchor="middle" font-size="8.8" font-weight="700" fill="#B45309">C₁(12:20)</text>
+  <rect x="101" y="231" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="131" y="231" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="161" y="231" width="26" height="16" rx="2.5" fill="#14B8A6"/>
+  <rect x="191" y="231" width="26" height="16" rx="2.5" fill="#FFE4E6" stroke="#FDA4AF"/>
+  <text x="204" y="243" text-anchor="middle" font-size="9.5" font-weight="700" fill="#BE123C">×</text>
+  <rect x="221" y="231" width="26" height="16" rx="2.5" fill="#F59E0B"/>
+  <rect x="251" y="231" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="281" y="231" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+
+  <!-- Row 6: C2 (12:50 曝光 -> 可看 RT1, RT2) -->
+  <text x="68" y="262" text-anchor="middle" font-size="8.8" font-weight="700" fill="#B45309">C₂(12:50)</text>
+  <rect x="101" y="250" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="131" y="250" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="161" y="250" width="26" height="16" rx="2.5" fill="#14B8A6"/>
+  <rect x="191" y="250" width="26" height="16" rx="2.5" fill="#14B8A6"/>
+  <rect x="221" y="250" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="251" y="250" width="26" height="16" rx="2.5" fill="#F59E0B"/>
+  <rect x="281" y="250" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+
+  <!-- Row 7: C3 (13:10 曝光 -> 可看 RT1, RT2) -->
+  <text x="68" y="281" text-anchor="middle" font-size="8.8" font-weight="700" fill="#B45309">C₃(13:10)</text>
+  <rect x="101" y="269" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="131" y="269" width="26" height="16" rx="2.5" fill="#3B82F6"/>
+  <rect x="161" y="269" width="26" height="16" rx="2.5" fill="#14B8A6"/>
+  <rect x="191" y="269" width="26" height="16" rx="2.5" fill="#14B8A6"/>
+  <rect x="221" y="269" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="251" y="269" width="26" height="16" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="281" y="269" width="26" height="16" rx="2.5" fill="#F59E0B"/>
+
+  <!-- 矩阵右侧标注 -->
+  <text x="316" y="172" font-size="9.5" font-weight="700" fill="#1E3A8A">← 静态前缀全可见</text>
+  <text x="316" y="186" font-size="9" fill="#475569">单次编码全局共享</text>
+  <text x="316" y="216" font-size="9.5" font-weight="700" fill="#BE123C">← 红叉防穿越泄露</text>
+  <text x="316" y="230" font-size="9" fill="#475569">C₁(12:20) 禁看 12:40</text>
+  <text x="316" y="262" font-size="9.5" font-weight="700" fill="#B45309">← 候选对角块隔离</text>
+  <text x="316" y="276" font-size="9" fill="#475569">含强交叉特征独立打分</text>
+
+  <!-- 右上：候选交叉融合 + Group LayerNorm + GenRank 压缩 -->
+  <rect x="478" y="115" width="470" height="184" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="492" y="135" font-size="11.5" font-weight="700" fill="#0F766E">交叉特征挂载与异构分组层归一化 (Group LayerNorm)</text>
+
+  <!-- 候选 Token 构造框 -->
+  <rect x="490" y="144" width="446" height="42" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="713" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">候选 Token 构造：Cand_k = MLP( Concat( Emb(Item_k), Emb(Cross_k) ) )</text>
+  <text x="713" y="178" text-anchor="middle" font-size="9.8" fill="#475569">保留「用户近 7 天在该作者类目下的 CTR」等上百个手工强交叉统计特征，避免纯序列冷启动掉点</text>
+
+  <!-- Group LayerNorm 四组独立归一化 -->
+  <rect x="490" y="194" width="106" height="54" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="543" y="212" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">Group 1: User</text>
+  <text x="543" y="227" text-anchor="middle" font-size="9.5" fill="#334155">独立 (μ₁, σ₁)</text>
+  <text x="543" y="241" text-anchor="middle" font-size="9" fill="#64748B">静态人口画像域</text>
+
+  <rect x="603" y="194" width="106" height="54" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="656" y="212" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">Group 2: Seq</text>
+  <text x="656" y="227" text-anchor="middle" font-size="9.5" fill="#334155">独立 (μ₂, σ₂)</text>
+  <text x="656" y="241" text-anchor="middle" font-size="9" fill="#64748B">长期行为序列域</text>
+
+  <rect x="716" y="194" width="106" height="54" rx="5" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1"/>
+  <text x="769" y="212" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">Group 3: RT</text>
+  <text x="769" y="227" text-anchor="middle" font-size="9.5" fill="#334155">独立 (μ₃, σ₃)</text>
+  <text x="769" y="241" text-anchor="middle" font-size="9" fill="#64748B">实时会话脉冲域</text>
+
+  <rect x="829" y="194" width="107" height="54" rx="5" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="882" y="212" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">Group 4: Cand</text>
+  <text x="882" y="227" text-anchor="middle" font-size="9.5" fill="#334155">独立 (μ₄, σ₄)</text>
+  <text x="882" y="241" text-anchor="middle" font-size="9" fill="#64748B">目标物品+交叉域</text>
+
+  <!-- 小红书 GenRank 补充条 -->
+  <rect x="490" y="256" width="446" height="35" rx="5" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="713" y="272" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">小红书 GenRank 减半增效：行为导向融合 e_i = φ(Item_i) + ψ(Action_i) + 请求级时间编码</text>
+  <text x="713" y="286" text-anchor="middle" font-size="9.5" fill="#475569">序列长度 2n_c → n_c，配合 ALiBi 线性衰减免除 O(N²) 偏置矩阵访存，训练提速 94.8%</text>
+
+  <!-- ==================== 下半部分：字节 RankMixer 与 OneTrans 硬件感知统一架构 ==================== -->
+  <rect x="20" y="322" width="940" height="240" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+
+  <rect x="32" y="331" width="916" height="30" rx="7" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="490" y="351" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F766E">2. 硬件感知统一架构（字节跳动 RankMixer &amp; OneTrans）：消灭细碎算子，全面拥抱 GPU Tensor Core</text>
+
+  <!-- 左下卡片：RankMixer -->
+  <rect x="34" y="369" width="298" height="181" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="183" y="388" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">RankMixer：无注意力矩阵化混合</text>
+
+  <rect x="44" y="397" width="278" height="42" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="183" y="413" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">Multi-head Token Mixing (Split &amp; Concat)</text>
+  <text x="183" y="429" text-anchor="middle" font-size="9.5" fill="#475569">按头切片再跨特征域拼接，O(TD) 连续访存免除 QKᵀ</text>
+
+  <rect x="44" y="446" width="278" height="42" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="183" y="462" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">Per-Token FFN（跨特征域参数隔离）</text>
+  <text x="183" y="478" text-anchor="middle" font-size="9.5" fill="#475569">每个异构特征 Token 独享专属权重 W_t，防高频主导</text>
+
+  <rect x="44" y="495" width="278" height="46" rx="5" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="183" y="512" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">DTSI-MoE + ReLU 动态稀疏路由</text>
+  <text x="183" y="529" text-anchor="middle" font-size="9.5" fill="#475569">训练稠密防欠拟合 / 推理稀疏：扩容百倍延迟不变</text>
+
+  <!-- 中下卡片：OneTrans -->
+  <rect x="344" y="369" width="302" height="181" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="495" y="388" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">OneTrans：序列与交叉金字塔统一骨干</text>
+
+  <rect x="354" y="397" width="282" height="42" rx="5" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="495" y="413" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">混合参数化 [S-tokens ; NS-tokens]</text>
+  <text x="495" y="429" text-anchor="middle" font-size="9.5" fill="#475569">同质行为序列共享 QKV/FFN；异质静态 Token 独立参数</text>
+
+  <!-- 金字塔视觉示意 -->
+  <rect x="354" y="446" width="282" height="54" rx="5" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="495" y="461" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E3A8A">Pyramid Stack 渐进尾部 Query 裁剪</text>
+  <rect x="368" y="468" width="110" height="11" rx="2" fill="#99F6E4"/>
+  <text x="423" y="477" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F766E">浅层 L₀ = 1190</text>
+  <text x="490" y="477" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">→</text>
+  <rect x="502" y="468" width="66" height="11" rx="2" fill="#2DD4BF"/>
+  <text x="535" y="477" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">L_k = 297</text>
+  <text x="578" y="477" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">→</text>
+  <rect x="588" y="468" width="38" height="11" rx="2" fill="#0F766E"/>
+  <text x="607" y="477" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">12</text>
+  <text x="495" y="493" text-anchor="middle" font-size="9" fill="#64748B">因果信息自然汇向尾部 NS-tokens，大幅压缩深层算力</text>
+
+  <rect x="354" y="507" width="282" height="34" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="495" y="522" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">跨请求增量 KV Cache + FlashAttention-2</text>
+  <text x="495" y="535" text-anchor="middle" font-size="9" fill="#475569">新刷请求仅算新增 ΔL 个事件，终结 SIM+DCN 割裂架构</text>
+
+  <!-- 右下卡片：GPU MFU 10倍跃迁对比 -->
+  <rect x="658" y="369" width="290" height="181" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="803" y="388" text-anchor="middle" font-size="12" font-weight="700" fill="#BE123C">GPU 算力利用率 (MFU) 十倍跃迁</text>
+
+  <!-- 传统 DLRM 条 -->
+  <text x="670" y="410" font-size="10.2" font-weight="700" fill="#334155">传统碎片化 DLRM (SIM + DCN + MMoE)</text>
+  <rect x="670" y="416" width="266" height="18" rx="4" fill="#E2E8F0"/>
+  <rect x="670" y="416" width="24" height="18" rx="4" fill="#BE123C"/>
+  <text x="702" y="429" font-size="10" font-weight="700" fill="#BE123C">MFU ≈ 4.5%（95% 算力闲置！）</text>
+  <text x="670" y="447" font-size="9.2" fill="#64748B">40% 随机查表访存 + 35% 小算子 + 20% 启动开销</text>
+
+  <!-- RankMixer / OneTrans 条 -->
+  <text x="670" y="472" font-size="10.2" font-weight="700" fill="#0F766E">RankMixer / OneTrans 矩阵化统一骨干</text>
+  <rect x="670" y="478" width="266" height="18" rx="4" fill="#E2E8F0"/>
+  <rect x="670" y="478" width="160" height="18" rx="4" fill="#0F766E"/>
+  <text x="836" y="491" font-size="10.5" font-weight="700" fill="#0F766E">MFU ≈ 45.0%</text>
+  <text x="670" y="509" font-size="9.2" fill="#334155">85%+ 耗时归拢为大矩阵乘法 GEMM，吃满 Tensor Core</text>
+
+  <rect x="670" y="518" width="266" height="24" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="803" y="534" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">算力效率提升 10 倍 → 解锁推荐系统幂律 Scaling Law</text>
+</svg>

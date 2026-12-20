@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+  <!-- 不透明浅色圆角底板（兼容 GitHub 暗色与浅色主题） -->
+  <rect x="0" y="0" width="960" height="600" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主标题与副标题 -->
+  <text x="480" y="33" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">层次化语义 ID 核心引擎：RQ-VAE 逐级残差量化与前缀语义树冷启动破冰</text>
+  <text x="480" y="54" text-anchor="middle" font-size="12" fill="#475569">由粗到细剥离连续语义残差（K=256 小码本组合表达亿级空间），借直通梯度估计器（STE）打通不可导查表，天然赋予新品前缀泛化力</text>
+
+  <!-- ==================== 上半部分：RQ-VAE 逐级残差剥离流水线 ==================== -->
+  <rect x="22" y="68" width="916" height="252" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+
+  <rect x="34" y="78" width="892" height="30" rx="7" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="480" y="98" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">上半部：残差向量量化（RQ-VAE）前向逐级剥离编码与反向直通梯度估计（STE）流水线</text>
+
+  <!-- 输入编码块 -->
+  <rect x="36" y="126" width="130" height="92" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="101" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">多模态编码器 f_θ</text>
+  <text x="101" y="168" text-anchor="middle" font-size="10.5" fill="#334155">标题 + 封面 + 属性</text>
+  <rect x="46" y="180" width="110" height="26" rx="5" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1"/>
+  <text x="101" y="197" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">初始 r₀ = z_e</text>
+
+  <line x1="166" y1="172" x2="183" y2="172" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- 第 1 级量化模块 -->
+  <rect x="186" y="122" width="152" height="100" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+  <text x="262" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">第 1 级码本 C⁽¹⁾ (256)</text>
+  <text x="262" y="162" text-anchor="middle" font-size="10.5" fill="#334155">argmin 命中粗粒度大类</text>
+  <rect x="198" y="170" width="128" height="22" rx="4" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1"/>
+  <text x="262" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">c₁ = 12  (码字 e₁₂⁽¹⁾)</text>
+  <text x="262" y="211" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">残差 r₁ = r₀ − e₁₂⁽¹⁾</text>
+
+  <line x1="338" y1="172" x2="355" y2="172" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+
+  <!-- 第 2 级量化模块 -->
+  <rect x="358" y="122" width="152" height="100" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+  <text x="434" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">第 2 级码本 C⁽²⁾ (256)</text>
+  <text x="434" y="162" text-anchor="middle" font-size="10.5" fill="#334155">对 r₁ 继续量化抓子类</text>
+  <rect x="370" y="170" width="128" height="22" rx="4" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1"/>
+  <text x="434" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">c₂ = 84  (码字 e₈₄⁽²⁾)</text>
+  <text x="434" y="211" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">残差 r₂ = r₁ − e₈₄⁽²⁾</text>
+
+  <line x1="510" y1="172" x2="527" y2="172" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+
+  <!-- 第 3 级量化模块 -->
+  <rect x="530" y="122" width="154" height="100" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="607" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">第 3 级码本 C⁽³⁾ (256)</text>
+  <text x="607" y="162" text-anchor="middle" font-size="10.5" fill="#334155">对 r₂ 精细量化抓款型</text>
+  <rect x="542" y="170" width="130" height="22" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="607" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">c₃ = 09  (码字 e₀₉⁽³⁾)</text>
+  <text x="607" y="211" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">余量 r₃ = r₂ − e₀₉⁽³⁾</text>
+
+  <!-- 分流至右侧离散 SID 与连续解码器 -->
+  <path d="M 684 152 L 696 152 L 696 146 L 706 146" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#arrow-amber)"/>
+  <path d="M 684 192 L 696 192 L 696 208 L 706 208" fill="none" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+
+  <!-- 右上：输出的离散语义 ID -->
+  <rect x="708" y="118" width="216" height="54" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="816" y="139" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">输出层次化语义 ID (SID)</text>
+  <text x="816" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">Token 元组：(12, 84, 09)</text>
+
+  <!-- 右下：累加重构与解码器 -->
+  <rect x="708" y="180" width="216" height="62" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="816" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">累加重构 z_q = e₁₂⁽¹⁾ + e₈₄⁽²⁾ + e₀₉⁽³⁾</text>
+  <text x="816" y="218" text-anchor="middle" font-size="10.5" fill="#334155">解码器 g_φ(z_q) → 重构输入特征 x̂</text>
+  <text x="816" y="234" text-anchor="middle" font-size="10" fill="#64748B">训练损失：重构项 + 码本对齐 + β承诺项</text>
+
+  <!-- STE 反向传播直通梯度路径 -->
+  <path d="M 816 242 L 816 286 L 101 286 L 101 221" fill="none" stroke="#BE123C" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow-red)"/>
+  <rect x="175" y="268" width="570" height="34" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="460" y="289" text-anchor="middle" font-size="11.2" font-weight="700" fill="#BE123C">◀ 反向传播 STE 直通梯度估计：z_q = z_e + sg[z_q − z_e]，将 ∂L/∂z_q 原封不动拷贝给 ∂L/∂z_e</text>
+
+  <!-- ==================== 下半部分：前缀语义树与新品破冰 ==================== -->
+  <rect x="22" y="334" width="916" height="248" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+
+  <rect x="34" y="344" width="892" height="30" rx="7" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="480" y="364" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F766E">下半部：由粗到细的前缀语义树（Prefix Semantic Tree）与零点击新品首日泛化破冰</text>
+
+  <!-- 树根节点 -->
+  <rect x="38" y="442" width="72" height="46" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="74" y="462" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">全量商品</text>
+  <text x="74" y="479" text-anchor="middle" font-size="10" fill="#64748B">语义根节点</text>
+
+  <!-- Root → 第 1 层连线 -->
+  <path d="M 110 458 L 125 458 L 125 426 L 138 426" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <path d="M 110 472 L 125 472 L 125 512 L 138 512" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+
+  <!-- 第 1 层节点 -->
+  <rect x="140" y="403" width="116" height="46" rx="7" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="198" y="423" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">前缀 (12)</text>
+  <text x="198" y="440" text-anchor="middle" font-size="10.5" fill="#334155">大类：运动服饰</text>
+
+  <rect x="140" y="490" width="116" height="44" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="198" y="509" text-anchor="middle" font-size="11" font-weight="600" fill="#64748B">前缀 (23)</text>
+  <text x="198" y="525" text-anchor="middle" font-size="10" fill="#94A3B8">大类：数码家电</text>
+
+  <!-- 第 1 层 → 第 2 层连线 -->
+  <path d="M 256 420 L 272 420 L 272 414 L 288 414" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <path d="M 256 434 L 272 434 L 272 480 L 288 480" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+  <path d="M 256 512 L 272 512 L 272 536 L 288 536" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+
+  <!-- 第 2 层节点 -->
+  <rect x="290" y="390" width="132" height="48" rx="7" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="356" y="410" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">前缀 (12, 84)</text>
+  <text x="356" y="428" text-anchor="middle" font-size="10.5" font-weight="600" fill="#115E59">子类：专业跑鞋</text>
+
+  <rect x="290" y="458" width="132" height="44" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="356" y="477" text-anchor="middle" font-size="11" font-weight="600" fill="#64748B">前缀 (12, 31)</text>
+  <text x="356" y="493" text-anchor="middle" font-size="10" fill="#94A3B8">子类：速干球衣</text>
+
+  <rect x="290" y="516" width="132" height="40" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="356" y="534" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748B">(23, 108) 机械键盘</text>
+  <text x="356" y="549" text-anchor="middle" font-size="9.5" fill="#94A3B8">跨类目语义分支</text>
+
+  <!-- 第 2 层 → 第 3 层连线 -->
+  <path d="M 422 408 L 438 408 L 438 414 L 454 414" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <path d="M 422 422 L 438 422 L 438 484 L 454 484" fill="none" stroke="#B45309" stroke-width="1.7" marker-end="url(#arrow-amber)"/>
+
+  <!-- 第 3 层叶子节点 1：成熟热门老品 -->
+  <rect x="456" y="388" width="196" height="52" rx="7" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+  <text x="554" y="408" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F766E">(12, 84, 05) 爆款全掌碳板鞋</text>
+  <text x="554" y="427" text-anchor="middle" font-size="10.3" fill="#334155">成熟老品：累计 50 万次点击训练</text>
+
+  <!-- 第 3 层叶子节点 2：零点击冷启动新品 -->
+  <rect x="456" y="454" width="196" height="60" rx="7" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="554" y="475" text-anchor="middle" font-size="11.2" font-weight="700" fill="#B45309">★ (12, 84, 09) 新款碳板竞速鞋</text>
+  <text x="554" y="493" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">刚上架新品：历史点击 = 0 次！</text>
+  <text x="554" y="508" text-anchor="middle" font-size="10" fill="#92400E">借前缀 (12, 84) 秒获跑鞋爱好者先验</text>
+
+  <!-- 底部共享前缀提示条 -->
+  <rect x="456" y="524" width="196" height="32" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+  <text x="554" y="544" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">前缀概率共享：P(12, 84 | S_u) 已被学透</text>
+
+  <!-- 右侧核心原理对照卡片 -->
+  <rect x="668" y="388" width="256" height="176" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="796" y="410" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">为什么语义 ID 终结了冷启动孤岛？</text>
+
+  <rect x="678" y="420" width="236" height="58" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="688" y="438" font-size="10.8" font-weight="700" fill="#BE123C">✗ 传统原子 ID (如 item_990182)：</text>
+  <text x="688" y="454" font-size="10.2" fill="#334155">与老品 ID 完全正交，0 点击时向量纯属随机</text>
+  <text x="688" y="469" font-size="10.2" fill="#334155">噪声，必须浪费真实曝光强插试探才能破冰。</text>
+
+  <rect x="678" y="486" width="236" height="68" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="688" y="504" font-size="10.8" font-weight="700" fill="#0F766E">✓ 层次化语义 ID (12, 84, 09)：</text>
+  <text x="688" y="520" font-size="10.2" fill="#334155">上架瞬间由内容编码出前缀 (12, 84)，直接</text>
+  <text x="688" y="535" font-size="10.2" fill="#334155">继承「运动→跑鞋」成熟注意力分布，首日</text>
+  <text x="688" y="550" font-size="10.2" font-weight="600" fill="#0F766E">即可被自回归模型精准生成分发！</text>
+</svg>

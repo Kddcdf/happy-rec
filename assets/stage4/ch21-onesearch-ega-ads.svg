@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 650" width="960" height="650" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- 浅色圆角底板 -->
+  <rect width="960" height="650" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 全局主标题 -->
+  <text x="480" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#0F172A">端到端生成式搜索与广告：OneSearch 防型号幻觉编码（KHQE）与 EGA 可微单调拍卖</text>
+
+  <!-- ==================== 左半边：OneSearch KHQE ==================== -->
+  <rect x="20" y="48" width="450" height="582" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="20" y="48" width="450" height="34" rx="12" fill="#EFF6FF"/>
+  <rect x="20" y="70" width="450" height="12" fill="#EFF6FF"/>
+  <line x1="20" y1="82" x2="470" y2="82" stroke="#93C5FD" stroke-width="1"/>
+  <text x="36" y="70" font-size="13.5" font-weight="700" fill="#1E3A8A">① 生成式搜索 OneSearch：KHQE 根治搜索型号幻觉</text>
+
+  <!-- 痛点提示框 -->
+  <rect x="36" y="94" width="418" height="44" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="245" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">搜索硬约束痛点：商家标题堆砌营销词，纯语义 ID 极易混淆相邻型号</text>
+  <text x="245" y="129" text-anchor="middle" font-size="10.5" fill="#9F1239">例如用户明确搜“iPhone 15”，模型却生成向量相近的“iPhone 16”</text>
+
+  <!-- 输入商品原始标题 -->
+  <rect x="36" y="148" width="418" height="38" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="245" y="164" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">原始嘈杂商品标题：“2025新款爆款包邮 Apple iPhone 15 256G 黑色”</text>
+  <text x="245" y="179" text-anchor="middle" font-size="9.5" fill="#64748B">+ 类目/价格结构化属性 + 历史点击转化统计特征</text>
+
+  <!-- 分流箭头 -->
+  <line x1="150" y1="186" x2="132" y2="206" stroke="#475569" stroke-width="1.4" marker-end="url(#arr-gray)"/>
+  <line x1="340" y1="186" x2="358" y2="206" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <!-- 左路：协同对齐编码 -->
+  <rect x="36" y="208" width="196" height="58" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="134" y="227" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">多任务协同语义编码 e_i</text>
+  <text x="134" y="243" text-anchor="middle" font-size="10" fill="#334155">q2q + i2i + q2i + LLM难例对齐</text>
+  <text x="134" y="258" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A8A">保留全局协同与完整语义 (50%)</text>
+
+  <!-- 右路：AC自动机核心词增强 -->
+  <rect x="244" y="208" width="210" height="58" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="349" y="227" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">AC 自动机抽取 18 类核心词</text>
+  <text x="349" y="243" text-anchor="middle" font-size="10" fill="#78350F">精准命中：[Apple] [iPhone 15] [256G]</text>
+  <text x="349" y="258" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">压制营销噪音，锁死精确型号 (50%)</text>
+
+  <!-- 融合框 -->
+  <line x1="134" y1="266" x2="205" y2="286" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <line x1="349" y1="266" x2="285" y2="286" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+
+  <rect x="56" y="288" width="378" height="34" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.4"/>
+  <text x="245" y="309" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">关键词增强表示：e_i^o = 0.5 · e_i + 0.5 · Avg(e_k1, ..., e_kn)</text>
+
+  <line x1="245" y1="322" x2="245" y2="340" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- 前3层 RQ-Kmeans -->
+  <rect x="36" y="342" width="418" height="84" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="245" y="360" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">阶段 A：前 3 层 RQ-Kmeans 层次类目编码（粗 → 细语义树）</text>
+
+  <rect x="48" y="370" width="118" height="44" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="107" y="388" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">L1 (码本 4096)</text>
+  <text x="107" y="404" text-anchor="middle" font-size="10" fill="#334155">3856: 数码通讯</text>
+
+  <line x1="166" y1="392" x2="184" y2="392" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#arr-blue)"/>
+
+  <rect x="186" y="370" width="118" height="44" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="245" y="388" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">L2 (码本 1024)</text>
+  <text x="245" y="404" text-anchor="middle" font-size="10" fill="#334155">724: 智能手机</text>
+
+  <line x1="304" y1="392" x2="322" y2="392" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#arr-blue)"/>
+
+  <rect x="324" y="370" width="118" height="44" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="383" y="388" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">L3 (512·均衡约束)</text>
+  <text x="383" y="404" text-anchor="middle" font-size="10" fill="#115E59">385: 苹果直板机</text>
+
+  <!-- 残差传递 -->
+  <line x1="245" y1="426" x2="245" y2="448" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <text x="335" y="441" text-anchor="middle" font-size="10" font-weight="600" fill="#0F766E">残差 r^(3) 承载单品代数/容量差异</text>
+
+  <!-- 后2层 OPQ -->
+  <rect x="36" y="450" width="418" height="82" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="245" y="468" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">阶段 B：后 2 层 OPQ 优化乘积量化（切分子空间锁定单品独特性）</text>
+
+  <rect x="56" y="478" width="176" height="42" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="144" y="495" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">OPQ1 (子向量1 · 码本256)</text>
+  <text x="144" y="511" text-anchor="middle" font-size="10" fill="#334155">142: 精确区分 15 代 (非16代)</text>
+
+  <rect x="258" y="478" width="176" height="42" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="346" y="495" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">OPQ2 (子向量2 · 码本256)</text>
+  <text x="346" y="511" text-anchor="middle" font-size="10" fill="#334155">201: 锁定 256G 黑色规格</text>
+
+  <!-- 最终5层编码与PARS兜底 -->
+  <line x1="245" y1="532" x2="245" y2="550" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <rect x="36" y="552" width="418" height="64" rx="8" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="245" y="572" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">最终 5 层商品 SID = [3856, 724, 385, 142, 201]</text>
+  <text x="245" y="590" text-anchor="middle" font-size="10.5" fill="#334155">总词表仅 ~6000，兼顾粗粒度类目协同与单品精确属性区分</text>
+  <text x="245" y="606" text-anchor="middle" font-size="10" font-weight="600" fill="#0F766E">配合 PARS 奖励系统（10× 相关性分硬兜底 + List-wise DPO）彻底防幻觉</text>
+
+  <!-- ==================== 右半边：生成式计算广告 EGA ==================== -->
+  <rect x="490" y="48" width="450" height="582" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="490" y="48" width="450" height="34" rx="12" fill="#F0FDFA"/>
+  <rect x="490" y="70" width="450" height="12" fill="#F0FDFA"/>
+  <line x1="490" y1="82" x2="940" y2="82" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="506" y="70" font-size="13.5" font-weight="700" fill="#0F766E">② 生成式广告 EGA：POI+创意联合生成与 IC/IR 可微拍卖</text>
+
+  <!-- 顶部输入 -->
+  <rect x="506" y="94" width="418" height="40" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="715" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">混合上下文序列 S^u（自然内容 + 历史广告） &amp; 广告主实时出价 {b_i}</text>
+  <text x="715" y="126" text-anchor="middle" font-size="10" fill="#64748B">核心难题：一次前向同时决定“推哪个商户 + 配哪张创意 + 怎么扣费才不骗人”</text>
+
+  <line x1="615" y1="134" x2="615" y2="152" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <line x1="825" y1="134" x2="825" y2="152" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+
+  <!-- 分配阶段左：双解码器条件联合生成 -->
+  <rect x="506" y="154" width="212" height="132" rx="8" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.4"/>
+  <text x="612" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">双解码器概率分解生成</text>
+
+  <rect x="518" y="182" width="188" height="38" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="612" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">1. POI 解码器 → a^poi (3 Tokens)</text>
+  <text x="612" y="213" text-anchor="middle" font-size="9.5" fill="#334155">先定商户标的（如：蜀香川菜馆）</text>
+
+  <line x1="612" y1="220" x2="612" y2="236" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+
+  <rect x="518" y="238" width="188" height="38" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="612" y="254" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">2. 创意解码器 → a^img (3 Tokens)</text>
+  <text x="612" y="269" text-anchor="middle" font-size="9.5" fill="#115E59">以 a^poi 为条件配图（如：满减券）</text>
+
+  <!-- 分配阶段右：Token级最大值单调竞价引导 -->
+  <rect x="730" y="154" width="194" height="132" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="827" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">Token 级单调竞价调制</text>
+  <text x="827" y="193" text-anchor="middle" font-size="10" fill="#78350F">同码字广告最大值聚合：</text>
+  <text x="827" y="209" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">b(a^j) = max(b_1, ..., b_N)</text>
+  <text x="827" y="228" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">w(a^j) = [b(a^j)]^α + β</text>
+  <rect x="740" y="238" width="174" height="38" rx="5" fill="#FEF3C7"/>
+  <text x="827" y="253" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">调制解码 Softmax 概率 z_i：</text>
+  <text x="827" y="268" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">出价 b_i ↑ ⇒ 分配概率 z_i 单调 ↑</text>
+
+  <!-- 竞价调制横向注入解码器 -->
+  <line x1="730" y1="201" x2="710" y2="201" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <!-- 中部：排列感知多塔奖励模型 -->
+  <line x1="612" y1="286" x2="660" y2="306" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <line x1="827" y1="286" x2="775" y2="306" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+
+  <rect x="506" y="308" width="418" height="86" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="715" y="327" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">排列感知多塔奖励模型（建模位置外部性与同品类相邻抑制）</text>
+  <text x="715" y="344" text-anchor="middle" font-size="10" fill="#115E59">整页生成列表 S* 经双向 Self-Attention 交互 → 三塔独立预估：</text>
+
+  <rect x="522" y="354" width="118" height="28" rx="5" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="581" y="372" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F766E">POI-CTR 塔</text>
+
+  <rect x="656" y="354" width="118" height="28" rx="5" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="715" y="372" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F766E">Creative-CTR 塔</text>
+
+  <rect x="790" y="354" width="118" height="28" rx="5" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="849" y="372" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F766E">CVR 转化塔</text>
+
+  <!-- 底部：解耦的可微支付网络 -->
+  <line x1="715" y1="394" x2="715" y2="414" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <text x="808" y="408" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">分配与支付解耦</text>
+
+  <rect x="506" y="416" width="418" height="198" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="715" y="436" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">POI 级可微支付网络（Payment Network）</text>
+
+  <!-- 支付网络三项输入 -->
+  <rect x="518" y="446" width="116" height="36" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="576" y="462" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">序列表示 S*</text>
+  <text x="576" y="476" text-anchor="middle" font-size="9" fill="#64748B">上下文列表特征</text>
+
+  <rect x="644" y="446" width="142" height="36" rx="5" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="715" y="462" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">自排除竞价矩阵 B^-</text>
+  <text x="715" y="476" text-anchor="middle" font-size="9" fill="#78350F">仅看对手出价 b_{-i}</text>
+
+  <rect x="796" y="446" width="116" height="36" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="854" y="462" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">期望价值 Z · Θ</text>
+  <text x="854" y="476" text-anchor="middle" font-size="9" fill="#64748B">分配率 × 排列pCTR</text>
+
+  <line x1="715" y1="482" x2="715" y2="500" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+
+  <!-- 支付公式框 -->
+  <rect x="518" y="500" width="394" height="36" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="715" y="522" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">支付率 η_i = σ(MLP(S*, B^-, Z·Θ)) ∈ (0, 1)   ⇒   实际扣费 p_i = η_i · b_i</text>
+
+  <!-- 双经济学约束徽章 -->
+  <rect x="518" y="546" width="188" height="56" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="612" y="565" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">✓ 严格满足个体理性 (IR)</text>
+  <text x="612" y="581" text-anchor="middle" font-size="9.5" fill="#115E59">Sigmoid 保证支付率 η_i ≤ 1</text>
+  <text x="612" y="595" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F766E">实际扣费 p_i ≤ 出价 b_i 恒成立</text>
+
+  <rect x="718" y="546" width="194" height="56" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.3"/>
+  <text x="815" y="565" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">✓ 近似满足激励相容 (IC)</text>
+  <text x="815" y="581" text-anchor="middle" font-size="9.5" fill="#334155">拉格朗日对偶最小化事后遗憾</text>
+  <text x="815" y="595" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E3A8A">rgt_i → 0，广告主如实出价最优</text>
+</svg>

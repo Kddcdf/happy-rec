@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 650" width="960" height="650" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- 浅色圆角底板（兼容 GitHub 暗色/亮色主题） -->
+  <rect width="960" height="650" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 全局主标题 -->
+  <text x="480" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#0F172A">快手 OneRec 端到端生成式推荐：Lazy Decoder-Only 架构瘦身与 Trie + DPO/RL 双保险</text>
+
+  <!-- ==================== 上半部分：架构瘦身对比 ==================== -->
+  <rect x="20" y="48" width="920" height="252" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="20" y="48" width="920" height="32" rx="12" fill="#EFF6FF"/>
+  <rect x="20" y="68" width="920" height="12" fill="#EFF6FF"/>
+  <line x1="20" y1="80" x2="940" y2="80" stroke="#93C5FD" stroke-width="1"/>
+  <text x="36" y="69" font-size="13.5" font-weight="700" fill="#1E3A8A">① 架构大瘦身：从 OneRec-V1 算力分配失衡到 OneRec-V2 Lazy Decoder-Only（同为 1B 参数，计算量从 296.4 降至 18.9 GFLOPs）</text>
+
+  <!-- 左侧：OneRec-V1 -->
+  <rect x="34" y="92" width="412" height="196" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <text x="240" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#BE123C">OneRec-V1：Encoder-Decoder + MoE（296.36 GFLOPs）</text>
+
+  <!-- V1 编码侧 -->
+  <rect x="46" y="124" width="218" height="44" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="155" y="142" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">多尺度用户上下文（405+ Tokens）</text>
+  <text x="155" y="159" text-anchor="middle" font-size="10.5" fill="#64748B">静态1 + 短期20 + 正反馈256 + 超长128</text>
+
+  <line x1="155" y1="168" x2="155" y2="184" stroke="#BE123C" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <rect x="46" y="186" width="218" height="58" rx="6" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.5"/>
+  <text x="155" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#BE123C">重型双向 Transformer Encoder</text>
+  <text x="155" y="223" text-anchor="middle" font-size="10.5" fill="#9F1239">全序列双向 Self-Attn + 稠密 FFN</text>
+  <text x="155" y="238" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">吞噬 ~98% 算力，却不直接产出推荐 ID</text>
+
+  <!-- V1 Cross-Attn 连线 -->
+  <path d="M 264 215 L 288 215" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <text x="276" y="207" text-anchor="middle" font-size="9.5" fill="#475569">KV</text>
+
+  <!-- V1 解码侧 -->
+  <rect x="290" y="148" width="144" height="96" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="362" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">稀疏 MoE Decoder</text>
+  <text x="362" y="186" text-anchor="middle" font-size="10.5" fill="#334155">Causal Attn + Cross Attn</text>
+  <text x="362" y="203" text-anchor="middle" font-size="10.5" fill="#334155">输入仅 [BOS, s1, s2]</text>
+  <rect x="302" y="213" width="120" height="22" rx="4" fill="#EFF6FF"/>
+  <text x="362" y="228" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A8A">仅 ~2% 算力产生梯度</text>
+
+  <text x="240" y="274" text-anchor="middle" font-size="11" fill="#9F1239">瓶颈：编码与解码算力极度失衡，制约模型向 8B 规模扩展</text>
+
+  <!-- 中间演进箭头 -->
+  <rect x="454" y="162" width="52" height="56" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="480" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">算力</text>
+  <text x="480" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">-94%</text>
+  <line x1="458" y1="209" x2="500" y2="209" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+  <!-- 右侧：OneRec-V2 -->
+  <rect x="514" y="92" width="412" height="196" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <text x="720" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">OneRec-V2：Lazy Decoder-Only（18.89 GFLOPs，收敛损失更优）</text>
+
+  <!-- V2 Context Processor -->
+  <rect x="524" y="124" width="164" height="52" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="606" y="143" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">异构用户历史上下文</text>
+  <text x="606" y="161" text-anchor="middle" font-size="10" fill="#64748B">静态条件，不进自回归流</text>
+
+  <line x1="606" y1="176" x2="606" y2="192" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+
+  <rect x="524" y="194" width="164" height="52" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="606" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">轻量 Context Processor</text>
+  <text x="606" y="231" text-anchor="middle" font-size="10" fill="#115E59">切分+RMSNorm → 静态 KV</text>
+
+  <!-- 共享静态 KV 指向 Lazy Decoder -->
+  <line x1="688" y1="220" x2="714" y2="220" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <text x="701" y="211" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F766E">共享KV</text>
+
+  <!-- V2 Lazy Decoder Block -->
+  <rect x="716" y="124" width="200" height="122" rx="6" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="816" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Lazy Decoder Blocks (×N)</text>
+  <rect x="724" y="150" width="184" height="23" rx="4" fill="#EFF6FF"/>
+  <text x="816" y="165" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A8A">Lazy Cross-Attn (免KV投影+GQA)</text>
+  <rect x="724" y="178" width="184" height="22" rx="4" fill="#F1F5F9"/>
+  <text x="816" y="193" text-anchor="middle" font-size="10" fill="#334155">Causal Self-Attn (仅目标 3 词)</text>
+  <rect x="724" y="205" width="184" height="22" rx="4" fill="#FFFBEB"/>
+  <text x="816" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#B45309">FFN / MoE → 输出 [s1, s2, s3]</text>
+  <text x="816" y="240" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F766E">自回归输入仅：[BOS, s1, s2]</text>
+
+  <text x="720" y="274" text-anchor="middle" font-size="11" font-weight="600" fill="#0F766E">突破：省去前缀自回归重复计算，近 100% 算力集中于目标推荐 Token！</text>
+
+  <!-- ==================== 下半部分左：前缀树 Trie 约束集束搜索 ==================== -->
+  <rect x="20" y="314" width="448" height="318" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="20" y="314" width="448" height="32" rx="12" fill="#EFF6FF"/>
+  <rect x="20" y="334" width="448" height="12" fill="#EFF6FF"/>
+  <line x1="20" y1="346" x2="468" y2="346" stroke="#93C5FD" stroke-width="1"/>
+  <text x="36" y="335" font-size="13.5" font-weight="700" fill="#1E3A8A">② 合法性保险：前缀树（Trie）约束集束搜索</text>
+
+  <!-- 层级标签 -->
+  <text x="44" y="376" font-size="10.5" font-weight="700" fill="#64748B">起点</text>
+  <text x="44" y="428" font-size="10.5" font-weight="700" fill="#1E3A8A">L1 粗类</text>
+  <text x="44" y="488" font-size="10.5" font-weight="700" fill="#1E3A8A">L2 子类</text>
+  <text x="44" y="550" font-size="10.5" font-weight="700" fill="#0F766E">L3 在库</text>
+
+  <!-- Root -->
+  <rect x="204" y="360" width="96" height="26" rx="6" fill="#1E3A8A"/>
+  <text x="252" y="377" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Root [BOS]</text>
+
+  <!-- Root -> L1 连线 -->
+  <line x1="226" y1="386" x2="145" y2="410" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="252" y1="386" x2="256" y2="410" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="278" y1="386" x2="374" y2="410" stroke="#BE123C" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+
+  <!-- L1 节点 -->
+  <rect x="96" y="412" width="98" height="28" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.4"/>
+  <text x="145" y="430" text-anchor="middle" font-size="11" font-weight="600" fill="#1E3A8A">s1=23 (美食)</text>
+
+  <rect x="208" y="412" width="96" height="28" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="256" y="430" text-anchor="middle" font-size="11" fill="#334155">s1=57 (运动)</text>
+
+  <rect x="320" y="412" width="116" height="28" rx="6" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="378" y="430" text-anchor="middle" font-size="10.5" font-weight="600" fill="#BE123C">s1=88 (× 置 -∞)</text>
+
+  <!-- L1 -> L2 连线 -->
+  <line x1="135" y1="440" x2="128" y2="470" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="162" y1="440" x2="258" y2="470" stroke="#BE123C" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+
+  <!-- L2 节点 -->
+  <rect x="82" y="472" width="102" height="28" rx="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.4"/>
+  <text x="133" y="490" text-anchor="middle" font-size="11" font-weight="600" fill="#1E3A8A">s2=108 (火锅)</text>
+
+  <rect x="202" y="472" width="144" height="28" rx="6" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="274" y="490" text-anchor="middle" font-size="10.5" font-weight="600" fill="#BE123C">s2=109 (已下架 × 剪枝)</text>
+
+  <!-- L2 -> L3 连线 -->
+  <line x1="122" y1="500" x2="128" y2="530" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <line x1="152" y1="500" x2="296" y2="530" stroke="#BE123C" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+
+  <!-- L3 叶子节点 -->
+  <rect x="74" y="532" width="146" height="34" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="147" y="547" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">s3=12 → 视频 #A91</text>
+  <text x="147" y="561" text-anchor="middle" font-size="9.5" fill="#115E59">合法在库 (23, 108, 12) ✓</text>
+
+  <rect x="236" y="532" width="178" height="34" rx="6" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="325" y="547" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">s3=99 → 空号 (23, 108, 99)</text>
+  <text x="325" y="561" text-anchor="middle" font-size="9.5" fill="#9F1239">无对应在库视频 × Mask -∞</text>
+
+  <!-- 左下总结栏 -->
+  <rect x="34" y="580" width="420" height="38" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="244" y="596" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">词表空间 N_t^3 (千亿级) &gt;&gt; 在库视频数 (亿级)</text>
+  <text x="244" y="611" text-anchor="middle" font-size="10.5" fill="#0F766E">每步仅开放 Trie 子节点掩码，消除幻觉空号，100% 产出合法在库列表</text>
+
+  <!-- ==================== 下半部分右：多目标奖励与 DPO/RL 偏好对齐 ==================== -->
+  <rect x="484" y="314" width="456" height="318" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+  <rect x="484" y="314" width="456" height="32" rx="12" fill="#FFFBEB"/>
+  <rect x="484" y="334" width="456" height="12" fill="#FFFBEB"/>
+  <line x1="484" y1="346" x2="940" y2="346" stroke="#FCD34D" stroke-width="1"/>
+  <text x="500" y="335" font-size="13.5" font-weight="700" fill="#B45309">③ 商业对齐保险：奖励系统 + 迭代式 DPO / RL 后训练闭环</text>
+
+  <!-- 顶左：当前生成策略 -->
+  <rect x="502" y="362" width="172" height="54" rx="8" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="588" y="383" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">当前生成策略 π_θ</text>
+  <text x="588" y="401" text-anchor="middle" font-size="10.5" fill="#334155">(由 NTP 交叉熵预训练初始化)</text>
+
+  <line x1="674" y1="389" x2="712" y2="389" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <text x="693" y="381" text-anchor="middle" font-size="9.5" fill="#1E3A8A">采样G个</text>
+
+  <!-- 顶右：奖励评估器 -->
+  <rect x="714" y="358" width="210" height="62" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="819" y="377" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">多目标奖励 / 真实反馈塑形</text>
+  <text x="819" y="394" text-anchor="middle" font-size="10" fill="#78350F">V1: P-Score (CTR/完播/点赞) + 生态降权</text>
+  <text x="819" y="409" text-anchor="middle" font-size="10" fill="#78350F">V2: 对数时长分桶内播放百分位 q_i</text>
+
+  <!-- 向下分流为胜出样本与落败负例 -->
+  <line x1="775" y1="420" x2="625" y2="448" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <line x1="850" y1="420" x2="830" y2="448" stroke="#BE123C" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <!-- 胜出正例 y_w -->
+  <rect x="518" y="450" width="194" height="52" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="615" y="470" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">高奖励胜出样本 y_w (A_i &gt; 0)</text>
+  <text x="615" y="488" text-anchor="middle" font-size="10" fill="#115E59">长播排名前25% · 拉升生成概率 ↑</text>
+
+  <!-- 落败负例 y_l -->
+  <rect x="728" y="450" width="196" height="52" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.4"/>
+  <text x="826" y="470" text-anchor="middle" font-size="11.5" font-weight="700" fill="#BE123C">低奖励落败负例 y_l (A_i &lt; 0)</text>
+  <text x="826" y="488" text-anchor="middle" font-size="10" fill="#9F1239">秒滑或点不喜欢 · 有界梯度抑制 ↓</text>
+
+  <!-- 汇入底部 DPO / RL 优化器 -->
+  <line x1="615" y1="502" x2="665" y2="526" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arrow-teal)"/>
+  <line x1="826" y1="502" x2="775" y2="526" stroke="#BE123C" stroke-width="1.4" marker-end="url(#arrow-red)"/>
+
+  <rect x="524" y="528" width="398" height="56" rx="8" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="723" y="548" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">偏好对齐优化：迭代式 DPO + ECPO (V1) / GBPO (V2)</text>
+  <text x="723" y="565" text-anchor="middle" font-size="10" fill="#334155">同用户对比 (y_w vs y_l) · BCE 有界梯度防止 π_θ 极小时负例梯度爆炸</text>
+  <text x="723" y="578" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F766E">突破旧级联系统历史曝光分布上限，直接冲高 App 停留时长与留存！</text>
+
+  <!-- 闭环回流箭头：从底部优化框左侧回到顶左策略框 -->
+  <path d="M 524 556 L 496 556 L 496 389 L 500 389" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arrow-blue)"/>
+  <text x="506" y="520" font-size="9.5" font-weight="700" fill="#1E3A8A">参数更新</text>
+
+  <!-- 右下角底部注记 -->
+  <text x="712" y="611" text-anchor="middle" font-size="10.5" fill="#64748B">NTP 预训练学“历史推过什么”，DPO / RL 后训练学“推什么用户更爱看”</text>
+</svg>

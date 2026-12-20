@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Background Plate (Dark-mode safe) -->
+  <rect width="960" height="560" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Main Title & Subtitle -->
+  <text x="480" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#0F172A">OneRec-V1 vs. OneRec-V2：从重型编码器瓶颈到 Lazy Decoder-Only 算力重构</text>
+  <text x="480" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#475569">同为 1B 参数规模下，单样本计算量从 296.36 GFLOPs 骤降至 18.89 GFLOPs（削减 94% 算力开销，收敛损失 3.28 → 3.27）</text>
+
+  <!-- ==================== LEFT CARD: OneRec-V1 ==================== -->
+  <rect x="26" y="74" width="442" height="464" rx="12" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.8"/>
+  <rect x="26" y="74" width="442" height="38" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <rect x="26" y="98" width="442" height="14" fill="#FFF1F2"/>
+  <line x1="26" y1="112" x2="468" y2="112" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="247" y="98" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#BE123C">OneRec-V1：Encoder-Decoder（296.4 GFLOPs）</text>
+
+  <!-- Four Multi-Scale Pathways -->
+  <rect x="42" y="124" width="92" height="40" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="88" y="141" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#334155">静态画像</text>
+  <text x="88" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748B">L_u = 1</text>
+
+  <rect x="144" y="124" width="96" height="40" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="192" y="141" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#334155">短期实时流</text>
+  <text x="192" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748B">L_s = 20</text>
+
+  <rect x="250" y="124" width="98" height="40" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="299" y="141" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#334155">高价值正反馈</text>
+  <text x="299" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748B">L_p = 256</text>
+
+  <rect x="358" y="124" width="94" height="40" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="405" y="141" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#334155">终身压缩流</text>
+  <text x="405" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748B">L_l = 128</text>
+
+  <!-- Arrow down to Heavy Encoder -->
+  <line x1="247" y1="166" x2="247" y2="188" stroke="#BE123C" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="257" y="181" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#BE123C">拼接长序列 N_ctx = 405~1000+ Tokens</text>
+
+  <!-- Heavy Encoder Box -->
+  <rect x="46" y="192" width="402" height="72" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="2"/>
+  <text x="247" y="214" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#BE123C">重型多层 Self-Attention Encoder（算力黑洞）</text>
+  <text x="247" y="234" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#881337">全序列双向自注意力 + 稠密 FFN，吞噬 97.66% 总训练算力</text>
+  <text x="247" y="252" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#9F1239">且向 Decoder 传输时每层均需重复执行 W_K, W_V 线性投影</text>
+
+  <!-- Arrow down to Thin Decoder -->
+  <line x1="247" y1="264" x2="247" y2="286" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+  <text x="257" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">逐层重复 Cross-Attention KV 投影</text>
+
+  <!-- Thin Decoder Box -->
+  <rect x="86" y="290" width="322" height="54" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="247" y="312" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">薄弱 MoE Decoder（目标序列仅 3~15 步）</text>
+  <text x="247" y="331" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1E40AF">真正承载 NTP 生成损失梯度的模块仅分到 2.34% 算力！</text>
+
+  <!-- Divider -->
+  <line x1="46" y1="358" x2="448" y2="358" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Left Donut Chart: 97.66% Red, 2.34% Blue (cx=114, cy=442, r=52) -->
+  <!-- Full circle red base, then small blue sector from -90 deg to -80 deg (~2.8% visual arc) -->
+  <circle cx="114" cy="442" r="52" fill="#E11D48"/>
+  <path d="M 114 442 L 114 390 A 52 52 0 0 1 124.8 391.1 Z" fill="#2563EB"/>
+  <circle cx="114" cy="442" r="29" fill="#FFFFFF"/>
+  <text x="114" y="439" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#BE123C">296.4</text>
+  <text x="114" y="454" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748B">GFLOPs</text>
+
+  <!-- Left FLOPs Breakdown Legend -->
+  <rect x="184" y="372" width="12" height="12" rx="3" fill="#E11D48"/>
+  <text x="202" y="383" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#BE123C">上下文编码：97.66% FLOPs</text>
+  <text x="202" y="399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">消耗在无直接监督损失的历史 Token 上</text>
+
+  <rect x="184" y="414" width="12" height="12" rx="3" fill="#2563EB"/>
+  <text x="202" y="425" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">目标物品解码：2.34% FLOPs</text>
+  <text x="202" y="441" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">决策端严重饥饿，扩参数性价比极低</text>
+
+  <rect x="184" y="456" width="264" height="66" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="194" y="475" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#BE123C">架构瓶颈诊断：</text>
+  <text x="194" y="492" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#881337">历史长度 N_ctx ≫ 目标长度 L_t（相差百倍），</text>
+  <text x="194" y="509" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#881337">导致重头编码器锁死了向百亿参数扩展的空间。</text>
+
+
+  <!-- ==================== RIGHT CARD: OneRec-V2 ==================== -->
+  <rect x="492" y="74" width="442" height="464" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.8"/>
+  <rect x="492" y="74" width="442" height="38" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <rect x="492" y="98" width="442" height="14" fill="#F0FDFA"/>
+  <line x1="492" y1="112" x2="934" y2="112" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="713" y="98" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F766E">OneRec-V2：Lazy Decoder-Only（18.9 GFLOPs · -94%）</text>
+
+  <!-- Unified Context Features -->
+  <rect x="512" y="124" width="402" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="713" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#334155">多尺度异构用户历史特征序列（彻底砍掉自注意力 Encoder！）</text>
+
+  <!-- Arrow down to Context Processor -->
+  <line x1="713" y1="160" x2="713" y2="178" stroke="#B45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+  <!-- Lightweight Context Processor -->
+  <rect x="512" y="182" width="402" height="58" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+  <text x="713" y="203" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#B45309">极轻量 Context Processor（单次映射 + RMSNorm 分片）</text>
+  <text x="713" y="224" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#92400E">一次性切分为 L_kv 组静态键值对 (k_l, v_l)，多层跨组复用，零重复投影</text>
+
+  <!-- Arrow down to Massive Lazy MoE Decoder -->
+  <line x1="713" y1="240" x2="713" y2="262" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <text x="723" y="255" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#0F766E">静态 KV 缓存只读广播 + GQA 分组查询</text>
+
+  <!-- Massive Lazy MoE Decoder Box -->
+  <rect x="512" y="266" width="402" height="78" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="713" y="288" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F766E">超大容量稀疏 Lazy MoE Decoder（轻松扩展至 8B 参数）</text>
+  <text x="713" y="308" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#115E59">输入仅 [BOS, s¹, s²] 共 3 个 Token · Lazy Cross-Attn + 自注意力</text>
+  <text x="713" y="328" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134E4A">超 94% 核心算力 100% 倾注于产生监督梯度的目标物品生成决策</text>
+
+  <!-- Divider -->
+  <line x1="512" y1="358" x2="914" y2="358" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Right Donut Chart: ~94.2% Teal, ~5.8% Amber (cx=580, cy=442, r=52) -->
+  <!-- Full circle teal base, small amber sector from -90 deg to -69 deg (~5.8% arc) -->
+  <circle cx="580" cy="442" r="52" fill="#0D9488"/>
+  <path d="M 580 442 L 580 390 A 52 52 0 0 1 598.6 393.5 Z" fill="#D97706"/>
+  <circle cx="580" cy="442" r="29" fill="#FFFFFF"/>
+  <text x="580" y="439" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">18.89</text>
+  <text x="580" y="454" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748B">GFLOPs</text>
+
+  <!-- Right FLOPs Breakdown Legend -->
+  <rect x="650" y="372" width="12" height="12" rx="3" fill="#0D9488"/>
+  <text x="668" y="383" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#0F766E">目标生成解码：&gt; 94% FLOPs</text>
+  <text x="668" y="399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">算力与梯度完全对齐（4B MoE 仅激活 0.5B）</text>
+
+  <rect x="650" y="414" width="12" height="12" rx="3" fill="#D97706"/>
+  <text x="668" y="425" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#B45309">静态上下文处理：&lt; 6% FLOPs</text>
+  <text x="668" y="441" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">极致共享 (L_kv=1, S_kv=1) 下收敛损失几乎无损</text>
+
+  <rect x="650" y="456" width="264" height="66" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="660" y="475" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#0F766E">架构革命红利：</text>
+  <text x="660" y="492" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#115E59">训练资源节省 90%，从 0.1B 到 8B 严格遵循</text>
+  <text x="660" y="509" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#115E59">幂律拟合：L(N) = 3.13 + 3660 / N^0.489</text>
+</svg>

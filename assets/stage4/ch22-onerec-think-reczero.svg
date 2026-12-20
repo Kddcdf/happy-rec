@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Background (Light/Dark Mode Safe) -->
+  <rect x="2" y="2" width="956" height="656" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="18" width="912" height="58" rx="10" fill="#1E3A8A"/>
+  <text x="480" y="42" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">协同语义对齐与显式推理推荐全景（LC-Rec / PLUM → OneRec-Think &amp; RecZero）</text>
+  <text x="480" y="64" text-anchor="middle" fill="#BFDBFE" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">上层：双向锚定开放世界知识与平台协同暗知识 ｜ 下层：从 System 1 直觉快推跃迁至 System 2 强化慢思考与异步缓存</text>
+
+  <!-- ==================== UPPER SECTION: SEMANTIC ALIGNMENT ==================== -->
+  <rect x="24" y="88" width="912" height="206" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="40" y="98" width="440" height="24" rx="6" fill="#EFF6FF"/>
+  <text x="52" y="114" fill="#1E3A8A" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">一、语义对齐底座：跨越语言常识与平台协同行为的鸿沟（LC-Rec &amp; PLUM）</text>
+
+  <!-- Left: Open-World Language Space -->
+  <rect x="40" y="130" width="252" height="150" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="40" y="130" width="252" height="30" rx="10" fill="#2563EB"/>
+  <text x="166" y="150" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">开放世界语言语义空间 (LLM)</text>
+  <text x="52" y="180" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 擅长百科常识、节日与人生阶段推理</text>
+  <text x="52" y="202" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 理解商品标题、类目与自然语言指令</text>
+  <rect x="52" y="216" width="228" height="52" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="62" y="235" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">原生盲区：不懂平台群体共现暗知识</text>
+  <text x="62" y="255" fill="#881337" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">如：买平价键盘的大三男生40%顺手买挂灯</text>
+
+  <!-- Bidirectional Arrows Left <-> Center -->
+  <line x1="296" y1="192" x2="340" y2="192" stroke="#1E3A8A" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="340" y1="216" x2="296" y2="216" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <text x="318" y="184" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">文本→ID</text>
+  <text x="318" y="232" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">ID→文本</text>
+
+  <!-- Center: Unified Alignment Bridge -->
+  <rect x="344" y="130" width="272" height="150" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+  <rect x="344" y="130" width="272" height="30" rx="10" fill="#B45309"/>
+  <text x="480" y="150" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">双向锚定桥梁：层次化语义 ID</text>
+  <rect x="372" y="168" width="216" height="24" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="480" y="185" text-anchor="middle" fill="#92400E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">词表扩展 Token: &lt;a_12&gt;&lt;b_45&gt;&lt;c_08&gt;</text>
+  <text x="358" y="213" fill="#334155" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">① 显式互译：SID 前缀 ↔ 逐层细化描述</text>
+  <text x="358" y="234" fill="#334155" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">② 协同注入：历史 SID 序列 → 下一 SID</text>
+  <text x="358" y="255" fill="#334155" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">③ 均匀映射与交错预训练（防冲突坍缩）</text>
+
+  <!-- Bidirectional Arrows Center <-> Right -->
+  <line x1="664" y1="192" x2="620" y2="192" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <line x1="620" y1="216" x2="664" y2="216" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <text x="642" y="184" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">RQ量化</text>
+  <text x="642" y="232" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全库检索</text>
+
+  <!-- Right: Platform Collaborative Space -->
+  <rect x="668" y="130" width="252" height="150" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="668" y="130" width="252" height="30" rx="10" fill="#0F766E"/>
+  <text x="794" y="150" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">平台协同交互空间 (CF / 图谱)</text>
+  <text x="680" y="180" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 亿级真实点击、完播、下单共现图谱</text>
+  <text x="680" y="202" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 多模态表征 ⊕ 协同嵌入 e_cf 联合输入</text>
+  <rect x="680" y="216" width="228" height="52" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="690" y="235" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">原生盲区：纯原子 ID 呈语义孤岛</text>
+  <text x="690" y="255" fill="#881337" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">无法理解自然语言情绪与跨品类复合意图</text>
+
+  <!-- ==================== LOWER SECTION: SYSTEM 1 VS SYSTEM 2 ==================== -->
+  <rect x="24" y="308" width="912" height="334" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="40" y="318" width="520" height="24" rx="6" fill="#F0FDFA"/>
+  <text x="52" y="334" fill="#0F766E" font-size="13" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">二、从 System 1 直觉快推迈向 System 2 先思考再推荐（OneRec-Think &amp; RecZero）</text>
+
+  <!-- Left Input Sequence Card -->
+  <rect x="40" y="352" width="226" height="190" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="40" y="352" width="226" height="28" rx="10" fill="#475569"/>
+  <text x="153" y="371" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户近期交互序列 H_u</text>
+  <text x="52" y="400" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">1. 婴儿安全座椅 (深度浏览)</text>
+  <text x="52" y="424" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">2. 大后备箱防潮垫 (加购)</text>
+  <text x="52" y="448" fill="#334155" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">3. 儿童温和防蚊液 (下单)</text>
+  <line x1="52" y1="464" x2="254" y2="464" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="52" y="474" width="202" height="54" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="153" y="494" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">深层复合潜台词：</text>
+  <text x="153" y="514" text-anchor="middle" fill="#B45309" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">准备端午带低龄娃自驾露营</text>
+
+  <!-- Arrow to System 1 -->
+  <line x1="266" y1="386" x2="300" y2="386" stroke="#BE123C" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+  <!-- System 1 Row -->
+  <rect x="304" y="352" width="616" height="66" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <text x="318" y="374" fill="#BE123C" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">System 1 直觉快推（传统序列模型 / 无推理生成模型）：看到序列立刻单步吐出下一个 ID</text>
+  <text x="318" y="398" fill="#881337" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">局限：局限于单品表层共现（继续推儿童驱蚊手环或婴儿湿巾），难以完成跨品类多步逻辑归纳与负向安全排除</text>
+
+  <!-- Arrow to System 2 -->
+  <line x1="266" y1="484" x2="300" y2="484" stroke="#0F766E" stroke-width="2" marker-end="url(#arrowTeal)"/>
+
+  <!-- System 2 Row -->
+  <rect x="304" y="428" width="616" height="114" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="318" y="449" fill="#0F766E" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">System 2 显式强化推理（OneRec-Think &amp; RecZero）：输出 Reasoning Token → 再生成 Action SID</text>
+
+  <!-- System 2 Sub-box 1: Reasoning -->
+  <rect x="316" y="458" width="212" height="74" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="326" y="476" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">① 自主意图拆解与负向排除</text>
+  <text x="326" y="495" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 归纳：车载+户外草地+幼儿同行</text>
+  <text x="326" y="512" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 排除：明火炭炉等高危露营装备</text>
+  <text x="326" y="527" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 锁定：免搭建速开儿童遮阳帐篷</text>
+
+  <line x1="528" y1="495" x2="548" y2="495" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+
+  <!-- System 2 Sub-box 2: GRPO -->
+  <rect x="552" y="458" width="188" height="74" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="562" y="476" fill="#B45309" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">② GRPO 组相对策略优化</text>
+  <text x="562" y="495" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 采样 K 条轨迹算真实命中奖励</text>
+  <text x="562" y="512" fill="#92400E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 优势 A_k = r_k - mean(r_1..K)</text>
+  <text x="562" y="527" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 淘汰事后废话，涌现有效思维链</text>
+
+  <line x1="740" y1="495" x2="760" y2="495" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <!-- System 2 Sub-box 3: Action Token -->
+  <rect x="764" y="458" width="144" height="74" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="836" y="476" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">③ 跨品类精准生成</text>
+  <rect x="774" y="485" width="124" height="22" rx="5" fill="#DBEAFE"/>
+  <text x="836" y="500" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">&lt;a_09&gt;&lt;b_31&gt;&lt;c_77&gt;</text>
+  <text x="836" y="524" text-anchor="middle" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">儿童防晒速开帐篷</text>
+
+  <!-- Bottom Strip: Think-Ahead Architecture -->
+  <rect x="40" y="554" width="880" height="76" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="56" y="575" fill="#1E3A8A" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">工程破局：Think-Ahead 近线异步慢思考架构 —— 如何把数百毫秒的 CoT 大模型塞进百毫秒在线服务红线？</text>
+  <text x="56" y="597" fill="#334155" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 近线异步流（~500ms 充裕预算）：用户行为更新触发后台慢思考 → 预生成 M 条推理画像与候选 SID 池写入缓存（一致行为仅做增量追加，命中率 &gt;92%）</text>
+  <text x="56" y="617" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 在线请求流（10~20ms 极速响应）：刷新请求到达时跳过重头推理 → 直接读取缓存候选池结合实时上下文轻量打分选优（P99 延迟下降 68%，稳定 ≤ 150ms）</text>
+</svg>
