@@ -128,7 +128,7 @@ $$
 设全场真实最优臂的期望奖励为 $\mu^{\ast} = \max _ {1 \le i \le K} \mu _ i$ 。如果推荐策略在连续 $T$ 轮曝光决策中依次挑选了臂 $a _ 1, a _ 2, \dots, a _ T$ ，那么该策略因为没有从第一轮起就每次都精准选中上帝视角的最优臂而损失掉的期望总收益，就称为 $T$ **轮累计遗憾（Cumulative Regret）**：
 
 $$
-R(T) = \sum_{t=1}^{T} \left( \mu^{*} - \mu_{a_t} \right)
+R(T) = \sum_{t=1}^{T} \left( \mu^{\ast } - \mu_{a_t} \right)
 $$
 
 其中：
@@ -276,7 +276,7 @@ $$
 在第 $t$ 轮面对特定用户 $u$ 和候选臂 $a$ 时，我们提取出融合了「用户画像 + 物品属性 + 场景交叉」的 $d$ 维上下文特征向量 $\mathbf{x} _ {t,a} \in \mathbb{R}^d$ （工程上常直接截取双塔或精排网络倒数第二层的隐层交叉向量）。`LinUCB` 假设在给定特征 $\mathbf{x} _ {t,a}$ 时，候选臂 $a$ 的期望点击奖励与特征满足线性映射关系：
 
 $$
-\mathbb{E}\left[ r_{t,a} \mid \mathbf{x}_{t,a} \right] = \mathbf{x}_{t,a}^\top \boldsymbol{\theta}^{*}_a
+\mathbb{E}\left[ r_{t,a} \mid \mathbf{x}_{t,a} \right] = \mathbf{x}_{t,a}^\top \boldsymbol{\theta}^{\ast }_a
 $$
 
 其中 $\boldsymbol{\theta}^{\ast} _ a \in \mathbb{R}^d$ 是待在线估计的未知权重向量（在全物品共享参数的混合/全局模式下，甚至所有新老物品可共享同一个全局权重 $\boldsymbol{\theta}^{\ast}$ ，彻底实现跨物品零样本知识迁移！下面以更通用的臂参数形式书写）。

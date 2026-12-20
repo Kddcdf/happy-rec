@@ -551,6 +551,7 @@ $$
 $$
 \mathbf{W}_0 \mathbf{x}_0 = \begin{bmatrix} 2 \times 1 + (-0.5) \times 2 \\ (-1) \times 1 + 0 \times 2 \end{bmatrix} = \begin{bmatrix} \mathbf{1} \\ \mathbf{-1} \end{bmatrix}
 $$
+
   2. 再与 $\mathbf{x} _ 0$ 做逐元素哈达玛积并加残差：
 
 $$
@@ -610,7 +611,7 @@ $$
 要求所有 $m$ 个特征域统一映射为等长 $D$ 维向量，堆叠成初始特征矩阵 $\mathbf{X}^0 \in \mathbb{R}^{m \times D}$ （第 $j$ 行即为第 $j$ 个特征域的向量 $\mathbf{X} _ {j, \ast }^0 = \mathbf{e} _ j^\top$ ）。`CIN` 第 $k$ 层的输出也是一个包含 $H _ k$ 个 $D$ 维特征向量的矩阵 $\mathbf{X}^k \in \mathbb{R}^{H _ k \times D}$ ，其中第 $h$ 个新特征向量（ $h = 1, \dots, H _ k$ ）由上一层全部 $H _ {k-1}$ 个向量与原始输入全部 $m$ 个向量逐对做哈达玛积后加权压缩而成：
 
 $$
-\mathbf{X}_{h, *}^{k} = \sum_{i=1}^{H_{k-1}} \sum_{j=1}^{m} W_{i,j}^{k,h} \left( \mathbf{X}_{i, *}^{k-1} \odot \mathbf{X}_{j, *}^{0} \right) \in \mathbb{R}^{D}
+\mathbf{X}_{h, \ast }^{k} = \sum_{i=1}^{H_{k-1}} \sum_{j=1}^{m} W_{i,j}^{k,h} \left( \mathbf{X}_{i, \ast }^{k-1} \odot \mathbf{X}_{j, \ast }^{0} \right) \in \mathbb{R}^{D}
 $$
 
 随后，对每一层矩阵 $\mathbf{X}^k$ 的每一行在维度 $D$ 上做求和池化（Sum Pooling）得到长度 $H _ k$ 的向量 $\mathbf{p}^k$ ，最后将第 1 层到第 $T$ 层的池化向量拼接起来 $\mathbf{p}^+ = [\mathbf{p}^1 \oplus \mathbf{p}^2 \oplus \cdots \oplus \mathbf{p}^T]$ 送入输出层。

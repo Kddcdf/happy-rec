@@ -52,7 +52,7 @@ flowchart LR
 工业级纠错必须在 1 ms 内完成，普遍采用**候选生成 + 语言模型上下文排序**两阶段架构，其底层遵循噪声信道模型：给定观测到的错误输入 $Q$ ，寻找最可能代表用户真实意图的正确查询 $Q^{\ast}$ ：
 
 $$
-Q^{*} = \arg\max_{Q'} P(Q' \mid Q) = \arg\max_{Q'} \underbrace{P(Q \mid Q')}_{\text{错误信道转移概率}} \cdot \underbrace{P(Q')}_{\text{正确 Query 语言先验}}
+Q^{\ast } = \arg\max_{Q'} P(Q' \mid Q) = \arg\max_{Q'} \underbrace{P(Q \mid Q')}_{\text{错误信道转移概率}} \cdot \underbrace{P(Q')}_{\text{正确 Query 语言先验}}
 $$
 
 1. **第一阶段：多路高速候选生成**。系统先将输入汉字转为全拼与声母韵母编码，利用基于前缀树（`Trie`）与有限状态自动机（`FST`）构建的纠错词典，检索与原串的**编辑距离（Damerau-Levenshtein 距离，含增、删、改及相邻字符交换四种操作）≤ 2** 的高频合法查询词，同时查表召回字形相似候选（如 `菓` → `果`）。

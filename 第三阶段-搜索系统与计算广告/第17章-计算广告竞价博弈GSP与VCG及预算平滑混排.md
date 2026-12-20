@@ -241,7 +241,7 @@ $$
 - **第二步（反事实外部性差值定价）**：对于赢得第 $k$ 个坑位的广告主 $i$ ，平台在算账时做一次**反事实推演**——假如把广告主 $i$ 从本次竞拍名单中抹去（缺席），其余 $N-1$ 位广告主重新排座次能获得多大的总价值？用广告主 $i$ 缺席时他人的最大总价值，减去 $i$ 正常在场时他人实际拿到的总价值，两者的差额就是广告主 $i$ 整个席位应支付的 **`VCG` 期望总费用** $P _ i^{\text{VCG}}$ ：
 
 $$
-P_i^{\text{VCG}} = \underbrace{\sum_{j \neq i} V_j\big(\mathcal{M}_{-i}^{*}\big)}_{\text{假如 } i \text{ 缺席时, 其他所有人的最大总价值}} - \underbrace{\sum_{j \neq i} V_j\big(\mathcal{M}^{*}\big)}_{\text{当 } i \text{ 在场时, 其他所有人的实际总价值}}
+P_i^{\text{VCG}} = \underbrace{\sum_{j \neq i} V_j\big(\mathcal{M}_{-i}^{\ast }\big)}_{\text{假如 } i \text{ 缺席时, 其他所有人的最大总价值}} - \underbrace{\sum_{j \neq i} V_j\big(\mathcal{M}^{\ast }\big)}_{\text{当 } i \text{ 在场时, 其他所有人的实际总价值}}
 $$
 
 其中 $V _ j(\mathcal{M})$ 表示在分配方案 $\mathcal{M}$ 下广告主 $j$ 获得的申报期望价值。若需向习惯按点击结账的广告主展示单次点击账单，只需将该席位的总外部性费用除以位置 $k$ 的期望点击量，即得**等效单次点击扣费**：
@@ -263,13 +263,13 @@ $$
 - **当 A 正常在场时**：除 A 以外的其他人（即 B 和 C）实际拿到的总价值为：
 
 $$
-\sum_{j \neq A} V_j(\mathcal{M}^{*}) = \underbrace{0.6 \times 8}_{\text{B 在位置 2}} + \underbrace{0 \times 4}_{\text{C 落选}} = 4.80 \text{ 元}
+\sum_{j \neq A} V_j(\mathcal{M}^{\ast }) = \underbrace{0.6 \times 8}_{\text{B 在位置 2}} + \underbrace{0 \times 4}_{\text{C 落选}} = 4.80 \text{ 元}
 $$
 
 - **假如 A 缺席不参拍**：原本排第 2 的 B 会递补升上位置 1（点击量从 0.6 涨至 1.0），原本落选的 C 会递补进入位置 2（点击量从 0 涨至 0.6）。此时其他人（B 和 C）能拿到的最大总价值变为：
 
 $$
-\sum_{j \neq A} V_j(\mathcal{M}_{-A}^{*}) = \underbrace{1.0 \times 8}_{\text{B 升至位置 1}} + \underbrace{0.6 \times 4}_{\text{C 补进位置 2}} = 8.00 + 2.40 = 10.40 \text{ 元}
+\sum_{j \neq A} V_j(\mathcal{M}_{-A}^{\ast }) = \underbrace{1.0 \times 8}_{\text{B 升至位置 1}} + \underbrace{0.6 \times 4}_{\text{C 补进位置 2}} = 8.00 + 2.40 = 10.40 \text{ 元}
 $$
 
 - **求差得出 A 造成的社会外部性总扣费**：

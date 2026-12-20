@@ -50,7 +50,7 @@
 看清了同质化陷阱与上下文外部性，重排在整个四级漏斗中的技术定位便水落石出：它接收精排输出的有序头部候选列表 $\mathcal{R} = [i _ 1, i _ 2, \dots, i _ N]$ （工业界典型输入规模 $N \in [30, 80]$ ）及其精排质量分向量 $\mathbf{r} = [r _ 1, r _ 2, \dots, r _ N]^\top$ ，负责从中挑选并排列出最终下发曝光的长度为 $K$ （典型一刷规模 $K \in [8, 20]$ ）的有序列表 $\pi = (\pi _ 1, \pi _ 2, \dots, \pi _ K)$ ，使**整页综合累积收益与生态多样性**达到全局最优：
 
 $$
-\pi^{*} = \arg\max_{\pi \in \Pi_K(\mathcal{R})} \left[ \sum_{k=1}^{K} \mathbb{E}\big[ \text{Reward}(\pi_k) \mid u, \pi_1, \dots, \pi_K \big] + \gamma \cdot \text{Diversity}(\pi) \right]
+\pi^{\ast } = \arg\max_{\pi \in \Pi_K(\mathcal{R})} \left[ \sum_{k=1}^{K} \mathbb{E}\big[ \text{Reward}(\pi_k) \mid u, \pi_1, \dots, \pi_K \big] + \gamma \cdot \text{Diversity}(\pi) \right]
 $$
 
 上式中各符号的物理含义清晰直观：
@@ -105,7 +105,7 @@ $$
 设上游精排送来的候选全集为 $\mathcal{R}$ ，当前已经按顺序选入重排列表的物品集合为 $\mathcal{S}$ （初始为空集 $\mathcal{S} = \emptyset$ ），尚未入选的剩余候选集为 $\mathcal{R} \setminus \mathcal{S}$ 。`MMR` 采用逐步贪心策略，在第 1 步直接挑选精排质量分最高的榜首物品；在随后的每一步迭代中，从剩余候选中挑选**边际相关度得分** $\text{MR}(i)$ 最大的物品 $i^{\ast}$ 追加到列表末尾：
 
 $$
-i^{*} = \arg\max_{i \in \mathcal{R} \setminus \mathcal{S}} \Big[ \lambda \cdot r_i - (1 - \lambda) \max_{j \in \mathcal{S}} \text{sim}(i, j) \Big]
+i^{\ast } = \arg\max_{i \in \mathcal{R} \setminus \mathcal{S}} \Big[ \lambda \cdot r_i - (1 - \lambda) \max_{j \in \mathcal{S}} \text{sim}(i, j) \Big]
 $$
 
 逐项拆解公式中每个符号的物理意义与工程约束：
@@ -143,7 +143,7 @@ $$
    已选集合为空，无多样性惩罚项，直接选取精排分最高的物品：
 
 $$
-i^{*} = \arg\max_{i \in \{i_1, i_2, i_3, i_4\}} (0.6 \times r_i) = i_1 \quad (r_1 = 0.90)
+i^{\ast } = \arg\max_{i \in \{i_1, i_2, i_3, i_4\}} (0.6 \times r_i) = i_1 \quad (r_1 = 0.90)
 $$
 
    此时已选有序列表更新为 $\mathcal{S} = [i _ 1]$ ，剩余待选集为 $\lbrace i _ 2, i _ 3, i _ 4 \rbrace$ 。
@@ -216,7 +216,7 @@ $$
 在 `DPP` 模型中，从候选池 $\mathcal{R}$ 中选中任意长度为 $K$ 的物品子集 $\mathcal{S} \subseteq \mathcal{R}$ 作为曝光列表的概率，正比于核矩阵 $\mathbf{L}$ 在子集 $\mathcal{S}$ 对应行与列上切出的 $K \times K$ 主子矩阵 $\mathbf{L} _ {\mathcal{S}}$ 的**行列式**：
 
 $$
-P(\mathcal{S}) \propto \det(\mathbf{L}_{\mathcal{S}}), \qquad \mathcal{S}^{*} = \arg\max_{\mathcal{S} \subseteq \mathcal{R}, \; |\mathcal{S}| = K} \det(\mathbf{L}_{\mathcal{S}})
+P(\mathcal{S}) \propto \det(\mathbf{L}_{\mathcal{S}}), \qquad \mathcal{S}^{\ast } = \arg\max_{\mathcal{S} \subseteq \mathcal{R}, \; |\mathcal{S}| = K} \det(\mathbf{L}_{\mathcal{S}})
 $$
 
 #### 2. 几何直觉破译：为什么核矩阵行列式等于平行多面体体积的平方？
@@ -295,7 +295,7 @@ $$
 更妙的是，每当本轮选定 $d _ {j^{\ast}}^2$ 最大的胜出物品 $j^{\ast}$ 加入 $\mathcal{Y} _ g$ 后，其余所有未选候选 $i$ 的投影分量与残余垂高平方只需一行 $\mathcal{O}(k)$ 标量运算即可原地增量递推：
 
 $$
-e_i = \frac{\mathbf{L}_{j^{*}, i} - \langle \mathbf{c}_{j^*}, \mathbf{c}_i \rangle}{d_{j^*}}, \qquad \mathbf{c}_i \leftarrow [\mathbf{c}_i, \; e_i], \qquad d_i^2 \leftarrow d_i^2 - e_i^2
+e_i = \frac{\mathbf{L}_{j^{\ast }, i} - \langle \mathbf{c}_{j^\ast }, \mathbf{c}_i \rangle}{d_{j^\ast }}, \qquad \mathbf{c}_i \leftarrow [\mathbf{c}_i, \; e_i], \qquad d_i^2 \leftarrow d_i^2 - e_i^2
 $$
 
 我们拿上面 $\lbrace 1, 2, 3 \rbrace$ 的数字立刻验算一步：
@@ -439,7 +439,7 @@ $$
    - 评估器在真实曝光序列上下文下，同时聚合前向（上方已滑过商品的铺垫与价格锚点）与后向（同屏下方可见商品的对比分流）交互信息，逐坑位精准预估该特定排列下的条件点击率、停留时长与转化价值 $\hat{p} _ k(\pi^{(m)} \mid u)$ ，汇总计算整页总期望收益（List Reward）并挑出冠军排列 $\pi^{\ast}$ ：
 
 $$
-\text{LR}\big(\pi^{(m)}\big) = \sum_{k=1}^{K} w_k \cdot \hat{p}_k\big(\pi^{(m)} \mid u\big), \qquad \pi^{*} = \arg\max_{m \in \{1, 2, \dots, M\}} \text{LR}\big(\pi^{(m)}\big)
+\text{LR}\big(\pi^{(m)}\big) = \sum_{k=1}^{K} w_k \cdot \hat{p}_k\big(\pi^{(m)} \mid u\big), \qquad \pi^{\ast } = \arg\max_{m \in \{1, 2, \dots, M\}} \text{LR}\big(\pi^{(m)}\big)
 $$
 
    从在线算力账本看：把 $M = 20$ 条长度仅为 $K = 10$ 的短序列拼成一个 `[Batch = 20, SeqLen = 10, Dim = 128]` 的紧凑张量，在现代 GPU 或多核 CPU 上做一次并行前向传播仅需 **`2 ~ 3ms`**！至此，工业重排系统在不突破 `5 ~ 10ms` 延迟红线的前提下，真正完成了从单点打分到全排列组合生成与真实列表价值评估的闭环跨越。

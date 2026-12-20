@@ -99,7 +99,7 @@ $$
 2. **离散码本最近邻量化**：系统在同一个 $d$ 维潜在空间中维护一张包含 $K$ 个标准锚点向量的可学习查找表，称为**码本（Codebook）** $\mathcal{E} = \lbrace \mathbf{e} _ 1, \mathbf{e} _ 2, \dots, \mathbf{e} _ K \rbrace$ ，其中总条数 $K$ 即为离散词表大小，每一个向量 $\mathbf{e} _ k \in \mathbb{R}^d$ 称为一个**码字（Codeword）**。量化操作极其直观：拿着连续向量 $\mathbf{z} _ e$ 去码本里逐一比对欧氏距离，找出离它最近的那个码字的整数编号 $k^{\ast}$ ，并用该码字向量 $\mathbf{e} _ {k^{\ast}}$ 直接替换掉 $\mathbf{z} _ e$ ，得到量化后向量 $\mathbf{z} _ q$ （下标 $q$ 代表 Quantized）：
 
 $$
-k^{*} = \arg\min_{k \in \{1, 2, \dots, K\}} \|\mathbf{z}_e - \mathbf{e}_k\|_2^2, \qquad \mathbf{z}_q = \mathbf{e}_{k^*}
+k^{\ast } = \arg\min_{k \in \{1, 2, \dots, K\}} \|\mathbf{z}_e - \mathbf{e}_k\|_2^2, \qquad \mathbf{z}_q = \mathbf{e}_{k^\ast }
 $$
 
    这里的整数索引 $k^{\ast} \in \lbrace 1, 2, \dots, K \rbrace$ 就是这件物品被赋予的离散 Token ID！凡是在语义空间里长得相似的两件商品，它们的连续向量 $\mathbf{z} _ e$ 彼此靠近，自然高概率落入同一个（或相邻的）码字领地。
@@ -147,14 +147,14 @@ $$
 最令工程师拍案叫绝的是，在 PyTorch 或 TensorFlow 等现代自动微分框架里，实现这种“前向是一个值、反向是另一条导数路径”的魔术，根本不需要手写底层的自定义 `autograd.Function`，只需要借助框架自带的**停止梯度算子** $\text{sg}[\cdot]$ （Stop-Gradient，对应 PyTorch 中的 `.detach()` 方法），写下短短一行代数恒等变形：
 
 $$
-\mathbf{z}_q^{\text{STE}} = \mathbf{z}_e + \text{sg}\big[\mathbf{e}_{k^*} - \mathbf{z}_e\big]
+\mathbf{z}_q^{\text{STE}} = \mathbf{z}_e + \text{sg}\big[\mathbf{e}_{k^\ast } - \mathbf{z}_e\big]
 $$
 
 初学者第一次看到这行代码往往会愣一下，我们当场用基础算术和求导法则验算一遍它的前向与反向，你立刻就能体会到它的精妙：
 1. **前向传播求数值时**： $\text{sg}[u]$ 算子的定义是不改变括号内的任何数值（即 $\text{sg}[u] = u$ ）。于是括号展开后，外面的 $\mathbf{z} _ e$ 与里面的 $-\mathbf{z} _ e$ 恰好正负完全抵消：
 
 $$
-\mathbf{z}_q^{\text{STE}} = \mathbf{z}_e + (\mathbf{e}_{k^*} - \mathbf{z}_e) = \mathbf{e}_{k^*}
+\mathbf{z}_q^{\text{STE}} = \mathbf{z}_e + (\mathbf{e}_{k^\ast } - \mathbf{z}_e) = \mathbf{e}_{k^\ast }
 $$
 
    送进解码器 $g _ \phi$ 的，分毫不差就是货真价实的码本向量 $\mathbf{e} _ {k^{\ast}}$ ！
@@ -173,7 +173,7 @@ $$
 为了彻底堵死这两个漏洞，让编码器与码本双向奔赴、紧密咬合，`VQ-VAE` 在重构损失之外专门引入了由 $\text{sg}[\cdot]$ 算子精准隔离方向的两项辅助距离损失，共同组成经典的**三项协同目标函数**：
 
 $$
-\mathcal{L}_{\text{VQ-VAE}} = \underbrace{\|\mathbf{x} - g_\phi(\mathbf{z}_q^{\text{STE}})\|_2^2}_{\mathcal{L}_{\text{recon}}\text{（重构损失）}} + \underbrace{\|\text{sg}[\mathbf{z}_e] - \mathbf{e}_{k^*}\|_2^2}_{\mathcal{L}_{\text{codebook}}\text{（码本对齐损失）}} + \underbrace{\beta \|\mathbf{z}_e - \text{sg}[\mathbf{e}_{k^*}]\|_2^2}_{\mathcal{L}_{\text{commit}}\text{（承诺损失）}}
+\mathcal{L}_{\text{VQ-VAE}} = \underbrace{\|\mathbf{x} - g_\phi(\mathbf{z}_q^{\text{STE}})\|_2^2}_{\mathcal{L}_{\text{recon}}\text{（重构损失）}} + \underbrace{\|\text{sg}[\mathbf{z}_e] - \mathbf{e}_{k^\ast }\|_2^2}_{\mathcal{L}_{\text{codebook}}\text{（码本对齐损失）}} + \underbrace{\beta \|\mathbf{z}_e - \text{sg}[\mathbf{e}_{k^\ast }]\|_2^2}_{\mathcal{L}_{\text{commit}}\text{（承诺损失）}}
 $$
 
 公式中每一项与每一个符号的物理职责分工严丝合缝，绝不互相干扰：
@@ -197,20 +197,20 @@ flowchart LR
 - **手算码字** $\mathbf{e} _ {k^{\ast}}$ **的更新**：码字只受 $\mathcal{L} _ {\text{codebook}}$ 驱动，梯度为：
 
 $$
-\nabla_{\mathbf{e}_{k^*}} \mathcal{L}_{\text{codebook}} = 2(\mathbf{e}_{k^*} - \mathbf{z}_e) = 2 \times (1.00 - 1.20,\; 0.40 - 0.80) = (-0.40,\; -0.80)
+\nabla_{\mathbf{e}_{k^\ast }} \mathcal{L}_{\text{codebook}} = 2(\mathbf{e}_{k^\ast } - \mathbf{z}_e) = 2 \times (1.00 - 1.20,\; 0.40 - 0.80) = (-0.40,\; -0.80)
 $$
 
   更新一步后新码字坐标为：
 
 $$
-\mathbf{e}_{k^*}^{\text{new}} = (1.00,\; 0.40) - 0.10 \times (-0.40,\; -0.80) = (1.04,\; 0.48)
+\mathbf{e}_{k^\ast }^{\text{new}} = (1.00,\; 0.40) - 0.10 \times (-0.40,\; -0.80) = (1.04,\; 0.48)
 $$
 
   清晰可见，码字从 $(1.00, 0.40)$ 朝着样本 $\mathbf{z} _ e = (1.20, 0.80)$ 稳稳迈进了一步！
 - **手算编码器输出** $\mathbf{z} _ e$ **收到的总梯度**： $\mathbf{z} _ e$ 同时汇总来自 `STE` 直通的重构梯度与来自承诺损失的牵引梯度：
 
 $$
-\nabla_{\mathbf{z}_e} \mathcal{L} = \nabla_{\mathbf{z}_q} \mathcal{L}_{\text{recon}} + 2\beta(\mathbf{z}_e - \mathbf{e}_{k^*}) = (-0.30,\; 0.10) + 0.50 \times (0.20,\; 0.40) = (-0.20,\; 0.30)
+\nabla_{\mathbf{z}_e} \mathcal{L} = \nabla_{\mathbf{z}_q} \mathcal{L}_{\text{recon}} + 2\beta(\mathbf{z}_e - \mathbf{e}_{k^\ast }) = (-0.30,\; 0.10) + 0.50 \times (0.20,\; 0.40) = (-0.20,\; 0.30)
 $$
 
   第一项 $(-0.30, 0.10)$ 指导编码器往还原商品特征更准的方向走，第二项 $(+0.10, +0.20)$ 则像一根橡皮筋轻轻拉住 $\mathbf{z} _ e$ 别跑离码字 $(1.00, 0.40)$ 太远。两者合力回传给编码器权重 $\theta$ ，整个离散自编码闭环得以丝滑收敛！
