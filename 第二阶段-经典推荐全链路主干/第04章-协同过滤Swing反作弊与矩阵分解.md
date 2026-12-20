@@ -23,27 +23,22 @@ flowchart LR
 
 
 <p align="center">
-  <img src="../assets/papers/usercf_illustration.png" alt="图 4-1a：基于用户的协同过滤（UserCF：找相似兴趣邻居推荐其看过的物品）直观图解" width="78%"/>
+  <img src="../assets/illustrations/usercf_vs_itemcf.jpg" alt="图 4-1a：基于用户的协同过滤（UserCF）与基于物品的协同过滤（ItemCF）双范式对比插图" width="88%"/>
 </p>
-<p align="center"><sub>图 4-1a：基于用户的协同过滤（UserCF：找相似兴趣邻居推荐其看过的物品）直观图解</sub></p>
-
-<p align="center">
-  <img src="../assets/papers/itemcf_illustration.png" alt="图 4-1b：基于物品的协同过滤（ItemCF：基于历史群体共现构建物品相似度表）直观图解" width="78%"/>
-</p>
-<p align="center"><sub>图 4-1b：基于物品的协同过滤（ItemCF：基于历史群体共现构建物品相似度表）直观图解</sub></p>
+<p align="center"><sub>图 4-1a：基于用户的协同过滤（UserCF：找相似品味邻居推荐新物品）与基于物品的协同过滤（ItemCF：基于群体共现矩阵做关联推荐）对比图解</sub></p>
 
 ### 4.1.1 朴素起点与核心直觉
 
 早期互联网平台面临的首要难题是内容理解成本高昂：电影的叙事风格、服饰的版型质感很难用几个人工标签概括。**协同过滤**（`CF`）绕开了对物品内容本身的解析，纯粹依靠全网用户群体的历史行为重合规律来筛选信息。
 
-设全量用户集合为 $\mathcal{U}$，全量物品集合为 $\mathcal{I}$。对任意用户 $u \in \mathcal{U}$，记其历史正向交互（点击、完播、收藏、购买）过的物品集合为 $I_u$；对称地，对任意物品 $i \in \mathcal{I}$，记交互过它的用户集合为 $U_i$。由此自然分化出两条对称路线：
+设全量用户集合为 $\mathcal{U}$ ，全量物品集合为 $\mathcal{I}$ 。对任意用户 $u \in \mathcal{U}$ ，记其历史正向交互（点击、完播、收藏、购买）过的物品集合为 $I_u$ ；对称地，对任意物品 $i \in \mathcal{I}$ ，记交互过它的用户集合为 $U_i$ 。由此自然分化出两条对称路线：
 
 1. **基于用户的协同过滤（`UserCF`）**：核心直觉是历史品味相近的人，未来兴趣也趋同。先在全网找出与目标用户 $u$ 历史交互高度重合的 $K$ 个近邻用户，再把这群邻居交互过、而用户 $u$ 尚未接触的物品按邻居相似度加权推荐给他。
 2. **基于物品的协同过滤（`ItemCF`）**：核心直觉是总被同一批人先后消费的物品，内在属性高度关联。离线提前统计物品间的共现规律（如买过《三体 1》的人常买《三体 2》），构建物品对物品（`I2I`）的相似倒排表；线上根据用户 $u$ 最近交互的种子物品查表召回相似候选。
 
 ### 4.1.2 数学公式、物理含义与倒排加速
 
-在点击或购买为主的隐式反馈场景（交互指示值 $r_{u,i} = 1$）中，工业界最常用的是**余弦相似度**。
+在点击或购买为主的隐式反馈场景（交互指示值 $r_{u,i} = 1$ ）中，工业界最常用的是**余弦相似度**。
 
 #### 1. UserCF 相似度与打分公式
 
@@ -53,7 +48,7 @@ $$
 w_{uv} = \frac{|I_u \cap I_v|}{\sqrt{|I_u| \cdot |I_v|}}
 $$
 
-其中分子 $|I_u \cap I_v|$ 是两人共同交互过的物品数；分母 $\sqrt{|I_u| \cdot |I_v|}$ 是两人各自交互总数的几何平均（即二值向量的 $L_2$ 模长之积），用于消除用户活跃度差异，防止重度活跃用户仅凭点击基数大就成为所有人的近邻。取用户 $u$ 最相似的前 $K$ 个近邻组成集合 $\mathcal{S}(u, K)$，对未交互候选物品 $j \notin I_u$ 的预测兴趣分为：
+其中分子 $|I_u \cap I_v|$ 是两人共同交互过的物品数；分母 $\sqrt{|I_u| \cdot |I_v|}$ 是两人各自交互总数的几何平均（即二值向量的 $L_2$ 模长之积），用于消除用户活跃度差异，防止重度活跃用户仅凭点击基数大就成为所有人的近邻。取用户 $u$ 最相似的前 $K$ 个近邻组成集合 $\mathcal{S}(u, K)$ ，对未交互候选物品 $j \notin I_u$ 的预测兴趣分为：
 
 $$
 \hat{r}_{u, j}^{\text{UserCF}} = \sum_{v \in \mathcal{S}(u, K) \cap U_j} w_{uv} \cdot r_{v, j}
@@ -69,9 +64,9 @@ $$
 w_{ij} = \frac{|U_i \cap U_j|}{\sqrt{|U_i| \cdot |U_j|}}
 $$
 
-分母 $\sqrt{|U_i| \cdot |U_j|}$ 至关重要：假如一本小众机器学习专著（共 100 人买）有 60 名买家顺手买过全网 1000 万人买过的日用抽纸，另有 40 名买家买过深度学习教材（共 90 人买）。若只看分子共现人数，抽纸（60）会压过深度学习教材（40）；除以分母归一化后，抽纸得分骤降至 $\frac{60}{\sqrt{100 \times 10^7}} \approx 0.0019$，而深度学习教材高达 $\frac{40}{\sqrt{100 \times 90}} \approx 0.4216$，有效剥离了爆款基数带来的偶然共现水分。
+分母 $\sqrt{|U_i| \cdot |U_j|}$ 至关重要：假如一本小众机器学习专著（共 100 人买）有 60 名买家顺手买过全网 1000 万人买过的日用抽纸，另有 40 名买家买过深度学习教材（共 90 人买）。若只看分子共现人数，抽纸（60）会压过深度学习教材（40）；除以分母归一化后，抽纸得分骤降至 $\frac{60}{\sqrt{100 \times 10^7}} \approx 0.0019$ ，而深度学习教材高达 $\frac{40}{\sqrt{100 \times 90}} \approx 0.4216$ ，有效剥离了爆款基数带来的偶然共现水分。
 
-线上服务时，取目标用户最近交互的种子物品集 $I_u^{\text{recent}}$（工程上称为 `Trigger` 列表），从 `I2I` 表中查出每个种子最相似的 Top-$K$ 候选并加权汇总：
+线上服务时，取目标用户最近交互的种子物品集 $I_u^{\text{recent}}$ （工程上称为 `Trigger` 列表），从 `I2I` 表中查出每个种子最相似的 Top- $K$ 候选并加权汇总：
 
 $$
 \hat{r}_{u, j}^{\text{ItemCF}} = \sum_{i \in I_u^{\text{recent}} \cap \mathcal{S}(j, K)} w_{ij} \cdot r_{u, i}
@@ -82,11 +77,11 @@ $$
 > [!NOTE]
 > **显式评分中心化与离线倒排加速**
 > 1. 若场景具备 $1 \sim 5$ 星显式评分，常改用**皮尔逊相关系数**，先减去用户均分 $\bar{r}_u$ 或物品均分 $\bar{r}_i$ 再算余弦，以消除不同用户打分宽严不一的偏差。
-> 2. 离线计算 $w_{ij}$ 时绝不能以 $\mathcal{O}(|\mathcal{I}|^2 \cdot |\mathcal{U}|)$ 暴力枚举所有物品对。工程上先按用户聚合出个人交互列表，仅对同一用户列表内的物品两两配对累加共现矩阵 $C[i][j]$。设总交互边数为 $R$、人均交互数为 $\bar{m}$，复杂度即降至 $\mathcal{O}(R \cdot \bar{m})$，天然跳过海量零共现物品对。
+> 2. 离线计算 $w_{ij}$ 时绝不能以 $\mathcal{O}(|\mathcal{I}|^2 \cdot |\mathcal{U}|)$ 暴力枚举所有物品对。工程上先按用户聚合出个人交互列表，仅对同一用户列表内的物品两两配对累加共现矩阵 $C[i][j]$ 。设总交互边数为 $R$ 、人均交互数为 $\bar{m}$ ，复杂度即降至 $\mathcal{O}(R \cdot \bar{m})$ ，天然跳过海量零共现物品对。
 
 ### 4.1.3 手算算例：迷你日志算透 ItemCF 与 UserCF
 
-设 4 名用户对 4 件运动商品（$A$ 球拍、$B$ 羽毛球、$C$ 手胶、$D$ 篮球）的购买记录如下（交互权重 $r=1$），目标是为**用户丙**推荐未购商品：
+设 4 名用户对 4 件运动商品（ $A$ 球拍、 $B$ 羽毛球、 $C$ 手胶、 $D$ 篮球）的购买记录如下（交互权重 $r=1$ ），目标是为**用户丙**推荐未购商品：
 
 | 用户 | 历史购买集合 $I_u$ | 数量 $\lvert I_u \rvert$ |
 | :--- | :--- | :---: |
@@ -96,19 +91,19 @@ $$
 | **丁** | $\{B, D\}$ | 2 |
 
 1. **`ItemCF` 手算**：
-   - 物品受众规模：$U_A=\{\text{甲,乙,丙}\}(3)$，$U_B=\{\text{甲,乙,丁}\}(3)$，$U_C=\{\text{甲,丙}\}(2)$，$U_D=\{\text{乙,丁}\}(2)$。
-   - 两两物品余弦相似度：$w_{AB} = \frac{2}{\sqrt{3 \times 3}} \approx 0.667$；$w_{AC} = \frac{2}{\sqrt{3 \times 2}} \approx 0.816$；$w_{AD} = \frac{1}{\sqrt{3 \times 2}} \approx 0.408$；$w_{BC} = \frac{1}{\sqrt{3 \times 2}} \approx 0.408$；$w_{BD} = \frac{2}{\sqrt{3 \times 2}} \approx 0.816$；$w_{CD} = 0$。
-   - 用户丙已购 $\{A, C\}$，对未购候选 $\{B, D\}$ 汇总打分：
-     $\hat{r}_{\text{丙}, B}^{\text{ItemCF}} = w_{AB} + w_{CB} \approx 0.667 + 0.408 = \mathbf{1.075}$；$\hat{r}_{\text{丙}, D}^{\text{ItemCF}} = w_{AD} + w_{CD} \approx 0.408 + 0 = \mathbf{0.408}$。故优先向丙推荐 $B$ **（羽毛球）**。
+   - 物品受众规模： $U_A=\{\text{甲,乙,丙}\}(3)$ ， $U_B=\{\text{甲,乙,丁}\}(3)$ ， $U_C=\{\text{甲,丙}\}(2)$ ， $U_D=\{\text{乙,丁}\}(2)$ 。
+   - 两两物品余弦相似度： $w_{AB} = \frac{2}{\sqrt{3 \times 3}} \approx 0.667$ ； $w_{AC} = \frac{2}{\sqrt{3 \times 2}} \approx 0.816$ ； $w_{AD} = \frac{1}{\sqrt{3 \times 2}} \approx 0.408$ ； $w_{BC} = \frac{1}{\sqrt{3 \times 2}} \approx 0.408$ ； $w_{BD} = \frac{2}{\sqrt{3 \times 2}} \approx 0.816$ ； $w_{CD} = 0$ 。
+   - 用户丙已购 $\{A, C\}$ ，对未购候选 $\{B, D\}$ 汇总打分：
+     $\hat{r}_{\text{丙}, B}^{\text{ItemCF}} = w_{AB} + w_{CB} \approx 0.667 + 0.408 = \mathbf{1.075}$ ； $\hat{r}_{\text{丙}, D}^{\text{ItemCF}} = w_{AD} + w_{CD} \approx 0.408 + 0 = \mathbf{0.408}$ 。故优先向丙推荐 $B$ **（羽毛球）**。
 2. **`UserCF` 对照**：
-   - 丙与其余用户相似度：$w_{\text{丙,甲}} = \frac{2}{\sqrt{2 \times 3}} \approx 0.816$，$w_{\text{丙,乙}} = \frac{1}{\sqrt{2 \times 3}} \approx 0.408$，$w_{\text{丙,丁}} = 0$。
-   - 候选打分：$\hat{r}_{\text{丙}, B}^{\text{UserCF}} = 0.816 + 0.408 = \mathbf{1.224}$，$\hat{r}_{\text{丙}, D}^{\text{UserCF}} = \mathbf{0.408}$，同样首选 $B$。小数据上两者结果一致，但在亿级工业流量下工程特性差异悬殊。
+   - 丙与其余用户相似度： $w_{\text{丙,甲}} = \frac{2}{\sqrt{2 \times 3}} \approx 0.816$ ， $w_{\text{丙,乙}} = \frac{1}{\sqrt{2 \times 3}} \approx 0.408$ ， $w_{\text{丙,丁}} = 0$ 。
+   - 候选打分： $\hat{r}_{\text{丙}, B}^{\text{UserCF}} = 0.816 + 0.408 = \mathbf{1.224}$ ， $\hat{r}_{\text{丙}, D}^{\text{UserCF}} = \mathbf{0.408}$ ，同样首选 $B$ 。小数据上两者结果一致，但在亿级工业流量下工程特性差异悬殊。
 
 ### 4.1.4 五大维度对比：为何电商短视频主力用 ItemCF 而新闻热榜常用 UserCF？
 
 | 对比维度 | `ItemCF`（电商、长短视频、音乐图书主力） | `UserCF`（突发新闻、实时社区热榜适用） |
 | :--- | :--- | :--- |
-| **1. 用户/物品量级比** | 电商核心动销商品池（百万至千万级）远小于数亿用户量；即便视频库庞大，也可按有效周期截断并仅存 Top-100 近邻，存储可控 | 国民级平台用户达 $10^8 \sim 10^9$，维护亿级用户两两近邻矩阵的内存与分布式洗牌代价极高 |
+| **1. 用户/物品量级比** | 电商核心动销商品池（百万至千万级）远小于数亿用户量；即便视频库庞大，也可按有效周期截断并仅存 Top-100 近邻，存储可控 | 国民级平台用户达 $10^8 \sim 10^9$ ，维护亿级用户两两近邻矩阵的内存与分布式洗牌代价极高 |
 | **2. 矩阵更新频率** | **低频稳固**：物品间客观关联恒定（球拍配羽毛球不随日期突变），离线天级（T+1）更新一次 `I2I` 表即可稳定服务 | **高频易变**：用户兴趣随场景剧烈漂移，离线算出的相似邻居半天后可能已不在同一兴趣频道 |
 | **3. 线上实时响应速度** | **毫秒级反馈**：采用 `实时 Trigger + 离线静态 I2I 表`，刚点完球拍 0.1 秒后下次刷新查 Redis 即可推出羽毛球 | **实时反馈滞后**：用户产生新点击后，10 毫秒预算内根本无法重算其与数亿用户的相似度以刷新邻居 |
 | **4. 推荐可解释性** | **直观具象**：天然支持“因你买过咖啡机，推荐意式咖啡豆”，显著提升转化信任感 | **抽象模糊**：只能归因为相似陌生人也看过，用户体感弱 |
@@ -122,7 +117,7 @@ $$
 1. **活跃用户刷屏污染**：职业代购号、企业集中采购号或爬虫脚本单账号交互数千件跨品类商品。一个买过 2000 件商品的账号会向共现表一次性倾倒 $\binom{2000}{2} \approx 200$ 万对随机虚假共现边，严重污染冷门物品关系。
 2. **热门黑洞（哈利波特效应）**：国民爆款商品或热门视频的受众基数 $|U_j|$ 极大，几乎与任何冷门商品都有大量重叠买家。标准余弦分母中的 $|U_j|^{0.5}$ 惩罚过轻，导致所有冷门物品算出的相似榜首全被全站大热门垄断。
 
-工业界通过三项改良予以根治：一是在分子引入**用户活跃度对数惩罚（`IUF`）** $\frac{1}{\ln(1 + |I_u|)}$，压低杂食大户的投票权重（并对超限异常号直接硬截断剔除）；二是在分母采用**不对称流行度归一化** $|U_i|^{1-\beta}|U_j|^\beta$，取 $\beta \in (0.5, 0.8]$ 专门加大对热门候选物品 $j$ 的幂次打压；三是对每个种子物品 $i$ 的相似列表做**行内最大值归一化**以对齐不同类目的相似度量纲：
+工业界通过三项改良予以根治：一是在分子引入**用户活跃度对数惩罚（`IUF`）** $\frac{1}{\ln(1 + |I_u|)}$ ，压低杂食大户的投票权重（并对超限异常号直接硬截断剔除）；二是在分母采用**不对称流行度归一化** $|U_i|^{1-\beta}|U_j|^\beta$ ，取 $\beta \in (0.5, 0.8]$ 专门加大对热门候选物品 $j$ 的幂次打压；三是对每个种子物品 $i$ 的相似列表做**行内最大值归一化**以对齐不同类目的相似度量纲：
 
 $$
 w_{ij}^{\text{IUF}} = \frac{\sum_{u \in U_i \cap U_j} \frac{1}{\ln(1 + |I_u|)}}{|U_i|^{1 - \beta} \cdot |U_j|^{\beta}}, \qquad \tilde{w}_{ij} = \frac{w_{ij}^{\text{IUF}}}{\max_{k \neq i} w_{ik}^{\text{IUF}}}
@@ -132,14 +127,6 @@ $$
 
 ## 4.2 阿里 Swing 算法：用二部图结构天然免疫刷单与同质小圈子
 
-
-<p align="center">
-  <img src="../assets/papers/swing_illustration.png" alt="图 4-2a：阿里 Swing 算法二部图「秋千」子结构与共同购买交集惩罚示意原图" width="80%"/>
-</p>
-<p align="center"><sub>图 4-2a：阿里 Swing 算法二部图「秋千」子结构与共同购买交集惩罚示意原图</sub></p>
-
-> [!TIP]
-> **看图导读**：观察连接物品 i 与 j 的多对共同交互用户：若一对用户之间还共同连接了大量其他商品，则他们构成的秋千权重被分母大幅稀释；反之仅在 (i, j) 产生独立交汇的用户对贡献最高置信度。
 
 ### 4.2.1 前代痛点：为什么传统共现与 IUF 挡不住黑产团伙与羊毛党？
 
@@ -156,13 +143,13 @@ $$
 <p align="center"><img src="../assets/stage2/ch04-swing-bipartite.svg" alt="阿里 Swing 二部图反作弊与秋千结构降权机制对比" width="92%"/></p>
 <p align="center"><sub>图 4-1：阿里 Swing 二部图秋千降权机制 —— 左侧同质刷单用户共购 8 件商品使分母膨胀、权重重度衰减；右侧背景迥异的独立用户仅在 (i, j) 交汇，获得 3 倍高置信度权重</sub></p>
 
-如图 4-1 所示，`Swing` 的核心洞察在于检验每一架秋千背后两个用户的**历史总交集** $|I_u \cap I_v|$：
+如图 4-1 所示，`Swing` 的核心洞察在于检验每一架秋千背后两个用户的**历史总交集** $|I_u \cap I_v|$ ：
 - 若用户对 $(u_1, u_2)$ 平时共同交互了 8 件商品（左图重叠了 8 架秋千），说明两人属于刷单团伙或高度同质小圈子，他们同时买下 $(i, j)$ 缺乏特异性，投票权重必须重度衰减；
-- 若数码极客 $u_3$ 与露营爱好者 $u_4$ 平时购买记录毫无交集，唯独在物品 $(i, j)$ 上产生唯一交汇（右图 $|I_{u_3} \cap I_{u_4}| = 2$），两个独立信息源不约而同指向 $(i, j)$，证明两件物品存在硬核真实关联，应赋予高置信权重。
+- 若数码极客 $u_3$ 与露营爱好者 $u_4$ 平时购买记录毫无交集，唯独在物品 $(i, j)$ 上产生唯一交汇（右图 $|I_{u_3} \cap I_{u_4}| = 2$ ），两个独立信息源不约而同指向 $(i, j)$ ，证明两件物品存在硬核真实关联，应赋予高置信权重。
 
 ### 4.2.3 Swing 完整公式与 3 用户手算对比
 
-叠加分母平滑常数 $\alpha > 0$（常取 $\alpha = 1$）与单用户活跃度防抖权重 $w_u = \frac{1}{\sqrt{|I_u|}}$，工业级 `Swing` 公式为：
+叠加分母平滑常数 $\alpha > 0$ （常取 $\alpha = 1$ ）与单用户活跃度防抖权重 $w_u = \frac{1}{\sqrt{|I_u|}}$ ，工业级 `Swing` 公式为：
 
 $$
 s_{\text{Swing}}(i, j) = \sum_{u \in U_i \cap U_j} \sum_{{v \in U_i \cap U_j ,\;  v \neq u}} w_u \cdot w_v \cdot \frac{1}{\alpha + |I_u \cap I_v|}, \qquad w_u = \frac{1}{\sqrt{|I_u|}}
@@ -177,16 +164,16 @@ $$
 #### 手算对比：3 名用户记录看清 ItemCF 与 Swing 差距
 
 设 3 名买家的购买清单为：
-- 水军号 $A$：$\{i, j, k_1, k_2, k_3\}$（$|I_A| = 5$）；
-- 水军号 $B$：$\{i, j, k_1, k_2, k_3\}$（$|I_B| = 5$，与 $A$ 完全捆绑）；
-- 独立买家 $C$：$\{i, j\}$（$|I_C| = 2$，与 $A, B$ 无其他交集；陪刷品 $k_1 \sim k_3$ 无其他人买）。
+- 水军号 $A$ ： $\{i, j, k_1, k_2, k_3\}$ （ $|I_A| = 5$ ）；
+- 水军号 $B$ ： $\{i, j, k_1, k_2, k_3\}$ （ $|I_B| = 5$ ，与 $A$ 完全捆绑）；
+- 独立买家 $C$ ： $\{i, j\}$ （ $|I_C| = 2$ ，与 $A, B$ 无其他交集；陪刷品 $k_1 \sim k_3$ 无其他人买）。
 
 对比种子物品 $i$ 与**真搭档** $j$ 及**陪刷品** $k_1$ 的关联分：
-1. **普通 `ItemCF`**：$|U_i|=3, |U_j|=3, |U_{k_1}|=2$。
-   $w_{\text{ItemCF}}(i, j) = \frac{3}{\sqrt{3 \times 3}} = \mathbf{1.000}$，而陪刷品 $w_{\text{ItemCF}}(i, k_1) = \frac{2}{\sqrt{3 \times 2}} \approx \mathbf{0.816}$，真假分值仅差 1.23 倍，陪刷品极易混入前排。
-2. **阿里 `Swing`**（取 $\alpha = 1$，按无序对 $u < v$ 累加）：
-   - **基础版（暂取** $w_u = 1$ ）：$(i, k_1)$ 仅有共同用户对 $(A, B)$，交集 $|I_A \cap I_B| = 5$，得 $s(i, k_1) = \frac{1}{1+5} = \frac{1}{6} \approx \mathbf{0.167}$；$(i, j)$ 拥有 $(A,B), (A,C), (B,C)$ 三对共同用户，交集分别为 $5, 2, 2$，得 $s(i, j) = \frac{1}{1+5} + \frac{1}{1+2} + \frac{1}{1+2} = \frac{5}{6} \approx \mathbf{0.833}$，信噪比瞬间拉大到 **5.0 倍**！
-   - **完整加权版（代入** $w_A=w_B=\frac{1}{\sqrt{5}}, w_C=\frac{1}{\sqrt{2}}$ ）：$s_{\text{Swing}}(i, k_1) = \frac{1}{5} \times \frac{1}{6} \approx \mathbf{0.033}$；$s_{\text{Swing}}(i, j) = \frac{1}{30} + 2 \times \frac{1}{\sqrt{10}} \times \frac{1}{3} \approx \mathbf{0.244}$，信噪比进一步扩大至 **7.4 倍**。
+1. **普通 `ItemCF`**： $|U_i|=3, |U_j|=3, |U_{k_1}|=2$ 。
+   $w_{\text{ItemCF}}(i, j) = \frac{3}{\sqrt{3 \times 3}} = \mathbf{1.000}$ ，而陪刷品 $w_{\text{ItemCF}}(i, k_1) = \frac{2}{\sqrt{3 \times 2}} \approx \mathbf{0.816}$ ，真假分值仅差 1.23 倍，陪刷品极易混入前排。
+2. **阿里 `Swing`**（取 $\alpha = 1$ ，按无序对 $u < v$ 累加）：
+   - **基础版（暂取** $w_u = 1$ ）： $(i, k_1)$ 仅有共同用户对 $(A, B)$ ，交集 $|I_A \cap I_B| = 5$ ，得 $s(i, k_1) = \frac{1}{1+5} = \frac{1}{6} \approx \mathbf{0.167}$ ； $(i, j)$ 拥有 $(A,B), (A,C), (B,C)$ 三对共同用户，交集分别为 $5, 2, 2$ ，得 $s(i, j) = \frac{1}{1+5} + \frac{1}{1+2} + \frac{1}{1+2} = \frac{5}{6} \approx \mathbf{0.833}$ ，信噪比瞬间拉大到 **5.0 倍**！
+   - **完整加权版（代入** $w_A=w_B=\frac{1}{\sqrt{5}}, w_C=\frac{1}{\sqrt{2}}$ ）： $s_{\text{Swing}}(i, k_1) = \frac{1}{5} \times \frac{1}{6} \approx \mathbf{0.033}$ ； $s_{\text{Swing}}(i, j) = \frac{1}{30} + 2 \times \frac{1}{\sqrt{10}} \times \frac{1}{3} \approx \mathbf{0.244}$ ，信噪比进一步扩大至 **7.4 倍**。
 
 ### 4.2.4 阿里 Surprise 算法：从替代品走向跨类目互补品
 
@@ -199,14 +186,14 @@ flowchart TD
     S2 --> S4
 ```
 
-1. **类目异质筛选**：统计订单中先买类目 $c_i$ 后买类目 $c_j$ 的条件概率 $\theta_{c_i, c_j} = \frac{N(c_i \to c_j)}{N(c_j)}$，降序排列后在相邻概率降幅最大的拐点（最大相对落点）自适应截断（如手机仅保留壳、膜、线前 3 个类目，T 恤可保留裤、鞋、帽等前 8 个类目）。
-2. **购买先后顺序与时间衰减**：仅当 $j$ 属于 $i$ 的互补类目且**购买时间严格满足** $t_{uj} > t_{ui}$（先买主机后买配件，禁止反向推荐）时计入分子，并对时间间隔施加倒数衰减（或指数衰减 $e^{-\gamma(t_{uj} - t_{ui})}$）：
+1. **类目异质筛选**：统计订单中先买类目 $c_i$ 后买类目 $c_j$ 的条件概率 $\theta_{c_i, c_j} = \frac{N(c_i \to c_j)}{N(c_j)}$ ，降序排列后在相邻概率降幅最大的拐点（最大相对落点）自适应截断（如手机仅保留壳、膜、线前 3 个类目，T 恤可保留裤、鞋、帽等前 8 个类目）。
+2. **购买先后顺序与时间衰减**：仅当 $j$ 属于 $i$ 的互补类目且**购买时间严格满足** $t_{uj} > t_{ui}$ （先买主机后买配件，禁止反向推荐）时计入分子，并对时间间隔施加倒数衰减（或指数衰减 $e^{-\gamma(t_{uj} - t_{ui})}$ ）：
 
 $$
 s_1(i, j) = \frac{\sum_{u \in U_i \cap U_j,\; t_{uj} > t_{ui}} \frac{1}{1 + |t_{ui} - t_{uj}|}}{|U_i| \cdot |U_j|}
 $$
 
-3. **图聚类克服单品稀疏**：在 `Swing` 相似图上运行高速**标签传播聚类（`LPA`）**，十余分钟即可将数十亿商品聚合成同款簇 $L(i)$，计算簇间互补分 $s_2(i,j) = s_1\big(L(i), L(j)\big)$ 并与单品分加权融合 $s(i,j) = \omega s_1(i,j) + (1-\omega) s_2(i,j)$。
+3. **图聚类克服单品稀疏**：在 `Swing` 相似图上运行高速**标签传播聚类（`LPA`）**，十余分钟即可将数十亿商品聚合成同款簇 $L(i)$ ，计算簇间互补分 $s_2(i,j) = s_1\big(L(i), L(j)\big)$ 并与单品分加权融合 $s(i,j) = \omega s_1(i,j) + (1-\omega) s_2(i,j)$ 。
 
 > [!WARNING]
 > **Swing 离线分布式倾斜与用户截断**
@@ -217,23 +204,18 @@ $$
 ## 4.3 矩阵分解（FunkSVD / BiasSVD）：跨越零共现鸿沟的隐向量泛化
 
 
-<p align="center">
-  <img src="../assets/papers/mf_illustration.png" alt="图 4-3a：矩阵分解（Matrix Factorization）将稀疏交互矩阵低秩分解为用户隐向量与物品隐向量内积示意图" width="82%"/>
-</p>
-<p align="center"><sub>图 4-3a：矩阵分解（Matrix Factorization）将稀疏交互矩阵低秩分解为用户隐向量与物品隐向量内积示意图</sub></p>
-
 ### 4.3.1 前代痛点：零共现死角
 
-无论是 `ItemCF` 还是 `Swing`，都依赖显式邻域共现统计：只要两件长尾商品从未被同一个人同时点过（$|U_i \cap U_j| = 0$），它们的相似度就永远是 0。在稀疏度超过 99.99% 的亿级交互矩阵中，买过《三体精装版》的人几乎不会再买《三体平装版》，大量品味高度契合的长尾内容因缺乏直接一跳共现而彻底失联。
+无论是 `ItemCF` 还是 `Swing`，都依赖显式邻域共现统计：只要两件长尾商品从未被同一个人同时点过（ $|U_i \cap U_j| = 0$ ），它们的相似度就永远是 0。在稀疏度超过 99.99% 的亿级交互矩阵中，买过《三体精装版》的人几乎不会再买《三体平装版》，大量品味高度契合的长尾内容因缺乏直接一跳共现而彻底失联。
 
 ### 4.3.2 低秩隐空间投影与传统 SVD 的禁区
 
-2006 年 Netflix 大赛中崭露头角的 **`FunkSVD`** 提出了**低秩矩阵分解**思想：支配海量交互的底层品味因子其实只有 $d$ 个潜在维度（通常 $d = 32 \sim 128 \ll m, n$，如科幻硬核度、喜剧轻松度等）。为每个用户 $u$ 学习稠密隐向量 $\mathbf{p}_u \in \mathbb{R}^d$，为每个物品 $i$ 学习稠密隐向量 $\mathbf{q}_i \in \mathbb{R}^d$，直接用内积 $\hat{r}_{ui} = \mathbf{p}_u^\top \mathbf{q}_i$ 预测匹配强度。
+2006 年 Netflix 大赛中崭露头角的 **`FunkSVD`** 提出了**低秩矩阵分解**思想：支配海量交互的底层品味因子其实只有 $d$ 个潜在维度（通常 $d = 32 \sim 128 \ll m, n$ ，如科幻硬核度、喜剧轻松度等）。为每个用户 $u$ 学习稠密隐向量 $\mathbf{p}_u \in \mathbb{R}^d$ ，为每个物品 $i$ 学习稠密隐向量 $\mathbf{q}_i \in \mathbb{R}^d$ ，直接用内积 $\hat{r}_{ui} = \mathbf{p}_u^\top \mathbf{q}_i$ 预测匹配强度。
 
 <p align="center"><img src="../assets/stage2/ch04-mf-bpr-space.svg" alt="矩阵分解低秩隐空间泛化与 BPR 成对排序梯度直觉" width="92%"/></p>
 <p align="center"><sub>图 4-2：左：低秩矩阵分解将稀疏交互表映射为稠密矩阵 P 与 Q，借桥梁物品跨越零共现死角；右：BPR 成对损失在隐空间中自适应拉近正样本、推远负样本</sub></p>
 
-如图 4-2 左侧所示，即便物品 $i_1$ 与 $i_2$ 从未共现，只要点击 $i_1$ 的用户群 $\{u_1, u_3\}$ 与点击 $i_2$ 的用户群 $\{u_2, u_4\}$ 都高频点击过桥梁物品 $\{i_3, i_4\}$，梯度优化就会将 $\mathbf{q}_{i_1}$ 与 $\mathbf{q}_{i_2}$ 牵引至相近的隐空间坐标，使内积 $\mathbf{p}_{u_1}^\top \mathbf{q}_{i_2} = 0.70$ 成功泛化召回。
+如图 4-2 左侧所示，即便物品 $i_1$ 与 $i_2$ 从未共现，只要点击 $i_1$ 的用户群 $\{u_1, u_3\}$ 与点击 $i_2$ 的用户群 $\{u_2, u_4\}$ 都高频点击过桥梁物品 $\{i_3, i_4\}$ ，梯度优化就会将 $\mathbf{q}_{i_1}$ 与 $\mathbf{q}_{i_2}$ 牵引至相近的隐空间坐标，使内积 $\mathbf{p}_{u_1}^\top \mathbf{q}_{i_2} = 0.70$ 成功泛化召回。
 
 > [!IMPORTANT]
 > **为什么绝不能把空白格填 0 后直接调用线性代数传统 SVD？**
@@ -242,7 +224,7 @@ $$
 
 ### 4.3.3 BiasSVD 公式、单步 SGD 推导与手算算例
 
-真实评分混杂着大量与个性化无关的固有基线偏差（苛刻用户打分普遍偏低、高口碑神作普遍偏高）。Koren 提出的 **`BiasSVD`** 显式剥离出全局均值 $\mu$、用户宽严偏置 $b_u$ 与物品热度口碑偏置 $b_i$，让内积 $\mathbf{p}_u^\top \mathbf{q}_i$ 专注于拟合纯粹的个性化残差：
+真实评分混杂着大量与个性化无关的固有基线偏差（苛刻用户打分普遍偏低、高口碑神作普遍偏高）。Koren 提出的 **`BiasSVD`** 显式剥离出全局均值 $\mu$ 、用户宽严偏置 $b_u$ 与物品热度口碑偏置 $b_i$ ，让内积 $\mathbf{p}_u^\top \mathbf{q}_i$ 专注于拟合纯粹的个性化残差：
 
 $$
 \hat{r}_{ui} = \mu + b_u + b_i + \mathbf{p}_u^\top \mathbf{q}_i
@@ -252,9 +234,9 @@ $$
 \mathcal{L}_{\text{BiasSVD}} = \frac{1}{2} \sum_{(u, i) \in \mathcal{K}} \left( r_{ui} - \mu - b_u - b_i - \mathbf{p}_u^\top \mathbf{q}_i \right)^2 + \frac{\lambda}{2} \sum_{(u, i) \in \mathcal{K}} \left( b_u^2 + b_i^2 + \|\mathbf{p}_u\|_2^2 + \|\mathbf{q}_i\|_2^2 \right)
 $$
 
-（若遇 0 交互新用户，此时 $b_u=0, \mathbf{p}_u=\mathbf{0}$，模型平滑退化为按物品口碑榜 $\mu + b_i$ 稳健兜底；若固定 $\mu=b_u=b_i=0$ 则退化为 `FunkSVD`）。
+（若遇 0 交互新用户，此时 $b_u=0, \mathbf{p}_u=\mathbf{0}$ ，模型平滑退化为按物品口碑榜 $\mu + b_i$ 稳健兜底；若固定 $\mu=b_u=b_i=0$ 则退化为 `FunkSVD`）。
 
-对单条观测样本 $(u, i) \in \mathcal{K}$，记预测残差 $e_{ui} = r_{ui} - \hat{r}_{ui}$，求偏导得 $\frac{\partial \ell_{ui}}{\partial b_u} = -e_{ui} + \lambda b_u$，$\frac{\partial \ell_{ui}}{\partial \mathbf{p}_u} = -e_{ui}\mathbf{q}_i + \lambda \mathbf{p}_u$（$b_i, \mathbf{q}_i$ 对称）。设学习率为 $\eta$，沿负梯度方向的单步随机梯度下降（`SGD`）同步更新规则为：
+对单条观测样本 $(u, i) \in \mathcal{K}$ ，记预测残差 $e_{ui} = r_{ui} - \hat{r}_{ui}$ ，求偏导得 $\frac{\partial \ell_{ui}}{\partial b_u} = -e_{ui} + \lambda b_u$ ， $\frac{\partial \ell_{ui}}{\partial \mathbf{p}_u} = -e_{ui}\mathbf{q}_i + \lambda \mathbf{p}_u$ （ $b_i, \mathbf{q}_i$ 对称）。设学习率为 $\eta$ ，沿负梯度方向的单步随机梯度下降（`SGD`）同步更新规则为：
 
 $$
 \begin{aligned}
@@ -265,11 +247,11 @@ $$
 
 #### 手算算例
 
-设 $d=2, \mu=3.0, \eta=0.1, \lambda=0.1$，当前 $b_u=-0.3, b_i=0.5, \mathbf{p}_u=[1.0, 0.4]^\top, \mathbf{q}_i=[0.5, 1.0]^\top$，真实打分 $r_{ui}=4.5$：
-1. 当前预测分 $\hat{r}_{ui} = 3.0 - 0.3 + 0.5 + (1.0\times 0.5 + 0.4\times 1.0) = \mathbf{4.1}$，残差 $e_{ui} = 4.5 - 4.1 = \mathbf{0.4}$。
-2. 单步同步更新：$b_u^{\text{new}} = -0.3 + 0.1(0.4 + 0.03) = \mathbf{-0.257}$；$b_i^{\text{new}} = 0.5 + 0.1(0.4 - 0.05) = \mathbf{0.535}$；
-   $\mathbf{p}_u^{\text{new}} = [1.0, 0.4]^\top + 0.1([0.2, 0.4]^\top - [0.1, 0.04]^\top) = \mathbf{[1.010, 0.436]^\top}$；
-   $\mathbf{q}_i^{\text{new}} = [0.5, 1.0]^\top + 0.1([0.4, 0.16]^\top - [0.05, 0.1]^\top) = \mathbf{[0.535, 1.006]^\top}$。
+设 $d=2, \mu=3.0, \eta=0.1, \lambda=0.1$ ，当前 $b_u=-0.3, b_i=0.5, \mathbf{p}_u=[1.0, 0.4]^\top, \mathbf{q}_i=[0.5, 1.0]^\top$ ，真实打分 $r_{ui}=4.5$ ：
+1. 当前预测分 $\hat{r}_{ui} = 3.0 - 0.3 + 0.5 + (1.0\times 0.5 + 0.4\times 1.0) = \mathbf{4.1}$ ，残差 $e_{ui} = 4.5 - 4.1 = \mathbf{0.4}$ 。
+2. 单步同步更新： $b_u^{\text{new}} = -0.3 + 0.1(0.4 + 0.03) = \mathbf{-0.257}$ ； $b_i^{\text{new}} = 0.5 + 0.1(0.4 - 0.05) = \mathbf{0.535}$ ；
+   $\mathbf{p}_u^{\text{new}} = [1.0, 0.4]^\top + 0.1([0.2, 0.4]^\top - [0.1, 0.04]^\top) = \mathbf{[1.010, 0.436]^\top}$ ；
+   $\mathbf{q}_i^{\text{new}} = [0.5, 1.0]^\top + 0.1([0.4, 0.16]^\top - [0.05, 0.1]^\top) = \mathbf{[0.535, 1.006]^\top}$ 。
    更新后复算预测分升至 4.257，稳步向真实值 4.5 收敛。
 
 ### 4.3.4 显式评分回归在隐式反馈场景下的局限
@@ -282,7 +264,7 @@ $$
 
 ### 4.4.1 从最大化后验排序概率完整推导 BPR 损失
 
-2009 年 Rendle 等人提出的 **`BPR`**（贝叶斯个性化排序）放弃拟合绝对分值，转为构建单用户内部的成对相对偏序假设：对同一用户 $u$，其已交互正样本 $i \in I_u^+$ 的优先级应高于未交互负样本 $j \in \mathcal{I} \setminus I_u^+$（记为 $i >_u j$）。构造三元组训练集 $D_S = \{(u, i, j) \mid i \in I_u^+,\; j \in \mathcal{I} \setminus I_u^+\}$，设全部模型参数为 $\Theta$：
+2009 年 Rendle 等人提出的 **`BPR`**（贝叶斯个性化排序）放弃拟合绝对分值，转为构建单用户内部的成对相对偏序假设：对同一用户 $u$ ，其已交互正样本 $i \in I_u^+$ 的优先级应高于未交互负样本 $j \in \mathcal{I} \setminus I_u^+$ （记为 $i >_u j$ ）。构造三元组训练集 $D_S = \{(u, i, j) \mid i \in I_u^+,\; j \in \mathcal{I} \setminus I_u^+\}$ ，设全部模型参数为 $\Theta$ ：
 
 1. **贝叶斯后验目标**：最大化给定观测偏序结构 $>_u$ 下的参数后验概率：
 
@@ -290,13 +272,13 @@ $$
 P(\Theta \mid >_u) = \frac{P(>_u \mid \Theta)\, P(\Theta)}{P(>_u)} \propto P(>_u \mid \Theta)\, P(\Theta)
 $$
 
-2. **独立性展开与 Sigmoid 胜出概率**：假设各用户及单用户内各样本对判断条件独立，记模型对正负样本的打分差为 $\hat{x}_{uij} = \hat{x}_{ui} - \hat{x}_{uj}$（矩阵分解下 $\hat{x}_{ui} = \mathbf{p}_u^\top \mathbf{q}_i$，同一用户作差时全局均值 $\mu$ 与用户偏置 $b_u$ 自动抵消），用 Sigmoid 函数 $\sigma(z) = \frac{1}{1+e^{-z}}$ 建模正样本胜出概率：
+2. **独立性展开与 Sigmoid 胜出概率**：假设各用户及单用户内各样本对判断条件独立，记模型对正负样本的打分差为 $\hat{x}_{uij} = \hat{x}_{ui} - \hat{x}_{uj}$ （矩阵分解下 $\hat{x}_{ui} = \mathbf{p}_u^\top \mathbf{q}_i$ ，同一用户作差时全局均值 $\mu$ 与用户偏置 $b_u$ 自动抵消），用 Sigmoid 函数 $\sigma(z) = \frac{1}{1+e^{-z}}$ 建模正样本胜出概率：
 
 $$
 \prod_{u \in \mathcal{U}} P(>_u \mid \Theta) = \prod_{(u, i, j) \in D_S} P(i >_u j \mid \Theta) = \prod_{(u, i, j) \in D_S} \sigma(\hat{x}_{ui} - \hat{x}_{uj})
 $$
 
-3. **高斯先验与负对数似然**：设参数服从零均值高斯先验 $P(\Theta) = \mathcal{N}(\mathbf{0}, \frac{1}{2\lambda}\mathbf{I})$，即 $\ln P(\Theta) = -\lambda \|\Theta\|_2^2 + C$。对后验乘积取负自然对数，即得经典的 **`BPR` 损失函数**：
+3. **高斯先验与负对数似然**：设参数服从零均值高斯先验 $P(\Theta) = \mathcal{N}(\mathbf{0}, \frac{1}{2\lambda}\mathbf{I})$ ，即 $\ln P(\Theta) = -\lambda \|\Theta\|_2^2 + C$ 。对后验乘积取负自然对数，即得经典的 **`BPR` 损失函数**：
 
 $$
 \mathcal{L}_{\text{BPR}} = -\sum_{(u, i, j) \in D_S} \ln \sigma(\hat{x}_{ui} - \hat{x}_{uj}) + \lambda \|\Theta\|_2^2 = \sum_{(u, i, j) \in D_S} \ln\left(1 + e^{-(\hat{x}_{ui} - \hat{x}_{uj})}\right) + \lambda \|\Theta\|_2^2
@@ -310,16 +292,16 @@ $$
 \frac{\partial \ell_{uij}}{\partial \Theta} = -\frac{\sigma'(\hat{x}_{ui} - \hat{x}_{uj})}{\sigma(\hat{x}_{ui} - \hat{x}_{uj})} \cdot \frac{\partial (\hat{x}_{ui} - \hat{x}_{uj})}{\partial \Theta} = -\underbrace{\big(1 - \sigma(\hat{x}_{ui} - \hat{x}_{uj})\big)}_{\text{自适应梯度权重 } w_{\text{grad}}} \frac{\partial (\hat{x}_{ui} - \hat{x}_{uj})}{\partial \Theta}
 $$
 
-代入内积 $\hat{x}_{ui} - \hat{x}_{uj} = \mathbf{p}_u^\top(\mathbf{q}_i - \mathbf{q}_j)$，沿负梯度方向的更新式清晰展现了图 4-2 右侧的几何拉推机理：
-- $\mathbf{q}_i \leftarrow \mathbf{q}_i + \eta(w_{\text{grad}}\,\mathbf{p}_u - \lambda \mathbf{q}_i)$（正样本朝 $\mathbf{p}_u$ 拉近）；
-- $\mathbf{q}_j \leftarrow \mathbf{q}_j + \eta(-w_{\text{grad}}\,\mathbf{p}_u - \lambda \mathbf{q}_j)$（负样本朝 $-\mathbf{p}_u$ 推远）；
-- $\mathbf{p}_u \leftarrow \mathbf{p}_u + \eta\big(w_{\text{grad}}(\mathbf{q}_i - \mathbf{q}_j) - \lambda \mathbf{p}_u\big)$（用户向量朝正负差向量偏转）。
+代入内积 $\hat{x}_{ui} - \hat{x}_{uj} = \mathbf{p}_u^\top(\mathbf{q}_i - \mathbf{q}_j)$ ，沿负梯度方向的更新式清晰展现了图 4-2 右侧的几何拉推机理：
+- $\mathbf{q}_i \leftarrow \mathbf{q}_i + \eta(w_{\text{grad}}\,\mathbf{p}_u - \lambda \mathbf{q}_i)$ （正样本朝 $\mathbf{p}_u$ 拉近）；
+- $\mathbf{q}_j \leftarrow \mathbf{q}_j + \eta(-w_{\text{grad}}\,\mathbf{p}_u - \lambda \mathbf{q}_j)$ （负样本朝 $-\mathbf{p}_u$ 推远）；
+- $\mathbf{p}_u \leftarrow \mathbf{p}_u + \eta\big(w_{\text{grad}}(\mathbf{q}_i - \mathbf{q}_j) - \lambda \mathbf{p}_u\big)$ （用户向量朝正负差向量偏转）。
 
-标量系数 $w_{\text{grad}} = 1 - \sigma(\hat{x}_{ui} - \hat{x}_{uj}) = \sigma(\hat{x}_{uj} - \hat{x}_{ui})$ 天然实现了**困难样本自动聚焦**：当负样本反超正样本（如 $\hat{x}_{ui}=0.5, \hat{x}_{uj}=3.5$，分差 -3.0）时，$w_{\text{grad}} \approx 0.953 \to 1$，模型爆发最大梯度猛烈纠偏；当正样本早已遥遥领先（如分差 +5.0）时，$w_{\text{grad}} \approx 0.007 \to 0$，梯度平滑归零，避免在简单样本上过度训练。
+标量系数 $w_{\text{grad}} = 1 - \sigma(\hat{x}_{ui} - \hat{x}_{uj}) = \sigma(\hat{x}_{uj} - \hat{x}_{ui})$ 天然实现了**困难样本自动聚焦**：当负样本反超正样本（如 $\hat{x}_{ui}=0.5, \hat{x}_{uj}=3.5$ ，分差 -3.0）时， $w_{\text{grad}} \approx 0.953 \to 1$ ，模型爆发最大梯度猛烈纠偏；当正样本早已遥遥领先（如分差 +5.0）时， $w_{\text{grad}} \approx 0.007 \to 0$ ，梯度平滑归零，避免在简单样本上过度训练。
 
 > [!NOTE]
 > **BPR 与离线排序指标 GAUC 的内在统一**
-> 回顾第 03 章，单用户 $\text{AUC}_u \propto \sum_{i \in I_u^+} \sum_{j \notin I_u^+} \mathbb{I}(\hat{x}_{ui} - \hat{x}_{uj} > 0)$，因阶跃指示函数 $\mathbb{I}(z > 0)$ 导数处处为 0 或不可导而无法直接优化。`BPR` 同样严格限制在单用户内部配对求和，并用光滑凹函数 $\ln \sigma(\hat{x}_{ui} - \hat{x}_{uj})$ 替换了 $\mathbb{I}(\hat{x}_{ui} - \hat{x}_{uj} > 0)$——**最小化 `BPR` 损失本质上就是在直接最大化单用户 `GAUC` 的光滑可微代理下界**。
+> 回顾第 03 章，单用户 $\text{AUC}_u \propto \sum_{i \in I_u^+} \sum_{j \notin I_u^+} \mathbb{I}(\hat{x}_{ui} - \hat{x}_{uj} > 0)$ ，因阶跃指示函数 $\mathbb{I}(z > 0)$ 导数处处为 0 或不可导而无法直接优化。`BPR` 同样严格限制在单用户内部配对求和，并用光滑凹函数 $\ln \sigma(\hat{x}_{ui} - \hat{x}_{uj})$ 替换了 $\mathbb{I}(\hat{x}_{ui} - \hat{x}_{uj} > 0)$ ——**最小化 `BPR` 损失本质上就是在直接最大化单用户 `GAUC` 的光滑可微代理下界**。
 
 ### 4.4.3 工程落地要点与纯矩阵分解的两大遗留边界
 
@@ -342,7 +324,7 @@ $$
 
 1. **`UserCF` 与 `ItemCF`**：依靠群体行为重合完成协同推荐。凭借稳定的物品关联与 `实时 Trigger + 离线静态 I2I 表` 带来的毫秒级实时响应，`ItemCF` 成为电商与视频场景主力；针对代购刷屏与爆款虹吸，须结合 **`ItemCF-IUF` 对数惩罚**与**不对称流行度归一化**。
 2. **`Swing` 与 `Surprise`**：利用用户-物品二部图的 **4-环秋千结构**，以用户对总交集 $\frac{1}{\alpha + |I_u \cap I_v|}$ 天然免疫团伙刷单与同质小圈子；`Surprise` 进一步结合类目最大落点截断、严格购买先后时序衰减与 `Swing` 图标签传播聚类，实现高纯度的跨类目互补推荐。
-3. **`FunkSVD` 与 `BiasSVD`**：仅在已知观测集 $\mathcal{K}$ 上将稀疏矩阵投影为低维稠密隐向量内积 $\mathbf{p}_u^\top \mathbf{q}_i$，借助高阶桥梁跨越**零共现死角**，并剥离 $\mu + b_u + b_i$ 系统偏置。
+3. **`FunkSVD` 与 `BiasSVD`**：仅在已知观测集 $\mathcal{K}$ 上将稀疏矩阵投影为低维稠密隐向量内积 $\mathbf{p}_u^\top \mathbf{q}_i$ ，借助高阶桥梁跨越**零共现死角**，并剥离 $\mu + b_u + b_i$ 系统偏置。
 4. **`BPR` 成对排序**：面向隐式反馈构造三元组负对数 Sigmoid 分差损失，通过梯度系数 $1 - \sigma(\hat{x}_{ui} - \hat{x}_{uj})$ 自适应聚焦困难样本对做正拉负推，在数学上与 **`GAUC`** 严格同源对齐。
 
 ---
@@ -351,18 +333,18 @@ $$
 
 ### 题 1（笔试手算题 · ItemCF vs ItemCF-IUF 抑制刷屏大户实战）
 
-某视频平台有 4 名用户的点击记录：$u_1$ 点过 $\{A, B\}$（2 个），$u_2$ 点过 $\{A, B, C\}$（3 个），$u_3$ 点过 $\{A, C\}$（2 个），异常挂机刷屏号 $u_4$ 点过包含 $\{A, D\}$ 在内的全站 99 个视频（$|I_{u_4}| = 99$），且冷门视频 $D$ 全网仅被 $u_4$ 点过一次（$|U_D| = 1$）。
-1. 按基础 `ItemCF` 余弦公式计算 $w_{AB}$ 与 $w_{AD}$，指出其中的异常现象。
-2. 改用对称分母的 `ItemCF-IUF` 公式 $w_{ij}^{\text{IUF}} = \frac{\sum_{u \in U_i \cap U_j} \frac{1}{\ln(1 + |I_u|)}}{\sqrt{|U_i|\cdot |U_j|}}$（取 $\ln 3 \approx 1.10,\; \ln 4 \approx 1.39,\; \ln 100 \approx 4.61$），重算 $w_{AB}^{\text{IUF}}$ 与 $w_{AD}^{\text{IUF}}$，并说明工程上还需配合什么手段彻底清理 $w_{AD}$？
+某视频平台有 4 名用户的点击记录： $u_1$ 点过 $\{A, B\}$ （2 个）， $u_2$ 点过 $\{A, B, C\}$ （3 个）， $u_3$ 点过 $\{A, C\}$ （2 个），异常挂机刷屏号 $u_4$ 点过包含 $\{A, D\}$ 在内的全站 99 个视频（ $|I_{u_4}| = 99$ ），且冷门视频 $D$ 全网仅被 $u_4$ 点过一次（ $|U_D| = 1$ ）。
+1. 按基础 `ItemCF` 余弦公式计算 $w_{AB}$ 与 $w_{AD}$ ，指出其中的异常现象。
+2. 改用对称分母的 `ItemCF-IUF` 公式 $w_{ij}^{\text{IUF}} = \frac{\sum_{u \in U_i \cap U_j} \frac{1}{\ln(1 + |I_u|)}}{\sqrt{|U_i|\cdot |U_j|}}$ （取 $\ln 3 \approx 1.10,\; \ln 4 \approx 1.39,\; \ln 100 \approx 4.61$ ），重算 $w_{AB}^{\text{IUF}}$ 与 $w_{AD}^{\text{IUF}}$ ，并说明工程上还需配合什么手段彻底清理 $w_{AD}$ ？
 
 <details>
 <summary>💡 点击展开详细解析与面试得分要点</summary>
 
-**核心结论**：基础 `ItemCF` 中孤立噪声视频 $D$ 因分母极小拿到 0.500 的虚高相似度；引入 `IUF` 后，$A$ 对 $B$ 与 $D$ 的相似度比值从 1.41 倍拉大至 5.28 倍，再配合最小共现阈值过滤即可彻底清除此类毛刺。
+**核心结论**：基础 `ItemCF` 中孤立噪声视频 $D$ 因分母极小拿到 0.500 的虚高相似度；引入 `IUF` 后， $A$ 对 $B$ 与 $D$ 的相似度比值从 1.41 倍拉大至 5.28 倍，再配合最小共现阈值过滤即可彻底清除此类毛刺。
 
 **完整手算与排障脉络**：
 
-1. **统计受众规模**：$|U_A| = |\{u_1, u_2, u_3, u_4\}| = 4$，$|U_B| = |\{u_1, u_2\}| = 2$，$|U_D| = |\{u_4\}| = 1$。
+1. **统计受众规模**： $|U_A| = |\{u_1, u_2, u_3, u_4\}| = 4$ ， $|U_B| = |\{u_1, u_2\}| = 2$ ， $|U_D| = |\{u_4\}| = 1$ 。
 2. **基础 `ItemCF` 计算**：
 
 $$
@@ -371,14 +353,14 @@ $$
 
    由于 $|U_D|=1$ 分母极小，异常刷屏号 $u_4$ 的一次偶然连播就让毫无关联的 $D$ 获得了接近真实关联品 $B$ 的高分。
 3. **`ItemCF-IUF` 计算**：
-   - 各用户分子权重：$u_1$ 为 $\frac{1}{\ln 3} \approx 0.909$；$u_2$ 为 $\frac{1}{\ln 4} \approx 0.719$；$u_4$ 为 $\frac{1}{\ln 100} \approx 0.217$。
+   - 各用户分子权重： $u_1$ 为 $\frac{1}{\ln 3} \approx 0.909$ ； $u_2$ 为 $\frac{1}{\ln 4} \approx 0.719$ ； $u_4$ 为 $\frac{1}{\ln 100} \approx 0.217$ 。
    - 新相似度：
 
 $$
 w_{AB}^{\text{IUF}} = \frac{0.909 + 0.719}{\sqrt{8}} \approx \mathbf{0.576}, \qquad w_{AD}^{\text{IUF}} = \frac{0.217}{2} \approx \mathbf{0.109}
 $$
 
-   - 信噪比从 $0.707 / 0.500 \approx 1.41$ 倍提升至 $0.576 / 0.109 \approx \mathbf{5.28\text{ 倍}}$。工业线上还会叠加**最小共同用户数硬阈值（如要求** $|U_i \cap U_j| \ge 3$ ）或分母平滑项 $\sqrt{(|U_i|+\gamma)(|U_j|+\gamma)}$，直接将单点偶然共现清零。
+   - 信噪比从 $0.707 / 0.500 \approx 1.41$ 倍提升至 $0.576 / 0.109 \approx \mathbf{5.28\text{ 倍}}$ 。工业线上还会叠加**最小共同用户数硬阈值（如要求** $|U_i \cap U_j| \ge 3$ ）或分母平滑项 $\sqrt{(|U_i|+\gamma)(|U_j|+\gamma)}$ ，直接将单点偶然共现清零。
 
 </details>
 
@@ -407,21 +389,21 @@ $$
 
 ### 题 3（笔试手算题 · 阿里 Swing 二部图反作弊打分推导）
 
-三位买家的购买记录为：甲买 $\{1, 2, 3, 4\}$，乙买 $\{1, 2, 3, 4\}$，丙买 $\{1, 2\}$。取平滑系数 $\alpha = 1.0$，按有序用户对 $u \neq v$ 双重求和：
-1. 若暂不计单用户活跃权重（令 $w_u = 1$），手算基础 `Swing` 得分 $s(1, 2)$ 与 $s(1, 3)$ 及比值。
-2. 代入 $w_u = \frac{1}{\sqrt{|I_u|}}$ 手算完整工业版 $s_{\text{Swing}}(1, 2)$ 与 $s_{\text{Swing}}(1, 3)$，并解释为何分散低活刷单团伙能绕过 `ItemCF-IUF` 却绕不过 `Swing`。
+三位买家的购买记录为：甲买 $\{1, 2, 3, 4\}$ ，乙买 $\{1, 2, 3, 4\}$ ，丙买 $\{1, 2\}$ 。取平滑系数 $\alpha = 1.0$ ，按有序用户对 $u \neq v$ 双重求和：
+1. 若暂不计单用户活跃权重（令 $w_u = 1$ ），手算基础 `Swing` 得分 $s(1, 2)$ 与 $s(1, 3)$ 及比值。
+2. 代入 $w_u = \frac{1}{\sqrt{|I_u|}}$ 手算完整工业版 $s_{\text{Swing}}(1, 2)$ 与 $s_{\text{Swing}}(1, 3)$ ，并解释为何分散低活刷单团伙能绕过 `ItemCF-IUF` 却绕不过 `Swing`。
 
 <details>
 <summary>💡 点击展开详细解析与面试得分要点</summary>
 
-**核心结论**：按有序对 $u \neq v$ 求和时，基础版 $s(1, 2) = \frac{26}{15} \approx 1.733$，$s(1, 3) = 0.400$（相差 4.33 倍）；完整工业版 $s_{\text{Swing}}(1, 2) \approx 0.571$，$s_{\text{Swing}}(1, 3) = 0.100$（相差 5.71 倍）。
+**核心结论**：按有序对 $u \neq v$ 求和时，基础版 $s(1, 2) = \frac{26}{15} \approx 1.733$ ， $s(1, 3) = 0.400$ （相差 4.33 倍）；完整工业版 $s_{\text{Swing}}(1, 2) \approx 0.571$ ， $s_{\text{Swing}}(1, 3) = 0.100$ （相差 5.71 倍）。
 
 **完整手算与原理**：
 
-1. **交集规模**：$|I_{\text{甲}}|=4, |I_{\text{乙}}|=4, |I_{\text{丙}}|=2$；两两交集 $|I_{\text{甲}} \cap I_{\text{乙}}| = 4$，$|I_{\text{甲}} \cap I_{\text{丙}}| = |I_{\text{乙}} \cap I_{\text{丙}}| = 2$。
+1. **交集规模**： $|I_{\text{甲}}|=4, |I_{\text{乙}}|=4, |I_{\text{丙}}|=2$ ；两两交集 $|I_{\text{甲}} \cap I_{\text{乙}}| = 4$ ， $|I_{\text{甲}} \cap I_{\text{丙}}| = |I_{\text{乙}} \cap I_{\text{丙}}| = 2$ 。
 2. **基础版计算（每对无序组合正反计入 2 次）**：
-   - $(1, 3)$ 共同用户仅 $\{\text{甲, 乙}\}$：$s(1, 3) = 2 \times \frac{1}{1 + 4} = \mathbf{0.400}$；
-   - $(1, 2)$ 共同用户为 $\{\text{甲, 乙, 丙}\}$：$s(1, 2) = 2 \times \frac{1}{1+4} + 2 \times \frac{1}{1+2} + 2 \times \frac{1}{1+2} = \frac{2}{5} + \frac{4}{3} = \frac{26}{15} \approx \mathbf{1.733}$，比值为 $\frac{13}{3} \approx \mathbf{4.33\text{ 倍}}$。
+   - $(1, 3)$ 共同用户仅 $\{\text{甲, 乙}\}$ ： $s(1, 3) = 2 \times \frac{1}{1 + 4} = \mathbf{0.400}$ ；
+   - $(1, 2)$ 共同用户为 $\{\text{甲, 乙, 丙}\}$ ： $s(1, 2) = 2 \times \frac{1}{1+4} + 2 \times \frac{1}{1+2} + 2 \times \frac{1}{1+2} = \frac{2}{5} + \frac{4}{3} = \frac{26}{15} \approx \mathbf{1.733}$ ，比值为 $\frac{13}{3} \approx \mathbf{4.33\text{ 倍}}$ 。
 3. **完整加权版计算（** $w_{\text{甲}} = w_{\text{乙}} = 0.5,\; w_{\text{丙}} = \frac{1}{\sqrt{2}}$ ）：
 
 $$
@@ -432,7 +414,7 @@ $$
 s_{\text{Swing}}(1, 2) = 0.100 + 4 \times \left(0.5 \times \frac{1}{\sqrt{2}} \times \frac{1}{3}\right) = 0.100 + \frac{\sqrt{2}}{3} \approx \mathbf{0.571}
 $$
 
-4. **反作弊机制差异**：`ItemCF-IUF` 仅检查一阶单点活跃度 $|I_u|$，水军团伙把刷单量分散到几百个低活账号（每号仅买十几件）即可规避单号惩罚；`Swing` 检查二阶用户对交集 $|I_u \cap I_v|$，同一批次互刷的水军账号两两重合商品数极高，导致每一对水军构成的秋千环都在分母上被大幅压低权重。
+4. **反作弊机制差异**：`ItemCF-IUF` 仅检查一阶单点活跃度 $|I_u|$ ，水军团伙把刷单量分散到几百个低活账号（每号仅买十几件）即可规避单号惩罚；`Swing` 检查二阶用户对交集 $|I_u \cap I_v|$ ，同一批次互刷的水军账号两两重合商品数极高，导致每一对水军构成的秋千环都在分母上被大幅压低权重。
 
 </details>
 
@@ -450,9 +432,9 @@ $$
 **四步落地改进方案**：
 
 1. **区分用户购物状态机**：耐用品复购周期极长，未付款浏览态推 `Swing` 同类替代品助其比价；一旦捕捉到支付完成实时信号，立即屏蔽已购耐用品同叶子类目的替代召回，切换至有向互补索引。
-2. **类目级异质筛选**：基于真实成交订单统计先买类目 $c_i$ 后买类目 $c_j$（$c_j \neq c_i$）的条件概率 $\theta_{c_i, c_j} = \frac{N(c_i \to c_j)}{N(c_j)}$，按降序曲线的**最大相对落点**自适应截断出强互补类目白名单（如打印机 → 硒鼓墨盒、A4 打印纸）。
-3. **单品级有向时序与时间衰减**：严格约束候选 $j$ 属互补类目且**购买时间满足** $t_{uj} > t_{ui}$（防买纸反推打印机），乘上间隔衰减项 $\frac{1}{1 + |t_{ui} - t_{uj}|}$ 突出成交后短期紧凑补买的强配套关联。
-4. **`Swing` 图标签传播聚类去稀疏**：针对冷门机型与新款耗材单品共购稀疏问题，在 `Swing` 同品图上运行 `LPA` 标签传播聚出同款簇 $L(i)$，线性融合单品互补分 $s_1(i,j)$ 与簇级互补分 $s_1(L(i), L(j))$。
+2. **类目级异质筛选**：基于真实成交订单统计先买类目 $c_i$ 后买类目 $c_j$ （ $c_j \neq c_i$ ）的条件概率 $\theta_{c_i, c_j} = \frac{N(c_i \to c_j)}{N(c_j)}$ ，按降序曲线的**最大相对落点**自适应截断出强互补类目白名单（如打印机 → 硒鼓墨盒、A4 打印纸）。
+3. **单品级有向时序与时间衰减**：严格约束候选 $j$ 属互补类目且**购买时间满足** $t_{uj} > t_{ui}$ （防买纸反推打印机），乘上间隔衰减项 $\frac{1}{1 + |t_{ui} - t_{uj}|}$ 突出成交后短期紧凑补买的强配套关联。
+4. **`Swing` 图标签传播聚类去稀疏**：针对冷门机型与新款耗材单品共购稀疏问题，在 `Swing` 同品图上运行 `LPA` 标签传播聚出同款簇 $L(i)$ ，线性融合单品互补分 $s_1(i,j)$ 与簇级互补分 $s_1(L(i), L(j))$ 。
 
 </details>
 
@@ -460,28 +442,28 @@ $$
 
 ### 题 5（公式推导与手算题 · FunkSVD 梯度更新推导与单步计算）
 
-给定 `FunkSVD` 目标函数 $\mathcal{L} = \frac{1}{2} \sum_{(u, i) \in \mathcal{K}} (r_{ui} - \mathbf{p}_u^\top \mathbf{q}_i)^2 + \frac{\lambda}{2} \sum_{(u, i) \in \mathcal{K}} (\|\mathbf{p}_u\|_2^2 + \|\mathbf{q}_i\|_2^2)$：
+给定 `FunkSVD` 目标函数 $\mathcal{L} = \frac{1}{2} \sum_{(u, i) \in \mathcal{K}} (r_{ui} - \mathbf{p}_u^\top \mathbf{q}_i)^2 + \frac{\lambda}{2} \sum_{(u, i) \in \mathcal{K}} (\|\mathbf{p}_u\|_2^2 + \|\mathbf{q}_i\|_2^2)$ ：
 1. 为什么不能把未交互空白格填 0 后调用传统矩阵奇异值分解（`SVD`）？请写出单样本 $(u, i)$ 关于 $\mathbf{p}_u, \mathbf{q}_i$ 的梯度与学习率为 $\eta$ 的 `SGD` 更新式。
-2. 设 $d=2, \eta=0.1, \lambda=0.2$，当前 $\mathbf{p}_u = [1.0, 0.5]^\top, \mathbf{q}_i = [0.6, 1.2]^\top$，真实评分 $r_{ui} = 3.2$，手算同步执行一步 `SGD` 后的 $\mathbf{p}_u^{\text{new}}$ 与 $\mathbf{q}_i^{\text{new}}$。
+2. 设 $d=2, \eta=0.1, \lambda=0.2$ ，当前 $\mathbf{p}_u = [1.0, 0.5]^\top, \mathbf{q}_i = [0.6, 1.2]^\top$ ，真实评分 $r_{ui} = 3.2$ ，手算同步执行一步 `SGD` 后的 $\mathbf{p}_u^{\text{new}}$ 与 $\mathbf{q}_i^{\text{new}}$ 。
 
 <details>
 <summary>💡 点击展开详细解析与面试得分要点</summary>
 
-**核心结论**：空白格填 0 会把 99.99% 的未曝光潜在兴趣曲解为 0 分厌恶品并引爆稠密矩阵存算开销；当前预测分 $\hat{r}_{ui} = 1.2$、残差 $e_{ui} = 2.0$，一步更新后 $\mathbf{p}_u^{\text{new}} = [1.10,\; 0.73]^\top$，$\mathbf{q}_i^{\text{new}} = [0.788,\; 1.276]^\top$。
+**核心结论**：空白格填 0 会把 99.99% 的未曝光潜在兴趣曲解为 0 分厌恶品并引爆稠密矩阵存算开销；当前预测分 $\hat{r}_{ui} = 1.2$ 、残差 $e_{ui} = 2.0$ ，一步更新后 $\mathbf{p}_u^{\text{new}} = [1.10,\; 0.73]^\top$ ， $\mathbf{q}_i^{\text{new}} = [0.788,\; 1.276]^\top$ 。
 
 **推导与手算步骤**：
 
-1. **求导与更新式**：记残差 $e_{ui} = r_{ui} - \mathbf{p}_u^\top \mathbf{q}_i$，对单样本损失求向量偏导得 $\nabla_{\mathbf{p}_u} \ell_{ui} = -e_{ui}\mathbf{q}_i + \lambda \mathbf{p}_u$，$\nabla_{\mathbf{q}_i} \ell_{ui} = -e_{ui}\mathbf{p}_u + \lambda \mathbf{q}_i$。沿负梯度更新：
+1. **求导与更新式**：记残差 $e_{ui} = r_{ui} - \mathbf{p}_u^\top \mathbf{q}_i$ ，对单样本损失求向量偏导得 $\nabla_{\mathbf{p}_u} \ell_{ui} = -e_{ui}\mathbf{q}_i + \lambda \mathbf{p}_u$ ， $\nabla_{\mathbf{q}_i} \ell_{ui} = -e_{ui}\mathbf{p}_u + \lambda \mathbf{q}_i$ 。沿负梯度更新：
 
 $$
 \mathbf{p}_u^{\text{new}} = \mathbf{p}_u + \eta (e_{ui}\mathbf{q}_i - \lambda \mathbf{p}_u), \qquad \mathbf{q}_i^{\text{new}} = \mathbf{q}_i + \eta (e_{ui}\mathbf{p}_u - \lambda \mathbf{q}_i)
 $$
 
 2. **代入数值同步计算（注意更新** $\mathbf{q}_i$ **时须代入旧** $\mathbf{p}_u$ ）：
-   - $\hat{r}_{ui} = 1.0 \times 0.6 + 0.5 \times 1.2 = \mathbf{1.2}$，残差 $e_{ui} = 3.2 - 1.2 = \mathbf{2.0}$；
-   - $\mathbf{p}_u^{\text{new}} = \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} + 0.1 \left( 2.0 \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} - 0.2 \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} \right) = \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} + \begin{bmatrix} 0.10 \\ 0.23 \end{bmatrix} = \mathbf{\begin{bmatrix} 1.10 \\ 0.73 \end{bmatrix}}$；
-   - $\mathbf{q}_i^{\text{new}} = \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} + 0.1 \left( 2.0 \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} - 0.2 \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} \right) = \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} + \begin{bmatrix} 0.188 \\ 0.076 \end{bmatrix} = \mathbf{\begin{bmatrix} 0.788 \\ 1.276 \end{bmatrix}}$。
-   （验算新内积为 $1.10\times 0.788 + 0.73\times 1.276 \approx 1.798$，显著逼近真实分 3.2）。
+   - $\hat{r}_{ui} = 1.0 \times 0.6 + 0.5 \times 1.2 = \mathbf{1.2}$ ，残差 $e_{ui} = 3.2 - 1.2 = \mathbf{2.0}$ ；
+   - $\mathbf{p}_u^{\text{new}} = \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} + 0.1 \left( 2.0 \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} - 0.2 \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} \right) = \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} + \begin{bmatrix} 0.10 \\ 0.23 \end{bmatrix} = \mathbf{\begin{bmatrix} 1.10 \\ 0.73 \end{bmatrix}}$ ；
+   - $\mathbf{q}_i^{\text{new}} = \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} + 0.1 \left( 2.0 \begin{bmatrix} 1.0 \\ 0.5 \end{bmatrix} - 0.2 \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} \right) = \begin{bmatrix} 0.6 \\ 1.2 \end{bmatrix} + \begin{bmatrix} 0.188 \\ 0.076 \end{bmatrix} = \mathbf{\begin{bmatrix} 0.788 \\ 1.276 \end{bmatrix}}$ 。
+   （验算新内积为 $1.10\times 0.788 + 0.73\times 1.276 \approx 1.798$ ，显著逼近真实分 3.2）。
 
 </details>
 
@@ -489,23 +471,23 @@ $$
 
 ### 题 6（核心数学推导题 · BPR 梯度推导、困难样本聚焦机制与 GAUC 联系）
 
-对隐式反馈三元组 $(u, i, j)$，令 $\hat{x}_{ui} = \mathbf{p}_u^\top \mathbf{q}_i,\; \hat{x}_{uj} = \mathbf{p}_u^\top \mathbf{q}_j$，单对 `BPR` 损失为 $\ell_{uij} = -\ln \sigma(\hat{x}_{ui} - \hat{x}_{uj})$。请推导关于 $\mathbf{p}_u, \mathbf{q}_i, \mathbf{q}_j$ 的偏导数，解释梯度标量系数如何自动聚焦困难样本对，并说明其与 `GAUC` 的数学关系。
+对隐式反馈三元组 $(u, i, j)$ ，令 $\hat{x}_{ui} = \mathbf{p}_u^\top \mathbf{q}_i,\; \hat{x}_{uj} = \mathbf{p}_u^\top \mathbf{q}_j$ ，单对 `BPR` 损失为 $\ell_{uij} = -\ln \sigma(\hat{x}_{ui} - \hat{x}_{uj})$ 。请推导关于 $\mathbf{p}_u, \mathbf{q}_i, \mathbf{q}_j$ 的偏导数，解释梯度标量系数如何自动聚焦困难样本对，并说明其与 `GAUC` 的数学关系。
 
 <details>
 <summary>💡 点击展开详细解析与面试得分要点</summary>
 
-**核心结论**：梯度公共权重为 $w_{\text{grad}} = 1 - \sigma(\hat{x}_{ui} - \hat{x}_{uj}) = \sigma(\hat{x}_{uj} - \hat{x}_{ui})$；负梯度更新将 $\mathbf{q}_i$ 拉向 $\mathbf{p}_u$、将 $\mathbf{q}_j$ 推离 $\mathbf{p}_u$，且错排越严重 $w_{\text{grad}}$ 越接近 1；`BPR` 是将单用户 `GAUC` 中的不可导阶跃函数替换为光滑凹函数 $\ln \sigma(\cdot)$ 所得的可微代理目标。
+**核心结论**：梯度公共权重为 $w_{\text{grad}} = 1 - \sigma(\hat{x}_{ui} - \hat{x}_{uj}) = \sigma(\hat{x}_{uj} - \hat{x}_{ui})$ ；负梯度更新将 $\mathbf{q}_i$ 拉向 $\mathbf{p}_u$ 、将 $\mathbf{q}_j$ 推离 $\mathbf{p}_u$ ，且错排越严重 $w_{\text{grad}}$ 越接近 1；`BPR` 是将单用户 `GAUC` 中的不可导阶跃函数替换为光滑凹函数 $\ln \sigma(\cdot)$ 所得的可微代理目标。
 
 **推导与解析要点**：
 
-1. **链式求导**：令 $z = \hat{x}_{ui} - \hat{x}_{uj}$，由 $\sigma'(z) = \sigma(z)(1-\sigma(z))$ 得 $\frac{\partial \ell_{uij}}{\partial z} = -\frac{\sigma'(z)}{\sigma(z)} = -(1 - \sigma(z))$。乘以内层偏导即得：
+1. **链式求导**：令 $z = \hat{x}_{ui} - \hat{x}_{uj}$ ，由 $\sigma'(z) = \sigma(z)(1-\sigma(z))$ 得 $\frac{\partial \ell_{uij}}{\partial z} = -\frac{\sigma'(z)}{\sigma(z)} = -(1 - \sigma(z))$ 。乘以内层偏导即得：
 
 $$
 \frac{\partial \ell_{uij}}{\partial \mathbf{p}_u} = -\big(1 - \sigma(z)\big)(\mathbf{q}_i - \mathbf{q}_j), \quad \frac{\partial \ell_{uij}}{\partial \mathbf{q}_i} = -\big(1 - \sigma(z)\big)\mathbf{p}_u, \quad \frac{\partial \ell_{uij}}{\partial \mathbf{q}_j} = +\big(1 - \sigma(z)\big)\mathbf{p}_u
 $$
 
-2. **困难样本自适应权重**：$1 - \sigma(\hat{x}_{ui} - \hat{x}_{uj})$ 度量了当前模型排错该样本对的概率。当 $\hat{x}_{ui} \ll \hat{x}_{uj}$（困难错排对）时，$\sigma(z) \to 0$，梯度权重趋近满格 1 全力纠偏；当 $\hat{x}_{ui} \gg \hat{x}_{uj}$（已排对简单对）时，$\sigma(z) \to 1$，梯度权重自动归零，停止无谓更新。
-3. **对齐 `GAUC`**：单用户 $\text{AUC}_u$ 统计同用户正负对满足 $\mathbb{I}(\hat{x}_{ui} - \hat{x}_{uj} > 0)$ 的比例；`BPR` 保持同用户内部配对结构，以处处可导的 $\ln \sigma(\hat{x}_{ui} - \hat{x}_{uj})$ 光滑近似 $\mathbb{I}(\hat{x}_{ui} - \hat{x}_{uj} > 0)$，实现了训练损失与排序评估尺子的一致。
+2. **困难样本自适应权重**： $1 - \sigma(\hat{x}_{ui} - \hat{x}_{uj})$ 度量了当前模型排错该样本对的概率。当 $\hat{x}_{ui} \ll \hat{x}_{uj}$ （困难错排对）时， $\sigma(z) \to 0$ ，梯度权重趋近满格 1 全力纠偏；当 $\hat{x}_{ui} \gg \hat{x}_{uj}$ （已排对简单对）时， $\sigma(z) \to 1$ ，梯度权重自动归零，停止无谓更新。
+3. **对齐 `GAUC`**：单用户 $\text{AUC}_u$ 统计同用户正负对满足 $\mathbb{I}(\hat{x}_{ui} - \hat{x}_{uj} > 0)$ 的比例；`BPR` 保持同用户内部配对结构，以处处可导的 $\ln \sigma(\hat{x}_{ui} - \hat{x}_{uj})$ 光滑近似 $\mathbb{I}(\hat{x}_{ui} - \hat{x}_{uj} > 0)$ ，实现了训练损失与排序评估尺子的一致。
 
 </details>
 
@@ -523,7 +505,7 @@ $$
 **工程排障与架构演进**：
 
 1. **两大负采样错误与修正**：
-   - **静态采样过拟合**：固定 2 个负样本在训练 $2 \sim 3$ 轮后就会被推远使 $1 - \sigma(\Delta \hat{x}) \to 0$，后续轮次梯度空转，而其余近 5000 万未见商品毫无排斥约束，线上检索极易虚高冒泡。**修正**：每个 Epoch / Batch 在线**动态重采样**不同负样本。
+   - **静态采样过拟合**：固定 2 个负样本在训练 $2 \sim 3$ 轮后就会被推远使 $1 - \sigma(\Delta \hat{x}) \to 0$ ，后续轮次梯度空转，而其余近 5000 万未见商品毫无排斥约束，线上检索极易虚高冒泡。**修正**：每个 Epoch / Batch 在线**动态重采样**不同负样本。
    - **纯均匀采样过易**：长尾商品库中均匀随机抽出的 90% 是无人问津的边缘品，模型无需精细刻画就能将其排在后面。**修正**：采用**流行度幂次平滑采样**（如 $P(j) \propto |U_j|^{0.75}$ 或 Batch 内交叉负采样），并混入适度同大类中等难度负样本。
 2. **线上 10 毫秒检索**：离线将 5000 万个物品隐向量 $\mathbf{Q}$ 构建成 `HNSW` 图索引或 `Faiss IVF-PQ` 量化倒排索引，用户向量 $\mathbf{p}_u$ 存入 Redis；线上请求读出 $\mathbf{p}_u$ 发起一次近似最大内积搜索，耗时仅 3～5 毫秒。
 3. **新品冷启动演进**：纯 `MF` 仅靠孤立 `item_id` 查表，0 交互新品无任何梯度更新只能停留在随机初始向量。必须融合商品的类目、品牌、价格、图像等属性特征——或升级为第 05 章的**阿里 `EGES`**（利用共享属性 `Embedding` 加权池化合成新品向量），或升级为第 06 章的**深度双塔模型**（由物品塔实时前向编码新品特征入库检索）。

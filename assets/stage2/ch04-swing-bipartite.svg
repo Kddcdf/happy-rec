@@ -7,7 +7,7 @@
   </defs>
 
   <!-- 浅色不透明圆角底板（兼容 GitHub 暗色/浅色模式） -->
-  <rect width="960" height="520" rx="16" fill="url(#bgGrad)" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect width="960" height="520" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
 
   <!-- 顶部主标题与副标题 -->
   <text x="480" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">阿里 Swing 二部图机制：识别刷单同质小圈子 vs 提纯独立跨圈强关联</text>

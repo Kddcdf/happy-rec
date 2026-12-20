@@ -19,7 +19,7 @@
   </defs>
 
   <!-- 浅色不透明圆角底板 -->
-  <rect width="960" height="520" rx="16" fill="url(#bgGrad2)" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect width="960" height="520" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
 
   <!-- 顶部主标题与副标题 -->
   <text x="480" y="34" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0F172A">从稀疏共现到隐向量空间：矩阵分解（MF）泛化与 BPR 成对排序梯度直觉</text>
