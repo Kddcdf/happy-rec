@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+  <!-- 浅色不透明圆角底板（兼容 GitHub 暗色/亮色主题） -->
+  <rect x="1" y="1" width="978" height="558" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主副标题 -->
+  <text x="490" y="36" text-anchor="middle" font-size="18.5" font-weight="bold" fill="#0F172A">计算广告计费演进（CPM → oCPM）与预测概率校准（Calibration）全景</text>
+  <text x="490" y="58" text-anchor="middle" font-size="12.5" fill="#475569">左：四代计费模式的三方风险转移与 eCPM 统一度量衡 ｜ 右：可靠性校准曲线、PAVA 保序阶梯修正与多维场感知校准</text>
+
+  <!-- ==================== 左栏：四代计费演进 ==================== -->
+  <rect x="22" y="76" width="460" height="464" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="22" y="76" width="460" height="36" rx="12" fill="#EFF6FF"/>
+  <rect x="22" y="96" width="460" height="16" fill="#EFF6FF"/>
+  <line x1="22" y1="112" x2="482" y2="112" stroke="#93C5FD" stroke-width="1"/>
+  <text x="252" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">1. 四代计费模式演进与风险分担边界</text>
+
+  <!-- 卡片 1: CPT / CPM -->
+  <rect x="36" y="122" width="432" height="74" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="48" y="142" font-size="13" font-weight="bold" fill="#1E3A8A">① CPT / CPM（按千次曝光计费）</text>
+  <rect x="298" y="128" width="160" height="20" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="0.8"/>
+  <text x="378" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#BE123C">广告主担 100% 转化风险</text>
+  <text x="48" y="164" font-size="12" font-weight="600" fill="#334155">竞价折算标尺：eCPM = Bid_cpm</text>
+  <text x="48" y="184" font-size="11.5" fill="#64748B">平台旱涝保收仅保曝光；适合大品牌造势，中小效果广告主不敢盲投</text>
+
+  <line x1="252" y1="196" x2="252" y2="208" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-gray)"/>
+
+  <!-- 卡片 2: CPC -->
+  <rect x="36" y="210" width="432" height="74" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="48" y="230" font-size="13" font-weight="bold" fill="#0F766E">② CPC（按点击计费）</text>
+  <rect x="286" y="216" width="172" height="20" rx="10" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="0.8"/>
+  <text x="372" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#0F766E">平台担点击 · 广告主担转化</text>
+  <text x="48" y="252" font-size="12" font-weight="600" fill="#0F172A">竞价折算标尺：eCPM = 1000 × pCTR × Bid_click</text>
+  <text x="48" y="272" font-size="11.5" fill="#475569">首次引入 pCTR 预估参竞；但点击后落地页不成交仍由广告主独自承担</text>
+
+  <line x1="252" y1="284" x2="252" y2="296" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-gray)"/>
+
+  <!-- 卡片 3: CPA / CPS -->
+  <rect x="36" y="298" width="432" height="74" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="48" y="318" font-size="13" font-weight="bold" fill="#BE123C">③ CPA / CPS（按转化 / 成交分成计费）</text>
+  <rect x="296" y="304" width="162" height="20" rx="10" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="0.8"/>
+  <text x="377" y="318" text-anchor="middle" font-size="11" font-weight="600" fill="#BE123C">平台担全责 · 极易遭瞒报</text>
+  <text x="48" y="340" font-size="12" font-weight="600" fill="#334155">竞价折算标尺：eCPM = 1000 × pCTR × pCVR × Bid_conv</text>
+  <text x="48" y="360" font-size="11.5" fill="#64748B">结算依赖外部成交日志回传，广告主隐瞒回传即可白嫖平台海量曝光</text>
+
+  <line x1="252" y1="372" x2="252" y2="384" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-gray)"/>
+
+  <!-- 卡片 4: oCPM / oCPC -->
+  <rect x="36" y="386" width="432" height="110" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="48" y="408" font-size="13" font-weight="bold" fill="#B45309">④ oCPM / oCPC（目标转化出价 · 工业统治范式）</text>
+  <rect x="334" y="393" width="124" height="20" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="396" y="407" text-anchor="middle" font-size="11" font-weight="bold" fill="#B45309">出价与计费解耦</text>
+
+  <rect x="48" y="418" width="408" height="28" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="252" y="436" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400E">eCPM = 1000 × pCTR × pCVR × Target_CPA（按曝光/点击扣费）</text>
+
+  <text x="48" y="464" font-size="11.5" fill="#334155">• 广告主表达期望获客成本 Target_CPA 锁死 ROI；平台按曝光实时结账防作弊</text>
+  <text x="48" y="484" font-size="11.5" fill="#334155">• 代价：平台实质接管了动态出价权，pCTR / pCVR 的数值准度成为生命线！</text>
+
+  <!-- 左栏底部警示条 -->
+  <rect x="36" y="504" width="432" height="26" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="252" y="521" text-anchor="middle" font-size="11.5" font-weight="600" fill="#BE123C">资损推演：pCVR 高估 30% (PCOC=1.3) → 出价虚高 30% → 成本爆表触发平台赔付</text>
+
+  <!-- ==================== 右栏：概率校准曲线 ==================== -->
+  <rect x="498" y="76" width="460" height="464" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="498" y="76" width="460" height="36" rx="12" fill="#F0FDFA"/>
+  <rect x="498" y="96" width="460" height="16" fill="#F0FDFA"/>
+  <line x1="498" y1="112" x2="958" y2="112" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="728" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F766E">2. 可靠性校准图（Reliability Diagram）与场感知校准</text>
+
+  <!-- 坐标系背景与网格 (原点: 572,360; 宽高: 320x220; 右上: 892,140) -->
+  <rect x="572" y="140" width="320" height="220" fill="#FAFBFD" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="572" y1="305" x2="892" y2="305" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="572" y1="250" x2="892" y2="250" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="572" y1="195" x2="892" y2="195" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="652" y1="140" x2="652" y2="360" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="732" y1="140" x2="732" y2="360" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="812" y1="140" x2="812" y2="360" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- 坐标轴 -->
+  <line x1="572" y1="360" x2="902" y2="360" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <line x1="572" y1="360" x2="572" y2="130" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+  <!-- X轴刻度 -->
+  <text x="572" y="376" text-anchor="middle" font-size="11" fill="#475569">0.0</text>
+  <text x="652" y="376" text-anchor="middle" font-size="11" fill="#475569">0.25</text>
+  <text x="732" y="376" text-anchor="middle" font-size="11" fill="#475569">0.50</text>
+  <text x="812" y="376" text-anchor="middle" font-size="11" fill="#475569">0.75</text>
+  <text x="892" y="376" text-anchor="middle" font-size="11" fill="#475569">1.0</text>
+  <text x="732" y="396" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">模型原始预估概率 p̂ (Predicted Probability)</text>
+
+  <!-- Y轴刻度 -->
+  <text x="564" y="364" text-anchor="end" font-size="11" fill="#475569">0.0</text>
+  <text x="564" y="309" text-anchor="end" font-size="11" fill="#475569">0.25</text>
+  <text x="564" y="254" text-anchor="end" font-size="11" fill="#475569">0.50</text>
+  <text x="564" y="199" text-anchor="end" font-size="11" fill="#475569">0.75</text>
+  <text x="564" y="144" text-anchor="end" font-size="11" fill="#475569">1.0</text>
+  <text transform="translate(524, 250) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">真实后验转化率 ȳ (Empirical Rate)</text>
+
+  <!-- 曲线 1: 完美校准对角线 -->
+  <line x1="572" y1="360" x2="892" y2="140" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6,4"/>
+
+  <!-- 曲线 2: 未校准高估曲线 (位于对角线右下方: p̂ > ȳ) -->
+  <path d="M 572 360 C 635 352, 685 332, 732 307 C 785 279, 840 238, 892 188" fill="none" stroke="#BE123C" stroke-width="2.5"/>
+
+  <!-- 高估偏差标注箭头: 在 x=812 (p̂=0.75) 处，红线 y=261 (ȳ=0.45)，对角线 y=195 (0.75) -->
+  <circle cx="812" cy="261" r="4" fill="#BE123C"/>
+  <line x1="812" y1="255" x2="812" y2="201" stroke="#BE123C" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arrow-red)"/>
+  <rect x="742" y="314" width="144" height="38" rx="5" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="0.9"/>
+  <text x="814" y="329" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#BE123C">高估区：p̂ &gt; ȳ (PCOC &gt; 1)</text>
+  <text x="814" y="344" text-anchor="middle" font-size="10" fill="#9F1239">如 p̂=0.75 但真实仅 ȳ=0.45</text>
+
+  <!-- 原始分桶观测散点 (展示桶2与桶3局部违背单调性) -->
+  <circle cx="604" cy="338" r="3.5" fill="#93C5FD" stroke="#1E3A8A" stroke-width="1.2"/>
+  <circle cx="668" cy="290" r="3.5" fill="#FCD34D" stroke="#B45309" stroke-width="1.2"/>
+  <circle cx="732" cy="303" r="3.5" fill="#FCD34D" stroke="#B45309" stroke-width="1.2"/>
+  <circle cx="796" cy="239" r="3.5" fill="#93C5FD" stroke="#1E3A8A" stroke-width="1.2"/>
+  <circle cx="860" cy="173" r="3.5" fill="#93C5FD" stroke="#1E3A8A" stroke-width="1.2"/>
+
+  <!-- 曲线 3: PAVA 保序回归单调阶梯函数 (桶2与桶3池化拉平为 y=296) -->
+  <path d="M 572 338 L 636 338 L 636 296 L 764 296 L 764 239 L 828 239 L 828 173 L 892 173" fill="none" stroke="#1E3A8A" stroke-width="2.3"/>
+  <text x="700" y="283" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E3A8A">PAVA 池化拉平违背桶</text>
+
+  <!-- 图例框 (置于左上空白区，零遮挡) -->
+  <rect x="580" y="147" width="188" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="590" y1="162" x2="616" y2="162" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="624" y="166" font-size="11" fill="#334155">完美校准基准 (ȳ = p̂)</text>
+  <line x1="590" y1="181" x2="616" y2="181" stroke="#BE123C" stroke-width="2.5"/>
+  <text x="624" y="185" font-size="11" fill="#BE123C">未校准高估曲线 (PCOC &gt; 1)</text>
+  <line x1="590" y1="200" x2="616" y2="200" stroke="#1E3A8A" stroke-width="2.3"/>
+  <text x="624" y="204" font-size="11" fill="#1E3A8A">PAVA 保序回归单调阶梯</text>
+
+  <!-- 右栏底部：全局 PCOC 假象与多维场感知校准 -->
+  <rect x="512" y="410" width="432" height="120" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="728" y="429" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">警惕全局均值抵消假象：大盘 PCOC = 1.00 ≠ 子行业校准合格</text>
+
+  <rect x="524" y="439" width="194" height="46" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="621" y="457" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#BE123C">重度游戏场：PCOC = 1.40</text>
+  <text x="621" y="475" text-anchor="middle" font-size="11" fill="#475569">高估 40% → 预算秒光、平台赔付</text>
+
+  <text x="728" y="467" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748B">+</text>
+
+  <rect x="738" y="439" width="194" height="46" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="835" y="457" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B45309">日用服饰场：PCOC = 0.70</text>
+  <text x="835" y="475" text-anchor="middle" font-size="11" fill="#475569">低估 30% → 竞价落败、花不出钱</text>
+
+  <rect x="524" y="493" width="408" height="28" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="728" y="511" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F766E">破局：场感知校准网络 (SIR / NeuCalib) 按广告主/行业学习单调映射</text>
+</svg>

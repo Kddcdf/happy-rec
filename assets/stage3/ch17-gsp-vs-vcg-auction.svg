@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580">
+  <defs>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card Background (Light/Dark Mode Safe) -->
+  <rect x="2" y="2" width="956" height="576" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="14" width="920" height="58" rx="10" fill="#1E3A8A"/>
+  <text x="480" y="38" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">多坑位竞价拍卖双雄对账：广义二价拍卖 (GSP) vs 社会外部性定价 (VCG)</text>
+  <text x="480" y="59" text-anchor="middle" fill="#BFDBFE" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">统一算例基准：2 个广告位（位置 1 点击系数 γ₁ = 1.0，位置 2 点击系数 γ₂ = 0.6）｜ 3 位广告主诚实出价：A = 10 元，B = 8 元，C = 4 元</text>
+
+  <!-- Top Shared Slot Allocation Strip -->
+  <rect x="20" y="82" width="920" height="66" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="32" y="92" width="142" height="46" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="103" y="112" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">按有效出价降序分配</text>
+  <text x="103" y="129" text-anchor="middle" fill="#334155" font-size="10.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">(最大化社会总价值)</text>
+
+  <line x1="176" y1="115" x2="192" y2="115" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
+
+  <!-- Slot 1 Box -->
+  <rect x="196" y="90" width="232" height="50" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="312" y="110" text-anchor="middle" fill="#1E3A8A" font-size="12.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">位置 1 (γ₁ = 1.0) → 广告主 A</text>
+  <text x="312" y="129" text-anchor="middle" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">单次点击估值 10 元 ｜ 创造价值 10.0 元</text>
+
+  <!-- Slot 2 Box -->
+  <rect x="442" y="90" width="232" height="50" rx="8" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="558" y="110" text-anchor="middle" fill="#0F766E" font-size="12.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">位置 2 (γ₂ = 0.6) → 广告主 B</text>
+  <text x="558" y="129" text-anchor="middle" fill="#334155" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">单次点击估值 8 元 ｜ 创造价值 4.8 元</text>
+
+  <!-- Rank 3 Unallocated Box -->
+  <rect x="688" y="90" width="238" height="50" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="807" y="110" text-anchor="middle" fill="#475569" font-size="12.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">未上榜第 3 名 (γ₃ = 0) → 广告主 C</text>
+  <text x="807" y="129" text-anchor="middle" fill="#64748B" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">单次点击估值 4 元 ｜ 落选守门基准价</text>
+
+  <!-- ==================== LEFT PANEL: GSP AUCTION ==================== -->
+  <rect x="20" y="158" width="452" height="340" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+  <rect x="20" y="158" width="452" height="34" rx="10" fill="#B45309"/>
+  <text x="246" y="180" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">机制一：广义二价拍卖 GSP（Google 搜索与主流平台标配）</text>
+
+  <!-- GSP Core Rule -->
+  <rect x="34" y="200" width="424" height="28" rx="6" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="246" y="218" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">定价逻辑：第 k 名直接按紧随其后的第 k+1 名出价折算扣费（略去 0.01 元尾数）</text>
+
+  <!-- GSP Advertiser A Calculation -->
+  <rect x="34" y="236" width="424" height="102" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="48" y="256" fill="#B45309" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">① 位置 1（广告主 A）算账：直接盯住第 2 名 B 的出价 (8 元)</text>
+  <text x="48" y="276" fill="#334155" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 单次点击扣费：CPC_A = Bid_B = 8.00 元/点击</text>
+  <text x="48" y="295" fill="#334155" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 位置 1 期望总扣费：P_A = γ₁ × CPC_A = 1.0 × 8.00 = 8.00 元</text>
+  <rect x="46" y="305" width="400" height="25" rx="5" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="246" y="322" text-anchor="middle" fill="#BE123C" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">A 净收益 = 2.00 元 ｜ 漏洞：若压价报 7 元退居第 2 反赚 3.60 元 (违背 IC!)</text>
+
+  <!-- GSP Advertiser B Calculation -->
+  <rect x="34" y="346" width="424" height="82" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="48" y="366" fill="#B45309" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">② 位置 2（广告主 B）算账：直接盯住第 3 名 C 的出价 (4 元)</text>
+  <text x="48" y="386" fill="#334155" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 单次点击扣费：CPC_B = Bid_C = 4.00 元/点击</text>
+  <text x="48" y="405" fill="#334155" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 位置 2 期望总扣费：P_B = γ₂ × CPC_B = 0.6 × 4.00 = 2.40 元</text>
+  <text x="48" y="422" fill="#0F766E" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">→ B 净收益 = 0.6 × 8.00 - 2.40 = 2.40 元</text>
+
+  <!-- GSP Summary Box -->
+  <rect x="34" y="436" width="424" height="52" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="246" y="456" text-anchor="middle" fill="#92400E" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">GSP 平台总期望收入 = 8.00 + 2.40 = 10.40 元</text>
+  <text x="246" y="476" text-anchor="middle" fill="#78350F" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">特点：规则极简、客户账单一目了然、静态扣费高；但存在策略性压价博弈空间</text>
+
+  <!-- ==================== RIGHT PANEL: VCG AUCTION ==================== -->
+  <rect x="488" y="158" width="452" height="340" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+  <rect x="488" y="158" width="452" height="34" rx="10" fill="#0F766E"/>
+  <text x="714" y="180" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">机制二：VCG 外部性拍卖（Meta 广告主引擎 · 诺奖级机制设计）</text>
+
+  <!-- VCG Core Rule -->
+  <rect x="502" y="200" width="424" height="28" rx="6" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2"/>
+  <text x="714" y="218" text-anchor="middle" fill="#115E59" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">定价逻辑：总扣费 = [假如你缺席时他人最大总价值] - [你在场时他人实际总价值]</text>
+
+  <!-- VCG Advertiser A Calculation -->
+  <rect x="502" y="236" width="424" height="102" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="516" y="256" fill="#0F766E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">① 假如 A 缺席：B 升上位置 1 (+0.4 点击)，C 补进位置 2 (+0.6 点击)</text>
+  <text x="516" y="276" fill="#334155" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 他人价值差：(1.0×8 + 0.6×4) - (0.6×8 + 0) = 10.40 - 4.80 = 5.60 元</text>
+  <text x="516" y="295" fill="#334155" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 链式拆解：挤降 B 损失 0.4×8=3.20 元 + 挤出 C 损失 0.6×4=2.40 元 → CPC=5.60 元</text>
+  <rect x="514" y="305" width="400" height="25" rx="5" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="714" y="322" text-anchor="middle" fill="#047857" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">A 净收益 = 10.00 - 5.60 = 4.40 元 ｜ 严大于退居第 2 的 3.60 元 (严格满足 IC!)</text>
+
+  <!-- VCG Advertiser B Calculation -->
+  <rect x="502" y="346" width="424" height="82" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="516" y="366" fill="#0F766E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">② 假如 B 缺席：A 仍居位置 1 不受影响，仅 C 补进位置 2 (+0.6 点击)</text>
+  <text x="516" y="386" fill="#334155" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 他人价值差：(1.0×10 + 0.6×4) - (1.0×10 + 0) = 12.40 - 10.00 = 2.40 元</text>
+  <text x="516" y="405" fill="#334155" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 等效单次点击价格：CPC_B = 2.40 / 0.6 = 4.00 元/点击（末位与 GSP 完全相等）</text>
+  <text x="516" y="422" fill="#0F766E" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">→ B 净收益 = 0.6 × 8.00 - 2.40 = 2.40 元</text>
+
+  <!-- VCG Summary Box -->
+  <rect x="502" y="436" width="424" height="52" rx="8" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.4"/>
+  <text x="714" y="456" text-anchor="middle" fill="#115E59" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">VCG 平台总期望收入 = 5.60 + 2.40 = 8.00 元</text>
+  <text x="714" y="476" text-anchor="middle" fill="#134E4A" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">特点：严格激励相容（报真话永远占优）、天然兼容异构大卡/视频混排；解释成本较高</text>
+
+  <!-- Bottom Unified Formula Strip -->
+  <rect x="20" y="508" width="920" height="56" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="480" y="530" text-anchor="middle" fill="#1E3A8A" font-size="12.3" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">一般化 K 坑位数学对照：GSP 总期望扣费 P_k = γ_k · v_{k+1}   ｜   VCG 链式外部性扣费 P_k = (γ_k - γ_{k+1}) · v_{k+1} + P_{k+1}</text>
+  <text x="480" y="550" text-anchor="middle" fill="#334155" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">本质推论：当仅设单广告位 (K = 1, γ₁ = 1, γ₂ = 0) 时，GSP 与 VCG 严格重合为经典维克里二价拍卖；多坑位 (K ≥ 2) 时 GSP 因高估前排外部性而丧失真话占优性。</text>
+</svg>

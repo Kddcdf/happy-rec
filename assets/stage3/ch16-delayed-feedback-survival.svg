@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- 浅色不透明圆角底板（兼容 GitHub 暗色/亮色主题） -->
+  <rect x="1" y="1" width="978" height="558" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 顶部主副标题 -->
+  <text x="490" y="36" text-anchor="middle" font-size="18.5" font-weight="bold" fill="#0F172A">广告转化延迟反馈（Delayed Feedback）时空错位与两大工业纠偏范式</text>
+  <text x="490" y="58" text-anchor="middle" font-size="12.5" fill="#475569">上：短窗口截断导致的假负样本（Fake Negative）产生链路 ｜ 下：Criteo 生存分析模型 DFM vs 流式回流 FNW / FNC</text>
+
+  <!-- ==================== 上半区：时间轴拆解 ==================== -->
+  <rect x="22" y="76" width="936" height="196" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="22" y="76" width="936" height="34" rx="12" fill="#EFF6FF"/>
+  <rect x="22" y="94" width="936" height="16" fill="#EFF6FF"/>
+  <line x1="22" y1="110" x2="958" y2="110" stroke="#93C5FD" stroke-width="1"/>
+  <text x="490" y="98" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1E3A8A">1. 实时性与完备性的时空两难 —— 广告转化归因延迟时间轴拆解</text>
+
+  <!-- 短等待窗口与长延迟背景色带 -->
+  <rect x="110" y="138" width="240" height="42" rx="4" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+  <text x="230" y="153" text-anchor="middle" font-size="11" font-weight="600" fill="#B45309">流式短等待窗口 Δw（如 15~30 分钟）</text>
+
+  <rect x="350" y="138" width="350" height="42" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="525" y="153" text-anchor="middle" font-size="11" fill="#475569">跨天长决策周期 D（加购等发薪 / 游戏试玩首充 / 留资到店）</text>
+
+  <!-- 主时间轴 -->
+  <line x1="60" y1="168" x2="918" y2="168" stroke="#334155" stroke-width="2" marker-end="url(#arrow-dark)"/>
+
+  <!-- 节点 1: 曝光与点击 -->
+  <circle cx="110" cy="168" r="6" fill="#1E3A8A"/>
+  <text x="110" y="129" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">t₀ = 00:00</text>
+  <rect x="40" y="196" width="160" height="64" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="120" y="214" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">① 广告曝光与点击</text>
+  <text x="120" y="232" text-anchor="middle" font-size="11" fill="#334155">秒级回传，进入实时等待池</text>
+  <text x="120" y="249" text-anchor="middle" font-size="10.5" fill="#64748B">开启转化归因倒计时</text>
+
+  <!-- 节点 2: 窗口超时截断 (假负样本) -->
+  <line x1="350" y1="132" x2="350" y2="192" stroke="#BE123C" stroke-width="1.8" stroke-dasharray="4,2"/>
+  <circle cx="350" cy="168" r="6" fill="#BE123C"/>
+  <text x="350" y="127" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#BE123C">t₁ = t₀ + Δw（超时截断）</text>
+  <rect x="220" y="196" width="260" height="64" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="350" y="214" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#BE123C">② 被迫下发假负样本 (y_obs = 0)</text>
+  <text x="350" y="232" text-anchor="middle" font-size="11" fill="#334155">此时尚未成交，为保实时性先行落盘</text>
+  <text x="350" y="249" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9F1239">恶果：把未来买家标为 0，严重压低 pCVR！</text>
+
+  <!-- 节点 3: 迟到转化回传 -->
+  <circle cx="700" cy="168" r="6.5" fill="#0F766E"/>
+  <text x="700" y="129" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F766E">t₂ = t₀ + D（如 +36h）</text>
+  <rect x="546" y="196" width="248" height="64" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="670" y="214" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F766E">③ 真实转化迟到回传 (C = 1)</text>
+  <text x="670" y="232" text-anchor="middle" font-size="11" fill="#334155">广告主 API 回传用户最终下单事件</text>
+  <text x="670" y="249" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F766E">流式二次回流：补发一条正样本 (y = 1)</text>
+
+  <!-- 节点 4: 最终归因闭合 -->
+  <line x1="876" y1="146" x2="876" y2="188" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="876" cy="168" r="5" fill="#475569"/>
+  <text x="876" y="129" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">t_max = +7 天</text>
+  <rect x="812" y="196" width="132" height="64" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="878" y="214" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">④ 归因窗口闭合</text>
+  <text x="878" y="232" text-anchor="middle" font-size="10.5" fill="#64748B">若死等 7 天再训练</text>
+  <text x="878" y="249" text-anchor="middle" font-size="10.5" fill="#64748B">模型彻底滞后流量！</text>
+
+  <!-- ==================== 下左栏：Criteo DFM 生存分析模型 ==================== -->
+  <rect x="22" y="286" width="460" height="254" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="22" y="286" width="460" height="34" rx="12" fill="#EFF6FF"/>
+  <rect x="22" y="304" width="460" height="16" fill="#EFF6FF"/>
+  <line x1="22" y1="320" x2="482" y2="320" stroke="#93C5FD" stroke-width="1"/>
+  <text x="252" y="308" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1E3A8A">2A. 生存分析流派：Criteo DFM (KDD 2014)</text>
+
+  <!-- 双隐变量解耦 -->
+  <rect x="36" y="330" width="208" height="44" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="140" y="348" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">最终转化意愿网络 p(x)</text>
+  <text x="140" y="365" text-anchor="middle" font-size="11" fill="#334155">C ~ Bernoulli(p(x))</text>
+
+  <rect x="258" y="330" width="210" height="44" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="363" y="348" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F766E">转化延迟速率网络 λ(x)</text>
+  <text x="363" y="365" text-anchor="middle" font-size="11" fill="#334155">D | C=1 ~ Exponential(λ(x))</text>
+
+  <!-- 未转化观测似然公式 -->
+  <rect x="36" y="384" width="432" height="56" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="252" y="405" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E3A8A">P(Y_obs = 0 | x, e) = (1 - p(x)) + p(x) · exp(-λ(x) · e)</text>
+  <text x="252" y="427" text-anchor="middle" font-size="11" fill="#475569">物理拆解：[永远不买的概率] + [最终会买但耗时 D &gt; 已过时间 e 的概率]</text>
+
+  <!-- 动态自适应惩罚解释 -->
+  <rect x="36" y="450" width="432" height="78" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="48" y="469" font-size="11.5" font-weight="bold" fill="#B45309">精妙的时间感知软惩罚机制：</text>
+  <text x="48" y="489" font-size="11" fill="#334155">• 刚点击不久 (e → 0)：exp(-λe) → 1 ⇒ P(Y_obs=0) → 1，梯度趋近 0，保护 p(x)</text>
+  <text x="48" y="509" font-size="11" fill="#334155">• 已苦等数天 (e → ∞)：exp(-λe) → 0 ⇒ P(Y_obs=0) → 1-p(x)，确认为真负例</text>
+
+  <!-- ==================== 下右栏：在线流式 FNW / FNC ==================== -->
+  <rect x="498" y="286" width="460" height="254" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="498" y="286" width="460" height="34" rx="12" fill="#F0FDFA"/>
+  <rect x="498" y="304" width="460" height="16" fill="#F0FDFA"/>
+  <line x1="498" y1="320" x2="958" y2="320" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="728" y="308" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0F766E">2B. 实时流式工程派：样本回流与 FNW / FNC 纠偏</text>
+
+  <!-- 流式双发与分布畸变警示 -->
+  <rect x="512" y="330" width="432" height="58" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="524" y="349" font-size="11.5" font-weight="bold" fill="#BE123C">为什么迟到正样本不能直接硬塞回 Kafka 训练流？</text>
+  <text x="524" y="371" font-size="11" fill="#334155">同一延迟转化产生「1 假负 + 1 补正」，单次点击期望样本数膨胀为 1 + d·p(x)</text>
+
+  <!-- FNC 校准框 -->
+  <rect x="512" y="398" width="432" height="64" rx="8" fill="#F8FAFC" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="524" y="416" font-size="11.5" font-weight="bold" fill="#0F766E">① FNC 假负样本校准（设超窗延迟率 d = P(D &gt; Δw | C=1)）：</text>
+  <text x="728" y="436" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">有偏输出 q = p / (1 + d·p)   ⇒   无偏反解 p(x) = q(x) / (1 - d·q(x))</text>
+  <text x="728" y="454" text-anchor="middle" font-size="10.5" fill="#64748B">（当 Δw = 0 立即发负样本时 d = 1，直接用 p(x) = q(x) / (1 - q(x)) 还原真实 CVR）</text>
+
+  <!-- FNW 重加权框 -->
+  <rect x="512" y="470" width="432" height="58" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="524" y="489" font-size="11.5" font-weight="bold" fill="#1E3A8A">② FNW 重要性采样损失重加权（d = 1 标准流式设定）：</text>
+  <text x="728" y="511" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">正例权重 w⁺ = 1 + p(x)   ｜   负例权重 w⁻ = (1 + p(x)) · (1 - p(x))</text>
+</svg>

@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" width="980" height="590">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Light Background Card for GitHub Dark/Light Mode -->
+  <rect x="2" y="2" width="976" height="586" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="16" width="940" height="54" rx="10" fill="#1E3A8A"/>
+  <text x="490" y="38" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Facebook EBR (KDD 2020) 两大工业级铁律：易难负样本空间边界与全链路协同闭环</text>
+  <text x="490" y="58" text-anchor="middle" fill="#BFDBFE" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">纠正 100% 曝光未点难负样本的空间失真 · Easy:Hard ≈ 100:1 黄金配比 · 破除下游精排字面偏见与迭代闭环</text>
+
+  <!-- ==================== LEFT PANEL: NEGATIVE SAMPLING PARADOX ==================== -->
+  <rect x="20" y="82" width="462" height="490" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="20" y="82" width="462" height="34" rx="10" fill="#EFF6FF"/>
+  <text x="251" y="104" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">一、负样本分布悖论：100% 难负例坍缩 vs 100:1 混合防护</text>
+
+  <!-- Left-Top Subcard: Bad Case (100% Hard Negatives) -->
+  <rect x="34" y="126" width="434" height="206" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <rect x="34" y="126" width="434" height="26" rx="8" fill="#FFE4E6"/>
+  <text x="251" y="144" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">反面陷阱：仅用曝光未点击（100% Hard Negatives）训练双塔</text>
+
+  <!-- Vector Space Circle (Bad) -->
+  <circle cx="118" cy="240" r="70" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <circle cx="118" cy="240" r="38" fill="#FEF2F2" stroke="#BE123C" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="118" y="164" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全库亿级向量空间 (虚线为 Top-K)</text>
+
+  <!-- Query Center q -->
+  <circle cx="118" cy="240" r="6" fill="#1E3A8A"/>
+  <text x="118" y="256" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">q</text>
+
+  <!-- Positives near q -->
+  <circle cx="102" cy="226" r="4.5" fill="#0F766E"/>
+  <circle cx="134" cy="230" r="4.5" fill="#0F766E"/>
+
+  <!-- Hard Negatives pushed outside Top-K -->
+  <polygon points="74,200 79,209 69,209" fill="#B45309"/>
+  <polygon points="164,204 169,213 159,213" fill="#B45309"/>
+  <polygon points="158,274 163,283 153,283" fill="#B45309"/>
+
+  <!-- Unseen Easy Negatives flooding inside Top-K! -->
+  <circle cx="96" cy="246" r="4.5" fill="#BE123C"/>
+  <circle cx="128" cy="216" r="4.5" fill="#BE123C"/>
+  <circle cx="140" cy="252" r="4.5" fill="#BE123C"/>
+  <circle cx="106" cy="262" r="4.5" fill="#BE123C"/>
+  <circle cx="92" cy="232" r="4.5" fill="#BE123C"/>
+
+  <!-- Explanation Box (Bad) -->
+  <rect x="202" y="160" width="254" height="160" rx="8" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.2"/>
+  <text x="212" y="180" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">样本选择偏差引发全库检索灾难：</text>
+  <text x="212" y="199" fill="#334155" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 曝光日志均经倒排粗筛，字面高度重合</text>
+  <text x="212" y="217" fill="#334155" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 模型仅推开同词根难负例（橙色 ▲）</text>
+  <text x="212" y="235" fill="#334155" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 全库 99.99% 毫无关联的随机文档</text>
+  <text x="212" y="252" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  从未受过排斥梯度，大量侵入 Top-K (红点)</text>
+  <text x="212" y="272" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 症状：离线难测试集指标极好，线上召回</text>
+  <text x="212" y="289" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  混入风马牛不相及的垃圾，Recall 暴跌！</text>
+  <text x="212" y="309" fill="#64748B" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">图例：● 正例   ▲ 曝光难负例   ● 盲区无关噪音</text>
+
+  <!-- Left-Bottom Subcard: Good Case (100:1 Easy + Hard) -->
+  <rect x="34" y="344" width="434" height="214" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="34" y="344" width="434" height="26" rx="8" fill="#CCFBF1"/>
+  <text x="251" y="362" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">工业正解：Easy : Hard ≈ 100 : 1 混合负采样全空间边界</text>
+
+  <!-- Vector Space Circle (Good) -->
+  <circle cx="118" cy="462" r="70" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <circle cx="118" cy="462" r="34" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="118" y="385" text-anchor="middle" fill="#0F766E" font-size="9.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">纯净 Top-K 语义近邻圈</text>
+
+  <!-- Query Center q -->
+  <circle cx="118" cy="462" r="6" fill="#1E3A8A"/>
+  <text x="118" y="478" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">q</text>
+
+  <!-- Clean Positives inside Top-K -->
+  <circle cx="105" cy="450" r="4.5" fill="#0F766E"/>
+  <circle cx="132" cy="452" r="4.5" fill="#0F766E"/>
+  <circle cx="122" cy="440" r="4.5" fill="#0F766E"/>
+
+  <!-- Hard Negatives carving fine boundary right outside r=34 -->
+  <polygon points="90,434 95,443 85,443" fill="#B45309"/>
+  <polygon points="148,438 153,447 143,447" fill="#B45309"/>
+  <polygon points="120,498 125,507 115,507" fill="#B45309"/>
+
+  <!-- Easy Negatives pushed far to outer perimeter -->
+  <circle cx="62" cy="436" r="4" fill="#94A3B8"/>
+  <circle cx="72" cy="498" r="4" fill="#94A3B8"/>
+  <circle cx="100" cy="522" r="4" fill="#94A3B8"/>
+  <circle cx="144" cy="518" r="4" fill="#94A3B8"/>
+  <circle cx="174" cy="486" r="4" fill="#94A3B8"/>
+  <circle cx="176" cy="442" r="4" fill="#94A3B8"/>
+  <circle cx="148" cy="404" r="4" fill="#94A3B8"/>
+  <circle cx="88" cy="404" r="4" fill="#94A3B8"/>
+
+  <!-- Explanation Box (Good) -->
+  <rect x="202" y="378" width="254" height="168" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2"/>
+  <text x="212" y="398" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全局骨架 + 局部刀锋双重几何约束：</text>
+  <text x="212" y="418" fill="#334155" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 批内随机简单负例（灰点，占 ~99%）：</text>
+  <text x="212" y="435" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  对齐线上全库先验分布，把海量无关文档</text>
+  <text x="212" y="452" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  死死钉在远端外环，守住检索基本盘</text>
+  <text x="212" y="472" fill="#334155" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· 在线挖掘困难负例（橙 ▲，占 ~1%）：</text>
+  <text x="212" y="489" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  取上轮模型高分误召回样本，在 Top-K</text>
+  <text x="212" y="506" fill="#475569" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  临界边缘做毫米级精细语义区分</text>
+  <text x="212" y="529" fill="#0F766E" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">· KDD 2020 实证最优配比：约 100 : 1</text>
+
+  <!-- ==================== RIGHT PANEL: FULL-STACK CLOSED LOOP ==================== -->
+  <rect x="498" y="82" width="462" height="490" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="498" y="82" width="462" height="34" rx="10" fill="#EFF6FF"/>
+  <text x="729" y="104" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">二、全链路闭环警钟：下游精排误杀与协同进化闭环</text>
+
+  <!-- Right-Top Subcard: Why EBR Gain Gets Killed by Legacy Ranker -->
+  <rect x="512" y="126" width="434" height="172" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <rect x="512" y="126" width="434" height="26" rx="8" fill="#FEF3C7"/>
+  <text x="729" y="144" text-anchor="middle" fill="#B45309" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">单点上线困局：EBR 捞出的语义珍宝惨遭旧精排无情误杀</text>
+
+  <!-- Retrieval Channel 1: BM25 -->
+  <rect x="524" y="162" width="132" height="54" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="590" y="182" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">传统倒排召回</text>
+  <text x="590" y="200" text-anchor="middle" fill="#334155" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">字面精确重合候选</text>
+
+  <!-- Retrieval Channel 2: New EBR -->
+  <rect x="524" y="228" width="132" height="56" rx="7" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+  <text x="590" y="248" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">新增 EBR 向量召回</text>
+  <text x="590" y="265" text-anchor="middle" fill="#0F766E" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">零字面重合·强语义相关</text>
+
+  <!-- Arrows into Legacy Ranker -->
+  <line x1="656" y1="189" x2="680" y2="205" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="656" y1="256" x2="680" y2="236" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+
+  <!-- Legacy Ranker v0 -->
+  <rect x="684" y="176" width="128" height="92" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.6"/>
+  <text x="748" y="198" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">旧版精排 v0</text>
+  <text x="748" y="217" text-anchor="middle" fill="#475569" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">由旧倒排日志训出</text>
+  <text x="748" y="234" text-anchor="middle" fill="#BE123C" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">唯 BM25 字面分是从</text>
+  <text x="748" y="252" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">未见过纯语义正例</text>
+
+  <!-- Arrows out of Legacy Ranker -->
+  <line x1="812" y1="200" x2="834" y2="189" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <line x1="812" y1="242" x2="834" y2="255" stroke="#BE123C" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+  <!-- Outcomes -->
+  <rect x="838" y="162" width="98" height="52" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="887" y="183" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">高分放行</text>
+  <text x="887" y="200" text-anchor="middle" fill="#475569" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">结果仍是老面孔</text>
+
+  <rect x="838" y="228" width="98" height="56" rx="7" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.5"/>
+  <text x="887" y="249" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">惨遭全部误杀</text>
+  <text x="887" y="267" text-anchor="middle" fill="#BE123C" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">线上净收益 ≈ 0</text>
+
+  <!-- Right-Bottom Subcard: 4-Stage Co-Adaptation Closed Loop -->
+  <rect x="512" y="310" width="434" height="248" rx="10" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="512" y="310" width="434" height="26" rx="8" fill="#DBEAFE"/>
+  <text x="729" y="328" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">破局之道：混合检索 + 精排热身重训 + 在线难负例回哺闭环</text>
+
+  <!-- Step 1: Top-Left -->
+  <rect x="526" y="350" width="184" height="78" rx="8" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="618" y="371" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">1. 布尔+向量混合检索</text>
+  <text x="618" y="390" text-anchor="middle" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">封装 (nn) 词项与硬过滤求交</text>
+  <text x="618" y="408" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">保底配额透传 EBR 新候选</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="710" y1="389" x2="744" y2="389" stroke="#0F766E" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <text x="727" y="381" text-anchor="middle" fill="#0F766E" font-size="9.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">曝光</text>
+
+  <!-- Step 2: Top-Right -->
+  <rect x="748" y="350" width="184" height="78" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="840" y="371" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">2. 采集无偏语义交互日志</text>
+  <text x="840" y="390" text-anchor="middle" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户点击 → 确认纯语义正例</text>
+  <text x="840" y="408" text-anchor="middle" fill="#B45309" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">曝光未点 → 捕获高分假相关</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="840" y1="428" x2="840" y2="462" stroke="#B45309" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <text x="866" y="449" text-anchor="middle" fill="#B45309" font-size="9.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">回流训练</text>
+
+  <!-- Step 3: Bottom-Right -->
+  <rect x="748" y="466" width="184" height="78" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="840" y="487" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">3. 热身重训下游精排 v1</text>
+  <text x="840" y="506" text-anchor="middle" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">注入双塔余弦特征与语义日志</text>
+  <text x="840" y="524" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">学会赏识无字面重合好结果</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="748" y1="505" x2="714" y2="505" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="731" y="497" text-anchor="middle" fill="#1E3A8A" font-size="9.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">挖难例</text>
+
+  <!-- Step 4: Bottom-Left -->
+  <rect x="526" y="466" width="184" height="78" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="618" y="487" text-anchor="middle" fill="#3730A3" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">4. 在线难负例回哺 EBR</text>
+  <text x="618" y="506" text-anchor="middle" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">取线上曝光未点按 1:100 混入</text>
+  <text x="618" y="524" text-anchor="middle" fill="#3730A3" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">训练下一代双塔 EBR v1</text>
+
+  <!-- Arrow 4 -> 1 -->
+  <line x1="618" y1="466" x2="618" y2="432" stroke="#1E3A8A" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="590" y="452" text-anchor="middle" fill="#3730A3" font-size="9.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">模型升级</text>
+</svg>

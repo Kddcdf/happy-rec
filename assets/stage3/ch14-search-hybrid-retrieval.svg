@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Light rounded background card -->
+  <rect x="2" y="2" width="956" height="556" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Top Header Banner -->
+  <rect x="20" y="16" width="920" height="54" rx="10" fill="#1E3A8A"/>
+  <text x="480" y="38" text-anchor="middle" fill="#FFFFFF" font-size="16.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">现代工业级搜索全景流水线：Query 理解（QU）与字面-语义双路混合召回</text>
+  <text x="480" y="58" text-anchor="middle" fill="#BFDBFE" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">五大 QU 算子结构化拆解显式诉求 · 倒排 BM25 死守精确字面契约 · 个性化双塔 EBR（100:1 混合负采样）跨越词汇鸿沟</text>
+
+  <!-- ==================== COLUMN 1: INPUT & CONTEXT ==================== -->
+  <rect x="20" y="82" width="152" height="460" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="20" y="82" width="152" height="34" rx="10" fill="#EFF6FF"/>
+  <text x="96" y="104" text-anchor="middle" fill="#1E3A8A" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">1. 请求与实时画像</text>
+
+  <!-- Raw Query Box -->
+  <rect x="30" y="128" width="132" height="124" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="96" y="148" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">搜索框显式输入 Q</text>
+  <text x="96" y="170" text-anchor="middle" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 错别字/拼音误触:</text>
+  <text x="96" y="187" text-anchor="middle" fill="#BE123C" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">"苹菓16手几壳"</text>
+  <text x="96" y="210" text-anchor="middle" fill="#334155" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 口语长尾表达:</text>
+  <text x="96" y="227" text-anchor="middle" fill="#0F766E" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">"老年人浴室防滑拖鞋"</text>
+
+  <!-- User Profile Box -->
+  <rect x="30" y="270" width="132" height="134" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="96" y="291" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">用户个性化上下文 U</text>
+  <text x="38" y="314" fill="#115E59" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 实时点击类目/品牌序列</text>
+  <text x="38" y="335" fill="#115E59" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 历史购买价格带分层</text>
+  <text x="38" y="356" fill="#115E59" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 性别 / 年龄段画像</text>
+  <text x="38" y="377" fill="#115E59" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 时空位置 (GeoHash)</text>
+
+  <!-- Latency SLA Box -->
+  <rect x="30" y="422" width="132" height="104" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="96" y="443" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">在线耗时预算 SLA</text>
+  <text x="96" y="466" text-anchor="middle" fill="#78350F" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">QU 解析耗时 ≤ 4 ms</text>
+  <text x="96" y="487" text-anchor="middle" fill="#78350F" font-size="10.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">双路并发召回 ≤ 10 ms</text>
+  <text x="96" y="508" text-anchor="middle" fill="#B45309" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">全库规模: 10⁸ ~ 10⁹ 篇</text>
+
+  <!-- Arrows from Col 1 to Col 2 -->
+  <line x1="162" y1="190" x2="191" y2="190" stroke="#1E3A8A" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="162" y1="337" x2="191" y2="388" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arrowTeal)"/>
+
+  <!-- ==================== COLUMN 2: QUERY UNDERSTANDING (QU) ==================== -->
+  <rect x="194" y="82" width="224" height="460" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="194" y="82" width="224" height="34" rx="10" fill="#EFF6FF"/>
+  <text x="306" y="104" text-anchor="middle" fill="#1E3A8A" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">2. Query 理解 (QU) 五大算子</text>
+
+  <!-- QU Step 1: Spell Check -->
+  <rect x="204" y="124" width="204" height="66" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="306" y="142" text-anchor="middle" fill="#1E3A8A" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">① 拼写纠错 (Spell Check)</text>
+  <text x="306" y="159" text-anchor="middle" fill="#475569" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">同音拼音/字形编辑距离 + LM 打分</text>
+  <text x="306" y="177" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">"苹菓16手几壳" → "苹果16手机壳"</text>
+  <line x1="306" y1="190" x2="306" y2="201" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowGray)"/>
+
+  <!-- QU Step 2: Multi-granularity Segmentation -->
+  <rect x="204" y="204" width="204" height="66" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="306" y="222" text-anchor="middle" fill="#1E293B" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">② 多粒度切词 (Segmentation)</text>
+  <text x="306" y="239" text-anchor="middle" fill="#475569" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">细粒度基础词保召回 · 粗粒度专名保精准</text>
+  <text x="306" y="257" text-anchor="middle" fill="#334155" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">[苹果16] [手机壳] [防摔] [不发黄]</text>
+  <line x1="306" y1="270" x2="306" y2="281" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowGray)"/>
+
+  <!-- QU Step 3: Term Weighting -->
+  <rect x="204" y="284" width="204" height="66" rx="7" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="306" y="302" text-anchor="middle" fill="#B45309" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">③ 核心词权重 (Term Weighting)</text>
+  <text x="306" y="319" text-anchor="middle" fill="#78350F" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">中心产品词: 手机壳 (0.55 必留不可丢)</text>
+  <text x="306" y="337" text-anchor="middle" fill="#92400E" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">型号: 苹果16(0.28) · 修饰: 防摔(0.15)</text>
+  <line x1="306" y1="350" x2="306" y2="361" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowGray)"/>
+
+  <!-- QU Step 4: Category Prediction & NER -->
+  <rect x="204" y="364" width="204" height="66" rx="7" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="306" y="382" text-anchor="middle" fill="#0F766E" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">④ 意图类目预测与实体识别 NER</text>
+  <text x="306" y="399" text-anchor="middle" fill="#115E59" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">结合用户实时偏好 P(C|Q,U) 多义消歧</text>
+  <text x="306" y="417" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">搜"苹果" → 生鲜(0.92) vs 数码(0.08)</text>
+  <line x1="306" y1="430" x2="306" y2="441" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowGray)"/>
+
+  <!-- QU Step 5: Query Rewriting -->
+  <rect x="204" y="444" width="204" height="82" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="306" y="462" text-anchor="middle" fill="#1E3A8A" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">⑤ Query 改写与同义扩展</text>
+  <text x="306" y="480" text-anchor="middle" fill="#475569" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">点击二部图 SimRank + LLM 离线蒸馏缓存</text>
+  <text x="306" y="498" text-anchor="middle" fill="#1E3A8A" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">"大屏电视" → 扩展 "75寸/85寸液晶电视"</text>
+  <text x="306" y="515" text-anchor="middle" fill="#64748B" font-size="9.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">防热门品泛化污染：严格相关性阈值过滤</text>
+
+  <!-- Dispatch Arrows from Col 2 to Col 3A & Col 3B -->
+  <path d="M 418 240 L 430 240 L 430 185 L 441 185" fill="none" stroke="#1E3A8A" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <path d="M 418 400 L 430 400 L 430 422 L 441 422" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- ==================== COLUMN 3A: LEXICAL INVERTED INDEX (TOP) ==================== -->
+  <rect x="444" y="82" width="314" height="220" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.6"/>
+  <rect x="444" y="82" width="314" height="32" rx="10" fill="#1E3A8A"/>
+  <text x="601" y="103" text-anchor="middle" fill="#FFFFFF" font-size="12.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">3A. 字面倒排精准召回通道（Lexical + BM25）</text>
+
+  <rect x="456" y="124" width="136" height="74" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="524" y="142" text-anchor="middle" fill="#1E3A8A" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">软布尔查询语法树</text>
+  <text x="524" y="160" text-anchor="middle" fill="#334155" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">MUST: 核心词必留</text>
+  <text x="524" y="177" text-anchor="middle" fill="#334155" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">QUORUM: 修饰词软截断</text>
+  <text x="524" y="191" text-anchor="middle" fill="#64748B" font-size="9.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">附带预测主次类目过滤</text>
+
+  <line x1="592" y1="161" x2="604" y2="161" stroke="#1E3A8A" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+  <rect x="606" y="124" width="140" height="74" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="676" y="142" text-anchor="middle" fill="#1E3A8A" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">倒排拉链极速引擎</text>
+  <text x="676" y="160" text-anchor="middle" fill="#334155" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">Skip List + Roaring 位图</text>
+  <text x="676" y="177" text-anchor="middle" fill="#334155" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">WAND 上界动态剪枝</text>
+  <text x="676" y="191" text-anchor="middle" fill="#1E3A8A" font-size="9.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">毫秒级跳过百万低分文档</text>
+
+  <rect x="456" y="208" width="290" height="84" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="601" y="226" text-anchor="middle" fill="#1E293B" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">初筛算分：BM25F 多域加权 + 词距紧邻度 (Proximity)</text>
+  <text x="466" y="246" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 不可替代性：精确零件编号/品牌型号 100% 确定命中，零向量幻觉</text>
+  <text x="466" y="264" fill="#334155" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 新上架商品秒级实时建索引入库，无需重刷模型向量</text>
+  <text x="601" y="283" text-anchor="middle" fill="#1E3A8A" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">独立配额输出：Top-1500 字面强相关候选</text>
+
+  <!-- ==================== COLUMN 3B: SEMANTIC EBR TWO-TOWER (BOTTOM) ==================== -->
+  <rect x="444" y="314" width="314" height="228" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+  <rect x="444" y="314" width="314" height="32" rx="10" fill="#0F766E"/>
+  <text x="601" y="335" text-anchor="middle" fill="#FFFFFF" font-size="12.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">3B. 个性化语义双塔召回通道（Semantic EBR）</text>
+
+  <rect x="456" y="355" width="126" height="76" rx="7" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="519" y="373" text-anchor="middle" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">在线 Query+User 塔</text>
+  <text x="519" y="390" text-anchor="middle" fill="#115E59" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">字词 N-gram + 语义编码</text>
+  <text x="519" y="406" text-anchor="middle" fill="#115E59" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">深度融合个性化画像 U</text>
+  <text x="519" y="423" text-anchor="middle" fill="#0F766E" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">实时产出归一化向量 q̂</text>
+
+  <line x1="582" y1="393" x2="594" y2="393" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+
+  <rect x="596" y="355" width="150" height="76" rx="7" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="671" y="373" text-anchor="middle" fill="#0F766E" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">离线 Doc 塔 + ANN 库</text>
+  <text x="671" y="390" text-anchor="middle" fill="#115E59" font-size="9.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">商品标题 + 类目品牌属性</text>
+  <text x="671" y="406" text-anchor="middle" fill="#B45309" font-size="9.6" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">+ 历史被点击高频 Query!</text>
+  <text x="671" y="423" text-anchor="middle" fill="#0F766E" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">HNSW / IVF-PQ 检索 d̂</text>
+
+  <rect x="456" y="440" width="290" height="92" rx="7" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="601" y="458" text-anchor="middle" fill="#B45309" font-size="10.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">训练生死线：Easy : Hard ≈ 100:1 混合负采样法则</text>
+  <text x="464" y="476" fill="#78350F" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 全局随机负例撑开全库排斥边界，同 Query 中等难负例雕琢细粒度相关性</text>
+  <text x="464" y="494" fill="#78350F" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 跨越词汇鸿沟："老年人浴室防滑拖鞋" → 命中 "爸妈洗澡软底吸盘凉拖"</text>
+  <text x="601" y="520" text-anchor="middle" fill="#0F766E" font-size="10.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">独立配额输出：Top-800 语义候选 (卡余弦硬阈值 τ_sim)</text>
+
+  <!-- Arrows from Col 3A & 3B to Col 4 -->
+  <path d="M 758 192 L 772 192 L 772 175 L 783 175" fill="none" stroke="#1E3A8A" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <path d="M 758 425 L 772 425 L 772 205 L 783 205" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- ==================== COLUMN 4: MERGE, FILTER & DOWNSTREAM ==================== -->
+  <rect x="784" y="82" width="156" height="460" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="784" y="82" width="156" height="34" rx="10" fill="#EFF6FF"/>
+  <text x="862" y="104" text-anchor="middle" fill="#1E3A8A" font-size="12.5" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">4. 归并风控与下游</text>
+
+  <!-- Quota Merge Box -->
+  <rect x="794" y="128" width="136" height="110" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="862" y="148" text-anchor="middle" fill="#1E3A8A" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">多通道配额归并</text>
+  <text x="862" y="168" text-anchor="middle" fill="#BE123C" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">严禁异构裸分直接相加!</text>
+  <text x="862" y="187" text-anchor="middle" fill="#334155" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">按各通道独立 Quota</text>
+  <text x="862" y="205" text-anchor="middle" fill="#334155" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">取并集并按 DocID 去重</text>
+  <text x="862" y="224" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">产出 ~2,000 候选文档</text>
+
+  <line x1="862" y1="238" x2="862" y2="261" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+
+  <!-- Hard Risk Filter Box -->
+  <rect x="794" y="264" width="136" height="114" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4"/>
+  <text x="862" y="284" text-anchor="middle" fill="#BE123C" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">后置硬规则风控层</text>
+  <text x="802" y="306" fill="#881337" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 无货/下架/违禁品剔除</text>
+  <text x="802" y="326" fill="#881337" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 品牌型号互斥硬校验:</text>
+  <text x="802" y="344" fill="#BE123C" font-size="9.6" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">  搜"苹果"拦截"华为壳"</text>
+  <text x="802" y="364" fill="#881337" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">• 跨类目严重漂移兜底</text>
+
+  <line x1="862" y1="378" x2="862" y2="401" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <!-- Downstream Funnel Box -->
+  <rect x="794" y="404" width="136" height="122" rx="8" fill="#1E3A8A"/>
+  <text x="862" y="426" text-anchor="middle" fill="#FFFFFF" font-size="11.2" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">送入搜索排序漏斗</text>
+  <text x="862" y="444" text-anchor="middle" fill="#93C5FD" font-size="9.8" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">（详见第 15 章）</text>
+  <text x="804" y="467" fill="#E0F2FE" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">1. 深度语义相关性分档</text>
+  <text x="804" y="485" fill="#E0F2FE" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">   硬约束 (4档卡死底线)</text>
+  <text x="804" y="507" fill="#E0F2FE" font-size="9.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">2. 个性化粗排与精排</text>
+</svg>
